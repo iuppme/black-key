@@ -99,7 +99,12 @@
 </div>
 <script>
 let ctx;
+let lastFreq=0, lastTime=0;
 function play(freq){
+  if(!freq) return;
+  const now=Date.now();
+  if(freq===lastFreq && now-lastTime<800) return;
+  lastFreq=freq; lastTime=now;
   ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
   if(ctx.state==='suspended') ctx.resume();
   const o=ctx.createOscillator(), g=ctx.createGain();
@@ -110,6 +115,11 @@ function play(freq){
   o.start(); o.stop(ctx.currentTime+0.6);
 }
 document.querySelectorAll('.key').forEach(k=>{
+  k.addEventListener('mouseenter', ()=>{
+    if(!window.matchMedia('(hover:hover)').matches) return;
+    const f=parseFloat(k.dataset.note||'0');
+    if(f) play(f);
+  });
   k.addEventListener('click', e=>{
     const f=parseFloat(k.dataset.note||'0');
     if(f) play(f);
