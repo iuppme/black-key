@@ -25,10 +25,14 @@
   body { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif; background:#fff; color:#111; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 24px; }
   .wrap { display:flex; gap:64px; align-items:center; max-width:1100px; width:100%; flex-wrap:wrap; }
   .left { flex:1; min-width:300px; }
-  .wordmark { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:clamp(56px, 9vw, 110px); }
+  .wordmark { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:clamp(56px, 9vw, 110px); animation:dropIn .9s cubic-bezier(.2,.7,.3,1) both; }
   .wordmark .me { font-weight:200; color:#c9c9c9; }
-  .slogan { margin-top:28px; font-family:Georgia, serif; font-style:italic; font-size:20px; color:#555; }
+  .slogan { margin-top:28px; font-family:Georgia, serif; font-style:italic; font-size:20px; color:#555; animation:slideInLeft .8s ease-out .7s both; }
   .slogan-cn { margin-top:12px; font-size:14px; letter-spacing:0.35em; color:#777; }
+  @keyframes dropIn { from { transform:translateY(-140px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  @keyframes slideInLeft { from { transform:translateX(-80px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+  .slogan-cn { animation:slideInLeft .8s ease-out .9s both; }
+  @media (prefers-reduced-motion:reduce) { .wordmark, .slogan, .slogan-cn { animation:none; } }
   .note { margin-top:28px; font-size:13px; color:#999; line-height:1.8; }
   /* 横排钢琴键 */
   .piano { flex:1; min-width:320px; }
