@@ -139,7 +139,9 @@ document.querySelectorAll('.key').forEach(k=>{
   });
   k.addEventListener('click', e=>{
     const f=parseFloat(k.dataset.note||'0');
-    if(f) play(f);
+    // Desktop: hover already plays the note, so click stays silent.
+    // Touch devices have no hover, so click still plays.
+    if(f && !window.matchMedia('(hover:hover)').matches) play(f);
     if(k.dataset.menu){
       e.preventDefault();
       document.getElementById('github-menu').classList.toggle('open');
