@@ -1,37 +1,468 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phoel · iupp.me</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;background:#fff;color:#111;line-height:1.7;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:720px;margin:0 auto;padding:72px 24px 96px}
-  h1{font-size:40px;font-weight:800;letter-spacing:-.03em}
-  .sub{margin-top:12px;font-size:16px;color:#777}
-  p{margin-top:24px;font-size:17px;color:#333;max-width:600px}
-  .brand{margin-top:32px;font-size:16px;color:#333;line-height:2.2}
-  .brand b{font-weight:700}
-  .zh{font-size:14px;color:#777;margin-top:4px}
-  footer{margin-top:56px;font-size:13px;color:#999}
-  a{color:#2b7fd4;text-decoration:none}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>Phoel</h1>
-  <div class="sub">Owner of iupp.me</div>
-  <div class="zh">iupp.me 的主人</div>
-  <p>This is my corner. iupp.me is a little world of my own.</p>
-  <p class="zh">這裡是我的角落。iupp.me 是屬於我的一方天地。</p>
-  <div class="brand">
-    <b>I</b> — Self · 自我<br>
-    <b>U</b> — Unbound · 不受束縛<br>
-    <b>PP</b> — Purely Personal · 純粹私人
-  </div>
-  <p>I, unbound. Purely personal.</p>
-  <footer><a href="https://iupp.me">← Back to iupp.me · 回到 iupp.me</a></footer>
-</div>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Phoel · iupp.me</title>
+    <meta name="description" content="Phoel — Owner of iupp.me. This is my corner. iupp.me is a little world of my own." />
+    <style>
+      /* Phone tap targets: at least 32px tall. */
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      /* The phone host's bottom bar covers the end of the page; it reports its
+         height as --bottom-padding, and on iPhone as the bottom safe-area inset. */
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --card: #ffffff;
+        --ink: #111111;
+        --ink-soft: #333333;
+        --muted: #777777;
+        --faint: #999999;
+        --hair: #e3e3e6;
+        --accent: #2b7fd4;
+        --shadow: 0 10px 34px rgba(0, 0, 0, 0.07);
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #000000;
+          --card: #1d1d1f;
+          --ink: #f5f5f7;
+          --ink-soft: #d6d6da;
+          --muted: #86868b;
+          --faint: #6e6e73;
+          --hair: #333336;
+          --accent: #2997ff;
+          --shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        line-height: 1.7;
+      }
+      a { color: var(--accent); }
+      .page { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 48px); }
+
+      /* ---------- two equal columns: Phoel fixed on the left, photo wall scrolling on the right ---------- */
+      .layout {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 4.5vw, 72px); align-items: start;
+      }
+      /* the left column stays put while the photo wall scrolls past it */
+      .col-left {
+        min-width: 0;
+        position: sticky; top: 0;
+        max-height: 100vh; overflow-y: auto;
+        scrollbar-width: none; -ms-overflow-style: none;
+        padding-bottom: 28px;
+      }
+      .col-left::-webkit-scrollbar { display: none; }
+
+      /* ---------- the original /phoel/ page, unchanged ---------- */
+      .orig { padding-top: clamp(56px, 9vw, 104px); max-width: 600px; }
+      .orig h1 { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+      .orig .sub { margin-top: 12px; font-size: 16px; color: var(--muted); }
+      .orig .zh { font-size: 14px; color: var(--muted); margin-top: 4px; }
+      .orig p { margin: 24px 0 0; font-size: 17px; color: var(--ink-soft); max-width: 600px; }
+      .orig p.zh { margin-top: 4px; }
+      .orig .brand { margin-top: 32px; font-size: 16px; color: var(--ink-soft); line-height: 2.2; }
+      .orig .brand b { font-weight: 700; color: var(--ink); }
+      .orig footer { margin-top: 56px; font-size: 13px; color: var(--faint); }
+      .orig footer a { color: var(--accent); text-decoration: none; display: inline-block; padding: 6px 0; }
+      .orig footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      /* ---------- section label (photo wall only) ---------- */
+      .sec-label {
+        font-size: 13px; font-weight: 600; color: var(--muted);
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        padding-bottom: 16px;
+      }
+      .sec-label .zh { letter-spacing: 0.2em; font-weight: 400; }
+
+      /* ---------- photo wall ---------- */
+      .wall-wrap { padding-top: clamp(56px, 9vw, 104px); min-width: 0; }
+      /* a gallery wall, not a grid: the photos hang bare — no frames, no
+         mounts, no borders, each photo's own edge is its edge — clustered
+         tight around one large focal photo, the rest stepping away from
+         it diagonally, big and small, landscape and portrait mixed.
+         Twelve fine columns underneath let the pieces pack densely and
+         interlock without ever overlapping. */
+      .wall {
+        display: grid; grid-template-columns: repeat(12, 1fr);
+        grid-auto-rows: 34px; grid-auto-flow: dense; gap: 13px;
+      }
+      .tile {
+        margin: 0;
+        min-width: 0; min-height: 0;
+        display: flex; flex-direction: column;
+        transform: translateY(var(--off, 0px));
+      }
+      /* the cluster, first set of ten and the second set alike:
+         one tall focal photo, everything else gathered around it */
+      .tile:nth-of-type(1), .tile:nth-of-type(11)
+        { grid-column: span 5; grid-row: span 7; }   /* the focal photo, tall and large */
+      .tile:nth-of-type(2), .tile:nth-of-type(12)
+        { grid-column: span 4; grid-row: span 4; }   /* landscape beside the focal */
+      .tile:nth-of-type(3), .tile:nth-of-type(13)
+        { grid-column: span 3; grid-row: span 3; }   /* small square, top corner */
+      .tile:nth-of-type(4), .tile:nth-of-type(14)
+        { grid-column: span 3; grid-row: span 5; }   /* upright portrait */
+      .tile:nth-of-type(5), .tile:nth-of-type(15)
+        { grid-column: span 4; grid-row: span 3; }   /* low landscape */
+      .tile:nth-of-type(6), .tile:nth-of-type(16)
+        { grid-column: span 3; grid-row: span 4; }   /* small upright */
+      .tile:nth-of-type(7), .tile:nth-of-type(17)
+        { grid-column: span 4; grid-row: span 4; }   /* medium square-ish */
+      .tile:nth-of-type(8), .tile:nth-of-type(18)
+        { grid-column: span 3; grid-row: span 3; }   /* mini */
+      .tile:nth-of-type(9), .tile:nth-of-type(19)
+        { grid-column: span 5; grid-row: span 3; }   /* wide landscape along the bottom */
+      .tile:nth-of-type(10), .tile:nth-of-type(20)
+        { grid-column: span 3; grid-row: span 4; }   /* last upright */
+      /* every frame leans at its own slight angle, like prints pinned up by hand */
+      .tile:nth-of-type(1), .tile:nth-of-type(18) { --rot: -1.8deg; }
+      .tile:nth-of-type(2)  { --rot: 2.4deg; }
+      .tile:nth-of-type(3), .tile:nth-of-type(20) { --rot: -2.6deg; }
+      .tile:nth-of-type(4)  { --rot: 1.4deg; }
+      .tile:nth-of-type(5)  { --rot: -1.2deg; }
+      .tile:nth-of-type(6)  { --rot: -2.2deg; }
+      .tile:nth-of-type(7), .tile:nth-of-type(17) { --rot: 2.6deg; }
+      .tile:nth-of-type(8), .tile:nth-of-type(11) { --rot: 1.8deg; }
+      .tile:nth-of-type(9)  { --rot: -1.6deg; }
+      .tile:nth-of-type(10) { --rot: -2.4deg; }
+      .tile:nth-of-type(12), .tile:nth-of-type(14) { --rot: 2.2deg; }
+      .tile:nth-of-type(13) { --rot: -1.4deg; }
+      .tile:nth-of-type(15) { --rot: -2deg; }
+      .tile:nth-of-type(16) { --rot: 1.2deg; }
+      .tile:nth-of-type(19) { --rot: 2deg; }
+      /* and each one sits a little higher or lower than its neighbours,
+         so the cluster drifts diagonally instead of lining up in rows */
+      .tile:nth-of-type(2)  { --off: 8px; }
+      .tile:nth-of-type(3), .tile:nth-of-type(13) { --off: -4px; }
+      .tile:nth-of-type(5), .tile:nth-of-type(18) { --off: 8px; }
+      .tile:nth-of-type(7)  { --off: 5px; }
+      .tile:nth-of-type(9)  { --off: 8px; }
+      .tile:nth-of-type(12) { --off: 7px; }
+      .tile:nth-of-type(14) { --off: 4px; }
+      .tile:nth-of-type(16) { --off: 8px; }
+      .tile:nth-of-type(20) { --off: 5px; }
+      .tile .flip {
+        position: absolute; inset: 0;
+        transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(.3,.7,.3,1);
+      }
+      .tile.flipped .flip { transform: rotateY(180deg); }
+      .tile .face {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        background: var(--hair);
+      }
+      .tile .face.back { transform: rotateY(180deg); }
+      /* the photo itself, bare on the wall: square corners, no frame and
+         no card behind it — just a soft shadow where it lifts off the wall */
+      .tile .ph {
+        position: relative; perspective: 900px;
+        flex: 1 1 auto; min-height: 0;
+        overflow: hidden;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.20), 0 2px 6px rgba(0, 0, 0, 0.14);
+        transform: rotate(var(--rot, 0deg));
+        transition: transform 0.45s ease;
+      }
+      /* a photo straightens up while you look at it */
+      .tile:hover .ph { transform: rotate(0deg); }
+      /* a small hand-written-style label under each photo — text only,
+         never a frame or a plaque */
+      .tile figcaption {
+        flex: 0 0 auto;
+        margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.4;
+        display: flex; justify-content: space-between; gap: 8px; padding: 0 2px;
+      }
+      .tile figcaption .zh { letter-spacing: 0.16em; }
+      /* divider between one set of ten frames and the next */
+      .wall-more {
+        grid-column: 1 / -1; align-self: start;
+        display: flex; justify-content: space-between; gap: 12px;
+        border-top: 1px solid var(--hair); padding-top: 14px; margin-top: 8px;
+        font-size: 12.5px; font-weight: 500; color: var(--muted);
+      }
+      .wall-more .zh { letter-spacing: 0.18em; font-weight: 400; }
+      .wall-hint { margin: 18px 4px 0; font-size: 13.5px; color: var(--muted); }
+      .wall-hint .zh { letter-spacing: 0.08em; }
+      @media (prefers-reduced-motion: reduce) {
+        .tile .flip { transition: none; }
+        .tile .ph { transition: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      @media (max-width: 980px) {
+        .layout { grid-template-columns: minmax(0, 1fr); }
+        .col-left { position: static; max-height: none; overflow: visible; padding-bottom: 0; }
+        .wall-wrap { padding-top: 0; padding-bottom: clamp(36px, 6vw, 60px); }
+        /* stacked below the left column, the wall keeps a modest width
+           instead of stretching every photo to full phone/tablet width */
+        .wall { max-width: 560px; grid-auto-rows: 30px; }
+      }
+      @media (max-width: 640px) {
+        /* phones: the same cluster squeezed onto six columns — the focal
+           photo stays the biggest, the rest gather around it in pairs */
+        .wall { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 30px; gap: 10px; }
+        .tile:nth-of-type(1), .tile:nth-of-type(11)
+          { grid-column: span 4; grid-row: span 6; }   /* focal */
+        .tile:nth-of-type(2), .tile:nth-of-type(12)
+          { grid-column: span 2; grid-row: span 3; }
+        .tile:nth-of-type(3), .tile:nth-of-type(13)
+          { grid-column: span 2; grid-row: span 3; }
+        .tile:nth-of-type(4), .tile:nth-of-type(14)
+          { grid-column: span 3; grid-row: span 4; }
+        .tile:nth-of-type(5), .tile:nth-of-type(15)
+          { grid-column: span 3; grid-row: span 3; }
+        .tile:nth-of-type(6), .tile:nth-of-type(16)
+          { grid-column: span 3; grid-row: span 4; }
+        .tile:nth-of-type(7), .tile:nth-of-type(17)
+          { grid-column: span 3; grid-row: span 3; }
+        .tile:nth-of-type(8), .tile:nth-of-type(18)
+          { grid-column: span 3; grid-row: span 3; }
+        .tile:nth-of-type(9), .tile:nth-of-type(19)
+          { grid-column: span 6; grid-row: span 3; }   /* wide along the bottom */
+        .tile:nth-of-type(10), .tile:nth-of-type(20)
+          { grid-column: span 6; grid-row: span 3; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <div class="layout">
+      <main class="col-left">
+        <div class="orig">
+          <h1>Phoel</h1>
+          <div class="sub">Owner of iupp.me</div>
+          <div class="zh">iupp.me 的主人</div>
+          <p>This is my corner. iupp.me is a little world of my own.</p>
+          <p class="zh">這裡是我的角落。iupp.me 是屬於我的一方天地。</p>
+          <div class="brand">
+            <b>I</b> — Self · 自我<br />
+            <b>U</b> — Unbound · 不受束縛<br />
+            <b>PP</b> — Purely Personal · 純粹私人
+          </div>
+          <p>I, unbound. Purely personal.</p>
+          <footer><a href="https://iupp.me">← Back to iupp.me · 回到 iupp.me</a></footer>
+        </div>
+      </main>
+
+      <aside class="wall-wrap" aria-label="Photo wall">
+        <div class="sec-label"><span>Photo wall · 10 at a time</span><span class="zh">照片牆 · 一版十張</span></div>
+        <div class="wall" id="wall">
+          <figure class="tile t-piano wide">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-01.jpg" alt="Piano keys in black and white, close up" />
+              <img class="face back" src="assets/photo-02.jpg" alt="A vinyl record turning on a player" />
+            </div></div>
+            <figcaption><span class="cap-en">Piano, up close</span><span class="zh cap-zh">鋼琴</span></figcaption>
+          </figure>
+          <figure class="tile t-street">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-03.jpg" alt="An empty city street at dusk" />
+              <img class="face back" src="assets/photo-04.jpg" alt="A cup of coffee on a café table" />
+            </div></div>
+            <figcaption><span class="cap-en">Street at dusk</span><span class="zh cap-zh">黃昏的街</span></figcaption>
+          </figure>
+          <figure class="tile t-desk">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-05.jpg" alt="A notebook and a cup of coffee on a desk by the window" />
+              <img class="face back" src="assets/photo-01.jpg" alt="Piano keys in black and white, close up" />
+            </div></div>
+            <figcaption><span class="cap-en">The desk</span><span class="zh cap-zh">書桌</span></figcaption>
+          </figure>
+          <figure class="tile t-sea wide">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-06.jpg" alt="Sunset over the sea" />
+              <img class="face back" src="assets/photo-03.jpg" alt="An empty city street at dusk" />
+            </div></div>
+            <figcaption><span class="cap-en">Sea, last light</span><span class="zh cap-zh">海邊日落</span></figcaption>
+          </figure>
+          <figure class="tile t-camera">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-07.jpg" alt="Hands holding a film camera over printed photographs" />
+              <img class="face back" src="assets/photo-08.jpg" alt="Sunlight on a forest path" />
+            </div></div>
+            <figcaption><span class="cap-en">Film camera</span><span class="zh cap-zh">菲林相機</span></figcaption>
+          </figure>
+          <figure class="tile t-forest">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-08.jpg" alt="Sunlight on a forest path" />
+              <img class="face back" src="assets/photo-05.jpg" alt="A notebook and a cup of coffee on a desk by the window" />
+            </div></div>
+            <figcaption><span class="cap-en">Forest path</span><span class="zh cap-zh">林間小路</span></figcaption>
+          </figure>
+          <figure class="tile t-library wide">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-09.jpg" alt="An old library with tall wooden shelves" />
+              <img class="face back" src="assets/photo-06.jpg" alt="Sunset over the sea" />
+            </div></div>
+            <figcaption><span class="cap-en">The library</span><span class="zh cap-zh">圖書館</span></figcaption>
+          </figure>
+          <figure class="tile t-sq">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-02.jpg" alt="A vinyl record turning on a player" />
+              <img class="face back" src="assets/photo-04.jpg" alt="A cup of coffee on a café table" />
+            </div></div>
+            <figcaption><span class="cap-en">Vinyl, turning</span><span class="zh cap-zh">黑膠</span></figcaption>
+          </figure>
+          <figure class="tile t-port t-off">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-04.jpg" alt="A cup of coffee on a café table" />
+              <img class="face back" src="assets/photo-02.jpg" alt="A vinyl record turning on a player" />
+            </div></div>
+            <figcaption><span class="cap-en">Coffee break</span><span class="zh cap-zh">咖啡</span></figcaption>
+          </figure>
+          <figure class="tile t-w8 wide">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-03.jpg" alt="An empty city street at dusk" />
+              <img class="face back" src="assets/photo-06.jpg" alt="Sunset over the sea" />
+            </div></div>
+            <figcaption><span class="cap-en">Street at dusk</span><span class="zh cap-zh">黃昏的街</span></figcaption>
+          </figure>
+          <div class="wall-more"><span>11 — 20</span><span class="zh">往下滑 · 更多照片</span></div>
+          <figure class="tile t-port">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-06.jpg" alt="Sunset over the sea" />
+              <img class="face back" src="assets/photo-09.jpg" alt="An old library with tall wooden shelves" />
+            </div></div>
+            <figcaption><span class="cap-en">Sea, last light</span><span class="zh cap-zh">海邊日落</span></figcaption>
+          </figure>
+          <figure class="tile t-sq t-off">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-09.jpg" alt="An old library with tall wooden shelves" />
+              <img class="face back" src="assets/photo-01.jpg" alt="Piano keys in black and white, close up" />
+            </div></div>
+            <figcaption><span class="cap-en">The library</span><span class="zh cap-zh">圖書館</span></figcaption>
+          </figure>
+          <figure class="tile t-w16 wide">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-01.jpg" alt="Piano keys in black and white, close up" />
+              <img class="face back" src="assets/photo-03.jpg" alt="An empty city street at dusk" />
+            </div></div>
+            <figcaption><span class="cap-en">Piano, up close</span><span class="zh cap-zh">鋼琴</span></figcaption>
+          </figure>
+          <figure class="tile t-sq">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-04.jpg" alt="A cup of coffee on a café table" />
+              <img class="face back" src="assets/photo-08.jpg" alt="Sunlight on a forest path" />
+            </div></div>
+            <figcaption><span class="cap-en">Coffee break</span><span class="zh cap-zh">咖啡</span></figcaption>
+          </figure>
+          <figure class="tile t-port t-off">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-07.jpg" alt="Hands holding a film camera over printed photographs" />
+              <img class="face back" src="assets/photo-05.jpg" alt="A notebook and a cup of coffee on a desk by the window" />
+            </div></div>
+            <figcaption><span class="cap-en">Film camera</span><span class="zh cap-zh">菲林相機</span></figcaption>
+          </figure>
+          <figure class="tile t-w8 wide">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-08.jpg" alt="Sunlight on a forest path" />
+              <img class="face back" src="assets/photo-07.jpg" alt="Hands holding a film camera over printed photographs" />
+            </div></div>
+            <figcaption><span class="cap-en">Forest path</span><span class="zh cap-zh">林間小路</span></figcaption>
+          </figure>
+          <figure class="tile t-sq">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-05.jpg" alt="A notebook and a cup of coffee on a desk by the window" />
+              <img class="face back" src="assets/photo-02.jpg" alt="A vinyl record turning on a player" />
+            </div></div>
+            <figcaption><span class="cap-en">The desk</span><span class="zh cap-zh">書桌</span></figcaption>
+          </figure>
+          <figure class="tile t-tallp t-off">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-03.jpg" alt="An empty city street at dusk" />
+              <img class="face back" src="assets/photo-04.jpg" alt="A cup of coffee on a café table" />
+            </div></div>
+            <figcaption><span class="cap-en">Street at dusk</span><span class="zh cap-zh">黃昏的街</span></figcaption>
+          </figure>
+          <figure class="tile t-w16 wide">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-02.jpg" alt="A vinyl record turning on a player" />
+              <img class="face back" src="assets/photo-06.jpg" alt="Sunset over the sea" />
+            </div></div>
+            <figcaption><span class="cap-en">Vinyl, turning</span><span class="zh cap-zh">黑膠</span></figcaption>
+          </figure>
+          <figure class="tile t-sq">
+            <div class="ph"><div class="flip">
+              <img class="face front" src="assets/photo-06.jpg" alt="Sunset over the sea" />
+              <img class="face back" src="assets/photo-01.jpg" alt="Piano keys in black and white, close up" />
+            </div></div>
+            <figcaption><span class="cap-en">Sea, last light</span><span class="zh cap-zh">海邊日落</span></figcaption>
+          </figure>
+        </div>
+        <p class="wall-hint">Ten photos to a view, and more below — each one turns over on its own, every few seconds. <span class="zh">一版十張，往下滑還有更多；照片每隔幾秒會自己翻一面。</span></p>
+      </aside>
+      </div>
+
+    </div>
+
+    <script>
+      // ---- photo wall: one frame turns over every few seconds ----
+      var POOL = [
+        { src: 'assets/photo-01.jpg',   alt: 'Piano keys in black and white, close up',                    en: 'Piano, up close', zh: '鋼琴' },
+        { src: 'assets/photo-03.jpg',  alt: 'An empty city street at dusk',                               en: 'Street at dusk',  zh: '黃昏的街' },
+        { src: 'assets/photo-05.jpg',    alt: 'A notebook and a cup of coffee on a desk by the window',     en: 'The desk',        zh: '書桌' },
+        { src: 'assets/photo-06.jpg',     alt: 'Sunset over the sea',                                        en: 'Sea, last light', zh: '海邊日落' },
+        { src: 'assets/photo-07.jpg',  alt: 'Hands holding a film camera over printed photographs',       en: 'Film camera',     zh: '菲林相機' },
+        { src: 'assets/photo-08.jpg',  alt: 'Sunlight on a forest path',                                  en: 'Forest path',     zh: '林間小路' },
+        { src: 'assets/photo-09.jpg', alt: 'An old library with tall wooden shelves',                    en: 'The library',     zh: '圖書館' },
+        { src: 'assets/photo-02.jpg',   alt: 'A vinyl record turning on a player',                         en: 'Vinyl, turning',  zh: '黑膠' },
+        { src: 'assets/photo-04.jpg',  alt: 'A cup of coffee on a café table',                            en: 'Coffee break',    zh: '咖啡' }
+      ];
+      POOL.forEach(function (p) { var im = new Image(); im.src = p.src; });
+      var wallTiles = [];
+      document.querySelectorAll('#wall .tile').forEach(function (el, i) {
+        wallTiles.push({
+          el: el,
+          front: el.querySelector('.face.front'),
+          back: el.querySelector('.face.back'),
+          capEn: el.querySelector('.cap-en'),
+          capZh: el.querySelector('.cap-zh'),
+          flipped: false,
+          cur: i
+        });
+      });
+      var poolPtr = 7, tilePtr = 0, wallTimer = null;
+      function flipNext() {
+        if (document.hidden || !wallTiles.length) return;
+        var t = wallTiles[tilePtr % wallTiles.length]; tilePtr++;
+        var idx = poolPtr % POOL.length; poolPtr++;
+        if (idx === t.cur) { idx = poolPtr % POOL.length; poolPtr++; }
+        var hiddenFace = t.flipped ? t.front : t.back;
+        hiddenFace.src = POOL[idx].src; hiddenFace.alt = POOL[idx].alt;
+        t.cur = idx; t.flipped = !t.flipped;
+        t.el.classList.toggle('flipped', t.flipped);
+        setTimeout(function () {
+          if (t.capEn) t.capEn.textContent = POOL[idx].en;
+          if (t.capZh) t.capZh.textContent = POOL[idx].zh;
+        }, 380);
+      }
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion && wallTiles.length) {
+        wallTimer = setInterval(flipNext, 3200);
+        var wallEl = document.getElementById('wall');
+        if (wallEl) {
+          wallEl.addEventListener('mouseenter', function () { clearInterval(wallTimer); wallTimer = null; });
+          wallEl.addEventListener('mouseleave', function () {
+            if (!wallTimer) wallTimer = setInterval(flipNext, 3200);
+          });
+        }
+      }
+    </script>
+  </body>
 </html>
