@@ -34,10 +34,24 @@
   .piano { flex:1; min-width:320px; }
   .piano h2 { font-size:13px; letter-spacing:0.2em; color:#aaa; margin-bottom:2px; font-weight:400; text-transform:lowercase; }
   .keys { display:flex; height:220px; position:relative; border:1px solid #111; border-radius:0 0 8px 8px; overflow:hidden; background:#fff; }
-  .key { flex:1; border-right:1px solid #ddd; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; text-decoration:none; color:#111; font-size:14px; background:#fff; }
+  .key { flex:1; border-right:1px solid #ddd; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; text-decoration:none; color:#111; font-size:14px; background:#fff; transition:color .6s ease; }
   .key:last-child { border-right:none; }
   .key:hover { background:#f5f5f5; }
   .key.black { position:absolute; top:0; width:72px; height:130px; background:#111; color:#fff; z-index:2; border-radius:0 0 6px 6px; font-size:11px; white-space:nowrap; }
+  /* 桌面：平时隐藏，鼠标悬停才显示 */
+  @media (hover:hover) {
+    .key { color:transparent; }
+    .key:hover { color:#111; }
+    .key.black { color:transparent; }
+    .key.black:hover { color:#fff; }
+  }
+  /* 手机 / 平板：5 秒显示、5 秒隐藏，10 秒循环 */
+  @keyframes labelCycleDark { 0%,45% { color:#111; } 50%,95% { color:transparent; } 100% { color:#111; } }
+  @keyframes labelCycleLight { 0%,45% { color:#fff; } 50%,95% { color:transparent; } 100% { color:#fff; } }
+  @media (hover:none) {
+    .key { animation:labelCycleDark 10s linear infinite; }
+    .key.black { animation:labelCycleLight 10s linear infinite; }
+  }
   .key.nolink { opacity:0.35; cursor:default; }
   .key.nolink:hover { background:#fff; }
   .key.black.nolink:hover { background:#111; }
