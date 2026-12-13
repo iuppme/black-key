@@ -4,13 +4,13 @@
 <title>iupp.me Blog</title>
 <link>https://iupp.me/blog/</link>
 <description>Notes, in my own words — written at home, kept at home. 寫在自己家裡的話。</description>
-<language>zh-CN</language>
+<language>en</language>
 <item>
-<title>你好，博客</title>
+<title>Hello, Blog</title>
 <link>https://iupp.me/blog/hello/</link>
 <guid>https://iupp.me/blog/hello/</guid>
 <pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
-<description>想寫的東西，寫在 X 上很快，寫在自己站上才算留下。第一篇，寫給這個剛剛開張的小角落。</description>
+<description>Writing on X is quick. Writing here is keeping. The first post, for this small corner that just opened. 想寫的東西，寫在 X 上很快，寫在自己站上才算留下。</description>
 </item>
 </channel>
 </rss>
