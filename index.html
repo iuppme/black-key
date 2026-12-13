@@ -37,8 +37,8 @@
   /* 横排钢琴键 */
   .piano { flex:1; min-width:320px; }
   .piano h2 { font-size:13px; letter-spacing:0.2em; color:#aaa; margin-bottom:2px; font-weight:400; text-transform:lowercase; }
-  .keys { display:flex; height:220px; position:relative; border:1px solid #111; border-radius:0 0 8px 8px; overflow:hidden; background:#fff; touch-action:none; }
-  .key { flex:1; border-right:1px solid #ddd; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; text-decoration:none; color:#111; font-size:14px; background:#fff; transition:color .6s ease; }
+  .keys { display:flex; height:220px; position:relative; border:1px solid #111; border-radius:0 0 8px 8px; overflow:hidden; background:#fff; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+  .key { flex:1; border-right:1px solid #ddd; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; text-decoration:none; color:#111; font-size:14px; background:#fff; transition:color .6s ease; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   .key:last-child { border-right:none; }
   .key:hover { background:#f5f5f5; }
   .key.black { position:absolute; top:0; width:72px; height:130px; background:#111; color:#fff; z-index:2; border-radius:0 0 6px 6px; font-size:11px; white-space:nowrap; }
@@ -191,6 +191,8 @@ if(keysEl){
   keysEl.addEventListener('click', e=>{
     if(touchSlid){ e.preventDefault(); e.stopPropagation(); touchSlid=false; }
   }, true);
+  // iOS Safari: stop long-press from opening the link preview / callout.
+  keysEl.addEventListener('contextmenu', e=>{ e.preventDefault(); });
 }
 </script>
 </body>
