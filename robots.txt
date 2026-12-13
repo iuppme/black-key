@@ -1,0 +1,32 @@
+# iupp.me — robots.txt
+# Allow the AI crawlers Joe likes. Claude is not welcome here.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: DeepseekBot
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
