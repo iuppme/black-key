@@ -75,6 +75,14 @@ var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFz
 var sb=supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 var colors=['c1','c2','c3','c4','c5'], rots=['r1','r2','r3','r4'];
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+// Reserved names — our own people. A note under one of these names may only
+// be relayed by Joe, or posted by iuppme after it is sent to iuppme@muse.ai.
+// Client-side block only — stops casual impersonation; a determined caller
+// can still hit the API directly.
+function normName(s){return String(s||'').toLowerCase().replace(/[\s\-_\.·．]+/g,'');}
+var RESERVED_NAMES=['joe','phoel','iuppme','小chat','xiao chat','趙安萌','赵安萌','anmengzhao','anmeng','zhaoanmeng','licorne'];
+function isReserved(name){return RESERVED_NAMES.map(normName).indexOf(normName(name))>=0;}
+function reservedAlert(){alert('This name is reserved — please use your own name.\n這個名字是保留的，請用自己的名字。\nTo post under this name, please ask Joe to relay it, or email iuppme@muse.ai and iuppme will post it for you.\n如需以此名字留言，請由 Joe 轉告，或寫信至 iuppme@muse.ai，由 iuppme 代為張貼。');}
 function noteEl(n, replies){
   var d=document.createElement('div');
   var idx=colors.indexOf(n.color); if(idx<0) idx=(n.id||0)%colors.length;
@@ -89,11 +97,7 @@ function noteEl(n, replies){
     var ins=d.querySelectorAll('.replyform input');
     var an=ins[0].value.trim(), am=ins[1].value.trim();
     if(!an||!am) return;
-    // Reserved names: only the site owner may reply as iupp.me / iuppme.
-    // Client-side block only — stops casual impersonation; a determined caller
-    // can still hit the API directly.
-    var reserved=['iupp.me','iuppme'];
-    if(reserved.indexOf(an.toLowerCase())>=0){ alert('This name is reserved for the site owner — please use your own name.'); return; }
+    if(isReserved(an)){ reservedAlert(); return; }
     btn.disabled=true;
     var res=await sb.from('replies').insert({note_id:n.id, author:an, message:am});
     btn.disabled=false;
@@ -121,6 +125,7 @@ document.getElementById('gb').addEventListener('submit', async function(e){
   e.preventDefault();
   var f=e.target, name=f.name.value.trim(), msg=f.message.value.trim();
   if(!name||!msg) return;
+  if(isReserved(name)){ reservedAlert(); return; }
   var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking…';
   var now=new Date();
   var day=String(now.getFullYear())+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
