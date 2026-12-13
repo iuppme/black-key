@@ -163,9 +163,10 @@ document.addEventListener('click', e=>{
 // Mobile hover: slide a finger across the piano, each key it passes plays.
 // This is the touch equivalent of hovering on desktop.
 const keysEl=document.querySelector('.keys');
-let slideKey=null;
+let slideKey=null, touchSlid=false;
 if(keysEl){
   keysEl.addEventListener('touchstart', e=>{
+    touchSlid=false;
     const k=e.target.closest('.key');
     if(k){
       slideKey=k;
@@ -179,13 +180,17 @@ if(keysEl){
     const el=document.elementFromPoint(t.clientX, t.clientY);
     const k=el && el.closest ? el.closest('.key') : null;
     if(k && k!==slideKey){
-      slideKey=k;
+      slideKey=k; touchSlid=true;
       const f=parseFloat(k.dataset.note||'0');
       if(f) play(f);
     }
   }, {passive:false});
   keysEl.addEventListener('touchend', ()=>{ slideKey=null; });
   keysEl.addEventListener('touchcancel', ()=>{ slideKey=null; });
+  // If the finger slid to another key, don't open the link it lifts on.
+  keysEl.addEventListener('click', e=>{
+    if(touchSlid){ e.preventDefault(); e.stopPropagation(); touchSlid=false; }
+  }, true);
 }
 </script>
 </body>
