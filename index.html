@@ -114,6 +114,14 @@
   }
   @media (prefers-reduced-motion:reduce){ .sheet-backdrop, .sheet, .sheet-backdrop.closing, .sheet-backdrop.closing .sheet { animation:none; } .sheet-close { transition:none; } }
   @media (max-width:700px){ .wrap { flex-direction:column; gap:40px; align-items:stretch; } .left, .piano { width:100%; min-width:0; } }
+  /* Piano materialises from particles after the wordmark/slogan animation */
+  .piano { position:relative; }
+  html.particle-on .piano h2, html.particle-on .piano .keys, html.particle-on .piano .guestbook { opacity:0; }
+  html.particle-on .piano h2, html.particle-on .piano .guestbook { transform:translateY(6px); }
+  .piano h2, .piano .guestbook { transition:opacity .6s ease, transform .6s ease; }
+  .piano .guestbook { transition-delay:.18s; }
+  html.particle-on .piano.revealed .keys { opacity:1; transition:opacity .7s ease; }
+  .piano .particle-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:6; }
 html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
   html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
 </style>
@@ -514,6 +522,65 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
   var t0 = Date.now();
   function tick() { document.documentElement.classList.toggle('labels-off', Math.floor((Date.now() - t0) / 8000) % 2 === 1); }
   setInterval(tick, 500);
+})();
+</script>
+<script>
+// The piano gathers itself out of particles once the text has arrived.
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var piano = document.querySelector('.piano');
+  var keys = document.querySelector('.keys');
+  if (!piano || !keys || !document.createElement('canvas').getContext) return;
+  document.documentElement.classList.add('particle-on');
+  function start() {
+    var W = piano.clientWidth, H = piano.clientHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var canvas = document.createElement('canvas');
+    canvas.className = 'particle-canvas';
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    piano.appendChild(canvas);
+    var ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
+    var kx = keys.offsetLeft, ky = keys.offsetTop, kw = keys.clientWidth, kh = keys.clientHeight;
+    var targets = [];
+    function add(x, y, c, s) { targets.push({ x: x, y: y, c: c, s: s }); }
+    var x, y, i;
+    for (x = 0; x <= kw; x += 6) { add(kx + x, ky, '#111', 2); add(kx + x, ky + kh, '#111', 2); }
+    for (y = 0; y <= kh; y += 6) { add(kx, ky + y, '#111', 2); add(kx + kw, ky + y, '#111', 2); }
+    [0.25, 0.5, 0.75].forEach(function (f) {
+      for (y = 0; y <= kh; y += 7) add(kx + kw * f, ky + y, '#c9c2b4', 1.6);
+    });
+    var bw = Math.min(72, Math.max(52, kw * 0.16));
+    [0.20, 0.45, 0.70].forEach(function (f) {
+      for (x = 0; x <= bw; x += 6) for (y = 0; y <= 130; y += 6)
+        add(kx + kw * f + x, ky + y, '#111', 2.4);
+    });
+    for (i = 0; i < 260; i++) add(kx + Math.random() * kw, ky + Math.random() * kh, '#ddd5c6', 1.5);
+    var parts = targets.map(function (t) {
+      var a = Math.random() * Math.PI * 2, r = 60 + Math.random() * Math.max(W, H) * 0.55;
+      return { tx: t.x, ty: t.y, c: t.c, s: t.s,
+               sx: W / 2 + Math.cos(a) * r, sy: H / 2 + Math.sin(a) * r * 0.7,
+               delay: Math.random() * 0.35 };
+    });
+    var D = 1500, t0 = performance.now(), revealed = false;
+    function frame(now) {
+      var p = Math.min(1, (now - t0) / D);
+      ctx.clearRect(0, 0, W, H);
+      parts.forEach(function (pt) {
+        var q = Math.min(1, Math.max(0, (p - pt.delay) / (1 - pt.delay)));
+        var e = 1 - Math.pow(1 - q, 3);
+        var px = pt.sx + (pt.tx - pt.sx) * e, py = pt.sy + (pt.ty - pt.sy) * e;
+        ctx.globalAlpha = Math.min(1, q * 1.6) * (p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.18) : 1);
+        ctx.fillStyle = pt.c;
+        ctx.beginPath(); ctx.arc(px, py, pt.s, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (p > 0.72 && !revealed) { revealed = true; piano.classList.add('revealed'); }
+      if (p < 1) requestAnimationFrame(frame);
+      else { piano.classList.add('revealed'); document.documentElement.classList.remove('particle-on'); canvas.remove(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  setTimeout(start, 1750);
 })();
 </script>
 </body>
