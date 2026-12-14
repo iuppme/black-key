@@ -49,13 +49,12 @@
     .key.black { color:transparent; }
     .key.black:hover { color:#fff; }
   }
-  /* Touch devices: top-row labels show for 8 seconds, then hide for 8 */
-  @keyframes labelCycle { 0%,47% { color:#111; } 50%,97% { color:transparent; } 100% { color:#111; } }
+  /* Touch devices: top-row labels show for 8 seconds, then hide for 8, all four on one shared clock */
   @media (hover:none) {
-    .key:not(.black) { animation:labelCycle 16s linear infinite; }
-    .key.door[aria-expanded="true"], .key:focus-visible { animation:none; }
+    .key:not(.black) { transition:color .5s ease; }
+    html.labels-off .key:not(.black) { color:transparent; }
+    html.labels-off .key.door[aria-expanded="true"], html.labels-off .key:focus-visible { color:#111; }
   }
-  @media (hover:none) and (prefers-reduced-motion:reduce) { .key:not(.black) { animation:none; } }
   /* 4: keyboard focus — reveal the label and show a clear focus ring */
   .key:focus-visible { color:#111; background:#F4F0E8; outline:2px solid #111; outline-offset:-4px; }
   .key.black:focus-visible { color:#fff; background:#111; outline:2px solid #fff; outline-offset:-4px; }
@@ -504,6 +503,14 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
   e.preventDefault();
   openSheet(e.currentTarget.getAttribute('href'), e.currentTarget);
 });
+// One clock for the four top labels on touch devices, so they always appear and disappear together.
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover:none)').matches) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var t0 = Date.now();
+  function tick() { document.documentElement.classList.toggle('labels-off', Math.floor((Date.now() - t0) / 8000) % 2 === 1); }
+  setInterval(tick, 500);
+})();
 </script>
 </body>
 </html>
