@@ -1,8 +1,8 @@
 // iupp.me service worker: the network always comes first, the saved copy
 // is only for when there is no connection.
-const CACHE = 'iupp-v1';
+const CACHE = 'iupp-v2';
 const SHELL = ['/', '/phoel/', '/zhao-anmeng/', '/iuppme/', '/chat/', '/blog/', '/blog/hello/', '/guestbook/',
-  '/pwa.js', '/manifest.webmanifest', '/apple-touch-icon.png', '/favicon.png'];
+  '/pwa.js', '/share.js', '/manifest.webmanifest', '/apple-touch-icon.png', '/favicon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
