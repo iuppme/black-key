@@ -97,7 +97,10 @@ function qrCode(text){
     h2:      ['serif', 37, INK, 52, 64, 600],
     h2Zh:    ['serif', 28, MUTE, 40, 6, 600],
     p:       ['serif', 33, '#1E1E1E', 54, 24, 400],
-    pZh:     ['serif', 30, ZH, 50, 12, 400]
+    pZh:     ['serif', 30, ZH, 50, 12, 400],
+    leadZhMain: ['serif', 35, INK, 54, 48, 400],
+    h2ZhMain:   ['serif', 33, INK, 46, 44, 600],
+    pZhMain:    ['serif', 31, INK, 50, 20, 400]
   };
 
   function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
@@ -108,15 +111,22 @@ function qrCode(text){
     add('title', text(wrap.querySelector('h1')));
     add('titleZh', text(wrap.querySelector('.title-zh')));
     add('meta', text(wrap.querySelector('.meta')));
-    add('lead', text(wrap.querySelector('.lead')));
-    add('leadZh', text(wrap.querySelector('.lead-zh')));
+    var zhFirst = wrap.getAttribute('data-share-first') === 'zh';
+    if (zhFirst) add('leadZhMain', text(wrap.querySelector('.lead-zh')));
+    else {
+      add('lead', text(wrap.querySelector('.lead')));
+      add('leadZh', text(wrap.querySelector('.lead-zh')));
+    }
     var nodes = wrap.querySelectorAll('h2, p:not(.lead):not(.lead-zh):not(.title-zh):not(.meta):not(.eyebrow)');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.tagName === 'H2') {
         var zh = el.querySelector('.zh'), en = el.cloneNode(true), z = en.querySelector('.zh');
         if (z) z.remove();
-        add('h2', text(en)); add('h2Zh', text(zh));
+        if (zhFirst) { if (zh) add('h2ZhMain', text(zh)); }
+        else { add('h2', text(en)); add('h2Zh', text(zh)); }
+      } else if (zhFirst) {
+        if (el.classList.contains('zh-p') || el.classList.contains('zh')) add('pZhMain', text(el));
       } else if (el.classList.contains('zh')) add('pZh', text(el));
       else add('p', text(el));
     }
