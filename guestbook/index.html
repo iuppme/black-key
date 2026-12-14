@@ -70,8 +70,9 @@ html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","H
     <div class="notes" id="notes">
       <div class="note write r2" id="write-note">
         <form id="gb">
-          <input name="name" type="text" placeholder="Your name" required>
-          <textarea name="message" placeholder="Write it here…" required></textarea>
+          <input name="name" type="text" placeholder="Your name" maxlength="40" required>
+          <textarea name="message" placeholder="Write it here…" maxlength="500" required></textarea>
+          <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <button type="submit">Stick it on</button>
         </form>
       </div>
@@ -83,6 +84,7 @@ html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","H
 var SUPABASE_URL='https://oirarpejohkbidlrkwvx.supabase.co';
 var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pcmFycGVqb2hrYmlkbHJrd3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzg5MzYsImV4cCI6MjExMjYxNDkzNn0.MfW0f73P8nlQREYV94LfC1VerKBOdfQNmO1i22J4EmA';
 var sb=supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+var GB_T0=Date.now();
 var colors=['c1','c2','c3','c4','c5','c6'], rots=['r1','r2','r3','r4'];
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 // Reserved names — our own people. A note under one of these names may only
@@ -99,14 +101,14 @@ function noteEl(n, replies){
   d.className='note '+colors[idx]+' '+rots[(n.id||0)%rots.length];
   var html='<div class="who">'+esc(n.name)+'</div><div class="body">'+esc(n.message)+'</div><div class="code">'+esc(n.code)+'</div><div class="more">···</div>';
   (replies||[]).forEach(function(rp){ var cls=(rp.author||'').toLowerCase()==='iupp.me'||(rp.author||'').toLowerCase()==='iuppme'?' class="trio"':''; html+='<div class="reply"><b'+cls+'>'+esc(rp.author)+'</b> · '+esc(rp.message)+'</div>'; });
-  html+='<div class="replyform"><input type="text" placeholder="Your name"><input type="text" placeholder="Reply"><button type="button">Reply</button></div>';
+  html+='<div class="replyform"><input class="rname" type="text" placeholder="Your name" maxlength="40"><input class="rmsg" type="text" placeholder="Reply" maxlength="500"><input class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><button type="button">Reply</button></div>';
   d.innerHTML=html;
   d.addEventListener('click', function(e){ if(e.target.tagName!=='INPUT'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='TEXTAREA') d.classList.toggle('open'); });
   var btn=d.querySelector('.replyform button');
   btn.addEventListener('click', async function(){
-    var ins=d.querySelectorAll('.replyform input');
-    var an=ins[0].value.trim(), am=ins[1].value.trim();
-    if(!an||!am) return;
+    if(d.querySelector('.replyform .hp').value) return;
+    var an=d.querySelector('.replyform .rname').value.trim(), am=d.querySelector('.replyform .rmsg').value.trim();
+    if(!an||!am||an.length>40||am.length>500) return;
     if(isReserved(an)){ reservedAlert(); return; }
     btn.disabled=true;
     var res=await sb.from('replies').insert({note_id:n.id, author:an, message:am});
@@ -134,7 +136,9 @@ async function loadNotes(){
 document.getElementById('gb').addEventListener('submit', async function(e){
   e.preventDefault();
   var f=e.target, name=f.name.value.trim(), msg=f.message.value.trim();
-  if(!name||!msg) return;
+  if(f.website && f.website.value) { f.reset(); return; }
+  if(Date.now()-GB_T0<3000) { f.reset(); return; }
+  if(!name||!msg||name.length>40||msg.length>500) return;
   if(isReserved(name)){ reservedAlert(); return; }
   var btn=f.querySelector('button'); btn.disabled=true; btn.textContent='Sticking…';
   var now=new Date();
