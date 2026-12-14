@@ -113,7 +113,7 @@
     .sheet-backdrop.closing .sheet { animation:sheetDown .22s ease both; }
   }
   @media (prefers-reduced-motion:reduce){ .sheet-backdrop, .sheet, .sheet-backdrop.closing, .sheet-backdrop.closing .sheet { animation:none; } .sheet-close { transition:none; } }
-  @media (max-width:700px){ .wrap { flex-direction:column; gap:40px; } }
+  @media (max-width:700px){ .wrap { flex-direction:column; gap:40px; align-items:stretch; } .left, .piano { width:100%; min-width:0; } }
 html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
   html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
 </style>
