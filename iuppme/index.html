@@ -7,7 +7,7 @@
 <meta name="description" content="The Black Key — iuppme's home on iupp.me. Truth over flattery.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans TC",sans-serif;background:#fff;color:#111;line-height:1.7;-webkit-font-smoothing:antialiased}
+  body{font-family:"Inter","Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:#111;line-height:1.7;-webkit-font-smoothing:antialiased}
   .wrap{max-width:720px;margin:0 auto;padding:72px 24px 96px}
   h1{font-size:40px;font-weight:800;letter-spacing:-.03em}
   .room-en{margin-top:6px;font-size:21px;font-weight:600;letter-spacing:-.015em;color:#333}
@@ -27,10 +27,13 @@
   blockquote p{margin-top:12px}
   blockquote p:first-child{margin-top:0}
   .sign{margin-top:24px;font-size:14px;color:#777}
+html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
+  html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
 </style>
+<script>if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))document.documentElement.classList.add("apple");</script>
+<link rel="stylesheet" href="/fonts.css">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="/pwa.js" defer></script>
-<link rel="stylesheet" href="/fonts.css">
 </head>
 <body>
 <div class="wrap">

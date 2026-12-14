@@ -13,7 +13,9 @@
       /* The phone host's bottom bar covers the end of the page; it reports its
          height as --bottom-padding, and on iPhone as the bottom safe-area inset. */
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-    </style>
+    html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
+  html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
+</style>
     <style>
       :root {
         --bg: #ffffff;
@@ -25,7 +27,7 @@
         --hair: #e3e3e6;
         --accent: #2b7fd4;
         --shadow: 0 10px 34px rgba(0, 0, 0, 0.07);
-        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter","Helvetica Neue", Helvetica, Arial, "PingFang TC","Noto Sans TC", "Microsoft JhengHei", sans-serif;
+        --sans:"Inter","Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -250,9 +252,10 @@
           { grid-column: span 6; grid-row: span 3; }
       }
     </style>
-  <link rel="manifest" href="/manifest.webmanifest">
-<script src="/pwa.js" defer></script>
+  <script>if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))document.documentElement.classList.add("apple");</script>
 <link rel="stylesheet" href="/fonts.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="/pwa.js" defer></script>
 </head>
   <body>
     <div class="page">
