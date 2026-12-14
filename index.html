@@ -386,6 +386,11 @@ function frameArrived(){
     return !!href && !href.startsWith('about:') && !href.startsWith('chrome-error');
   }catch(e){ return true; }
 }
+// Load a page into the frame without adding a history entry.
+let frameLoads=0;
+function setFrame(u){
+  try{ sheetFrame.contentWindow.location.replace(u); }catch(e){ sheetFrame.src=u; }
+}
 function isInternalPage(href){ return !!href && href.startsWith('https://iupp.me/'); }
 function openSheet(url, trigger, push){
   const path=new URL(url).pathname;
@@ -399,7 +404,8 @@ function openSheet(url, trigger, push){
   sheetOpenLink.href=url;
   sheetEl.setAttribute('aria-label', name);
   sheetFrame.title=name;
-  sheetFrame.src=url;
+  frameLoads=0;
+  setFrame(url);
   sheetBackdrop.classList.remove('closing');
   sheetBackdrop.hidden=false;
   sheetOpen=true; sheetClosing=false;
@@ -427,16 +433,20 @@ function doCloseSheet(){
   setTimeout(()=>{
     sheetBackdrop.hidden=true;
     sheetBackdrop.classList.remove('closing');
-    sheetFrame.src='about:blank';
+    if(!sheetOpen) setFrame('about:blank');
     sheetClosing=false;
   }, reduced?0:220);
   if(sheetTrigger){ restoringFocus=true; sheetTrigger.focus({preventScroll:true}); restoringFocus=false; }
 }
 function requestCloseSheet(){
   if(!sheetOpen) return;
-  // Go through history so the pushed entry is consumed; popstate does the closing.
-  if(history.state && history.state.sheet) history.back();
-  else doCloseSheet();
+  const pushed=history.state && history.state.sheet;
+  // Untouched frame: step back over the pushed entry, popstate does the closing.
+  if(pushed && frameLoads<=1){ history.back(); return; }
+  // The visitor moved around inside the frame, so Back would only step the
+  // frame: close directly and put the homepage address back.
+  doCloseSheet();
+  if(pushed) history.replaceState(null, '', '/');
 }
 window.addEventListener('popstate', e=>{
   const path=e.state && e.state.sheet;
@@ -458,6 +468,7 @@ sheetFrame.addEventListener('load', ()=>{
 // closes the sheet, a link back to the homepage closes it instead of loading
 // the homepage inside itself, and links to other sites open outside the sheet.
 sheetFrame.addEventListener('load', ()=>{
+  if(sheetOpen) frameLoads++;
   try{
     const w=sheetFrame.contentWindow, d=w.document;
     if(!sheetOpen || w.location.href.startsWith('about:')) return;
