@@ -337,18 +337,28 @@ function detectRegion(){
   try{ lang=(navigator.languages && navigator.languages[0]) || navigator.language || ''; }catch(e){ /* unknown */ }
   return {tz, lang, version:versionFor(tz, lang)};
 }
-// Double-clicking / double-tapping the wordmark restores the full version
-// on a restricted device, and the restore is remembered on that device.
-// Nothing on the page hints at it.
+// Double-clicking / double-tapping the wordmark switches a restricted
+// device to the full version, and doing it again switches it back. The
+// choice is remembered on that device. Nothing on the page hints at it,
+// and it does nothing on a device that gets the full version anyway.
 const RESTORE_KEY='iupp-view';
+const detectedVersion=detectRegion().version;
 let restored=false;
 try{ restored=localStorage.getItem(RESTORE_KEY)==='full'; }catch(e){ /* storage unavailable */ }
-setVersion(restored ? 'world' : detectRegion().version);
+setVersion(restored ? 'world' : detectedVersion);
+let lastToggleAt=0;
 function restoreFull(){
-  if(regionVersion!=='cn') return;
-  restored=true;
-  try{ localStorage.setItem(RESTORE_KEY, 'full'); }catch(e){ /* storage unavailable */ }
-  setVersion('world');
+  if(detectedVersion!=='cn') return;
+  const now=Date.now();
+  if(now-lastToggleAt<500) return; // one gesture, one switch
+  lastToggleAt=now;
+  if(regionVersion==='cn'){
+    try{ localStorage.setItem(RESTORE_KEY, 'full'); }catch(e){ /* storage unavailable */ }
+    setVersion('world');
+  }else{
+    try{ localStorage.removeItem(RESTORE_KEY); }catch(e){ /* storage unavailable */ }
+    setVersion('cn');
+  }
 }
 const wordmark=document.querySelector('.wordmark');
 wordmark.addEventListener('dblclick', e=>{ e.preventDefault(); restoreFull(); });
