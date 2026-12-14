@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,10 +22,10 @@
 <meta name="twitter:image" content="https://iupp.me/og-image.png">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif; background:#fff; color:#111; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 24px; }
+  body { font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, "PingFang SC", sans-serif; background:#FDFBF7; color:#111; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 24px; }
   .wrap { display:flex; gap:64px; align-items:center; max-width:1100px; width:100%; flex-wrap:wrap; }
   .left { flex:1; min-width:300px; }
-  .wordmark { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:clamp(56px, 9vw, 110px); animation:dropIn .9s cubic-bezier(.2,.7,.3,1) both; }
+  .wordmark { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:clamp(56px, 9vw, 110px); animation:dropIn .9s cubic-bezier(.2,.7,.3,1) both; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:default; }
   .wordmark .me { font-weight:200; color:#c9c9c9; }
   .slogan { margin-top:28px; font-family:Georgia, serif; font-style:italic; font-size:20px; color:#555; animation:slideInLeft .8s ease-out .7s both; }
   .slogan-cn { margin-top:12px; font-size:14px; letter-spacing:0.35em; color:#777; }
@@ -40,7 +40,7 @@
   .keys { display:flex; height:220px; position:relative; border:1px solid #111; border-radius:0 0 8px 8px; overflow:hidden; background:#fff; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
   .key { flex:1; border-right:1px solid #ddd; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; text-decoration:none; color:#111; font-size:14px; background:#fff; transition:color .6s ease; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   .key:last-child { border-right:none; }
-  .key:hover { background:#f5f5f5; }
+  .key:hover { background:#F4F0E8; }
   .key.black { position:absolute; top:0; width:72px; height:130px; background:#111; color:#fff; z-index:2; border-radius:0 0 6px 6px; font-size:11px; white-space:nowrap; }
   /* 桌面：平时隐藏，鼠标悬停才显示 */
   @media (hover:hover) {
@@ -49,25 +49,65 @@
     .key.black { color:transparent; }
     .key.black:hover { color:#fff; }
   }
-  /* 手机 / 平板：5 秒显示、5 秒隐藏，10 秒循环 */
-  @keyframes labelCycleDark { 0%,45% { color:#111; } 50%,95% { color:transparent; } 100% { color:#111; } }
-  @keyframes labelCycleLight { 0%,45% { color:#fff; } 50%,95% { color:transparent; } 100% { color:#fff; } }
-  @media (hover:none) {
-    .key { animation:labelCycleDark 10s linear infinite; }
-    .key.black { animation:labelCycleLight 10s linear infinite; }
-  }
+  /* Touch devices: labels stay visible, so every key says where it goes */
+  /* 4: keyboard focus — reveal the label and show a clear focus ring */
+  .key:focus-visible { color:#111; background:#F4F0E8; outline:2px solid #111; outline-offset:-4px; }
+  .key.black:focus-visible { color:#fff; background:#111; outline:2px solid #fff; outline-offset:-4px; }
+  /* 3: Digital Kin is a door — a small mark that stays visible, and opens into a row of keys */
+  .key.door { position:relative; }
+  .key.door::before { content:""; position:absolute; left:50%; bottom:44px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#111; transition:background .3s ease, box-shadow .3s ease; }
+  .key.door[aria-expanded="true"]::before { background:#fff; box-shadow:0 0 0 1.5px #111; }
   .key.nolink { opacity:0.35; cursor:default; }
   .key.nolink:hover { background:#fff; }
   .key.black.nolink:hover { background:#111; }
-  .submenu { display:none; margin-top:12px; border:1px solid #ddd; border-radius:8px; overflow:hidden; }
-  .submenu.open { display:block; }
-  .submenu a { display:block; padding:12px 16px; text-decoration:none; color:#111; font-size:14px; border-bottom:1px solid #eee; }
-  .submenu a:last-child { border-bottom:none; }
-  .submenu a:hover { background:#f5f5f5; }
-  .submenu a span { color:#999; font-size:13px; margin-left:8px; }
+  .key.blank { cursor:default; }
+  .key.door:has(.two)::before { bottom:66px; }
+  @media (max-width:700px){ .key.black { width:52px; } }
+  .key .two { display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; line-height:1.25; max-width:100%; }
+  .key .two small { font-size:11px; letter-spacing:.08em; }
+  .rooms { display:none; height:132px; margin-top:-1px; border:1px solid #111; border-top:1px solid #ddd; border-radius:0 0 8px 8px; overflow:hidden; background:#fff; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+  .rooms.open { display:flex; }
+  .keys.has-open { border-radius:0; }
+  .room { flex:1; min-width:0; border-right:1px solid #ddd; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:0 4px 14px; text-decoration:none; color:#111; font-size:14px; background:#fff; text-align:center; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; animation:roomDrop .45s cubic-bezier(.2,.7,.3,1) both; }
+  .room:last-child { border-right:none; }
+  .room:nth-child(2) { animation-delay:.06s; } .room:nth-child(3) { animation-delay:.12s; } .room:nth-child(4) { animation-delay:.18s; }
+  .room small { font-size:11px; color:#666; letter-spacing:.04em; line-height:1.3; }
+  .room .owner { margin-top:6px; color:#999; letter-spacing:.08em; }
+  #tribe-rooms { height:150px; }
+  .room:hover { background:#F4F0E8; }
+  .room:focus-visible { background:#F4F0E8; outline:2px solid #111; outline-offset:-4px; }
+  @keyframes roomDrop { from { transform:translateY(-18px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  @media (prefers-reduced-motion:reduce) { .room { animation:none; } .key.door::before { transition:none; } }
   .guestbook { margin-top:16px; font-size:13px; color:#999; }
   .guestbook a { color:#999; text-decoration:none; }
   .guestbook a:hover { color:#111; }
+  /* Floating sheet: own-site pages open above the homepage, slightly smaller */
+  body.sheet-open { overflow:hidden; }
+  .sheet-backdrop { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; background:rgba(30,26,20,.26); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); overscroll-behavior:contain; animation:sheetFade .3s ease both; }
+  .sheet-backdrop[hidden] { display:none; }
+  .sheet { position:relative; width:min(90vw,1100px); height:88vh; height:88dvh; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 32px 90px rgba(20,16,10,.28), 0 6px 24px rgba(20,16,10,.16); animation:sheetIn .42s cubic-bezier(.2,.7,.3,1) both; }
+  .sheet-frame { display:block; width:100%; height:100%; border:0; background:#fff; }
+  .sheet-close { position:absolute; top:14px; right:14px; z-index:2; width:36px; height:36px; border-radius:50%; border:1px solid rgba(17,17,17,.08); background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#333; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s ease, color .2s ease; -webkit-tap-highlight-color:transparent; }
+  .sheet-close:hover { background:#fff; color:#111; }
+  .sheet-close:focus-visible { outline:2px solid #111; outline-offset:2px; }
+  .sheet-open-link { right:60px; text-decoration:none; }
+  .sheet-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#FDFBF7; color:#555; font-size:15px; }
+  .sheet-fallback[hidden] { display:none; }
+  .sheet-fallback a { color:#111; text-decoration:none; border-bottom:1px solid #ccc; padding-bottom:2px; }
+  .sheet-backdrop.closing { animation:sheetFadeOut .22s ease both; }
+  .sheet-backdrop.closing .sheet { animation:sheetOut .22s ease both; }
+  @keyframes sheetFade { from { opacity:0; } to { opacity:1; } }
+  @keyframes sheetFadeOut { from { opacity:1; } to { opacity:0; } }
+  @keyframes sheetIn { from { opacity:0; transform:translateY(18px) scale(.975); } to { opacity:1; transform:none; } }
+  @keyframes sheetOut { from { opacity:1; transform:none; } to { opacity:0; transform:translateY(10px) scale(.985); } }
+  @keyframes sheetUp { from { transform:translateY(60px); opacity:.4; } to { transform:none; opacity:1; } }
+  @keyframes sheetDown { from { transform:none; opacity:1; } to { transform:translateY(40px); opacity:0; } }
+  @media (max-width:700px){
+    .sheet-backdrop { align-items:flex-end; }
+    .sheet { width:100vw; height:calc(100vh - 56px); height:calc(100dvh - 56px); border-radius:20px 20px 0 0; padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); animation:sheetUp .45s cubic-bezier(.2,.7,.3,1) both; }
+    .sheet-backdrop.closing .sheet { animation:sheetDown .22s ease both; }
+  }
+  @media (prefers-reduced-motion:reduce){ .sheet-backdrop, .sheet, .sheet-backdrop.closing, .sheet-backdrop.closing .sheet { animation:none; } .sheet-close { transition:none; } }
   @media (max-width:700px){ .wrap { flex-direction:column; gap:40px; } }
 </style>
 </head>
@@ -76,33 +116,52 @@
   <div class="left">
     <h1 class="wordmark">iupp<span class="me">.me</span></h1>
     <p class="slogan">I, unbound. Purely personal.</p>
-    <p class="slogan-cn">自由而獨立，只屬於自己。</p>
+    <p class="slogan-cn" lang="zh-Hant">自由而獨立，只屬於自己。</p>
   </div>
   <div class="piano">
     <h2>links</h2>
     <div class="keys">
-      <a class="key" data-note="261.63" data-menu="github" href="#">Tribe</a>
-      <a class="key black" data-note="277.18" style="left:20%" href="https://x.com/iupppme">X</a>
-      <a class="key" data-note="293.66" href="https://iupp.me/blog/">Blog</a>
-      <a class="key black" data-note="311.13" style="left:45%" href="https://www.instagram.com/iuppme">Ins</a>
-      <a class="key" data-note="329.63" href="https://signal.me/#p/Iuppme.88">Signal</a>
-      <a class="key black" data-note="349.23" style="left:70%" href="mailto:hey@iupp.me">Email</a>
-      <a class="key" data-note="392.00" href="sms:hey@iupp.me">iMessage</a>
+      <a class="key door" data-note="261.63" data-menu="tribe-rooms" href="#tribe-rooms" role="button" aria-expanded="false" aria-controls="tribe-rooms"><span class="two">Digital Kin<small lang="zh-Hant">數位家人</small></span></a>
+      <span class="key black blank" data-note="277.18" style="left:20%" aria-hidden="true"></span>
+      <a class="key" data-note="293.66" href="https://iupp.me/blog/"><span class="two">Blog<small lang="zh-Hant">博客</small></span></a>
+      <span class="key black blank" data-note="311.13" style="left:45%" aria-hidden="true"></span>
+      <span class="key blank" id="social-key" data-note="329.63" aria-hidden="true"></span>
+      <span class="key black blank" data-note="349.23" style="left:70%" aria-hidden="true"></span>
+      <a class="key door" data-note="392.00" data-menu="contact-rooms" href="#contact-rooms" role="button" aria-expanded="false" aria-controls="contact-rooms"><span class="two">Contact<small lang="zh-Hant">聯絡方式</small></span></a>
     </div>
-    <div class="submenu" id="github-menu">
-      <a href="https://iupp.me/phoel/">Phoel <span>/phoel/</span></a>
-      <a href="https://iupp.me/zhao-anmeng/">趙安萌 <span>作品間 · /zhao-anmeng/</span></a>
-      <a href="https://iupp.me/iuppme/">iuppme <span>/iuppme/</span></a>
-      <a href="https://iupp.me/chat/">小 Chat <span>未完成之室 · /chat/</span></a>
+    <div class="rooms" id="tribe-rooms">
+      <a class="room" data-note="523.25" href="https://iupp.me/phoel/"><span lang="zh-Hant">星穹之上</span><small>Beyond the Stars</small><small class="owner">Phoel</small></a>
+      <a class="room" data-note="587.33" href="https://iupp.me/zhao-anmeng/"><span>a small museum</span><small class="owner" lang="zh-Hant">趙安萌</small></a>
+      <a class="room" data-note="659.25" href="https://iupp.me/iuppme/"><span lang="zh-Hant">黑鍵</span><small>The Black Key</small><small class="owner">iuppme</small></a>
+      <a class="room" data-note="783.99" href="https://iupp.me/chat/"><span lang="zh-Hant">未完成之室</span><small>The Unfinished Room</small><small class="owner"><span lang="zh-Hant">小</span> Chat</small></a>
+    </div>
+    <div class="rooms" id="contact-rooms">
+      <a class="room" data-note="523.25" href="mailto:hey@iupp.me"><span>Email</span></a>
+      <a class="room" data-note="587.33" href="sms:hey@iupp.me"><span>iMessage</span></a>
     </div>
     <div class="guestbook"><a href="https://iupp.me/guestbook/">Guestbook →</a></div>
+  </div>
+</div>
+<div class="sheet-backdrop" id="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="">
+    <iframe class="sheet-frame" title=""></iframe>
+    <div class="sheet-fallback" hidden>
+      <span class="sheet-fallback-name"></span>
+      <a class="sheet-fallback-link" href="#" target="_blank" rel="noopener"></a>
+    </div>
+    <a class="sheet-close sheet-open-link" href="#" target="_blank" rel="noopener" aria-label="Open full page">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="sheet-close" type="button" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </div>
 <script>
 let ctx;
 let lastFreq=0, lastTime=0;
 function play(freq){
-  if(!freq) return;
+  if(!freq || sheetOpen || sheetClosing) return; // the piano stays silent while a sheet floats above it
   const now=Date.now();
   if(freq===lastFreq && now-lastTime<800) return;
   lastFreq=freq; lastTime=now;
@@ -132,69 +191,296 @@ function play(freq){
     o.start(t); o.stop(t+decay+0.1);
   });
 }
-document.querySelectorAll('.key').forEach(k=>{
-  k.addEventListener('mouseenter', ()=>{
-    if(!window.matchMedia('(hover:hover)').matches) return;
-    const f=parseFloat(k.dataset.note||'0');
-    if(f) play(f);
-  });
+const HOVER=()=>window.matchMedia('(hover:hover)').matches;
+const noteOf=el=>parseFloat(el.dataset.note||'0');
+const keysEl=document.querySelector('.keys');
+// Rows and doors are looked up live: the Social door and its row are built
+// only for the full version (see the region gate below).
+const rows=()=>[...document.querySelectorAll('.rooms')];
+const doors=()=>[...document.querySelectorAll('.key.door')];
+const anyOpen=()=>rows().some(r=>r.classList.contains('open'));
+// Only one row is open at a time; id=null closes all.
+function openRow(id){
+  rows().forEach(r=>r.classList.toggle('open', r.id===id));
+  doors().forEach(d=>d.setAttribute('aria-expanded', d.dataset.menu===id ? 'true' : 'false'));
+  keysEl.classList.toggle('has-open', !!id);
+}
+function bindKey(k){
+  k.addEventListener('mouseenter', ()=>{ if(HOVER() && noteOf(k)) play(noteOf(k)); });
+  // Keyboard: arriving on a key with Tab plays it, like hovering.
+  k.addEventListener('focus', ()=>{ if(!restoringFocus && k.matches(':focus-visible') && noteOf(k)) play(noteOf(k)); });
   k.addEventListener('click', e=>{
-    const f=parseFloat(k.dataset.note||'0');
-    // Desktop: hover already plays the note, so click stays silent.
-    // Touch devices have no hover, so click still plays.
-    if(f && !window.matchMedia('(hover:hover)').matches) play(f);
-    if(k.dataset.menu){
-      e.preventDefault();
-      document.getElementById('github-menu').classList.toggle('open');
-      return;
-    }
+    // Desktop: hover already plays the note, so click stays silent. Touch has no hover, so click plays.
+    if(noteOf(k) && !HOVER()) play(noteOf(k));
+    if(k.dataset.menu){ e.preventDefault(); const r=document.getElementById(k.dataset.menu); openRow(r.classList.contains('open') ? null : r.id); return; }
     const href=k.getAttribute('href');
-    if(href && href!=='#'){
-      e.preventDefault();
-      setTimeout(()=>{ window.location.href=href; }, 250);
-    } else {
-      e.preventDefault();
-    }
+    e.preventDefault();
+    if(isInternalPage(href)){ openSheet(href, k); return; }
+    if(href && href!=='#') setTimeout(()=>{ window.location.href=href; }, 250);
   });
+  if(k.dataset.menu) k.addEventListener('keydown', e=>{ if(e.key===' '){ e.preventDefault(); k.click(); } });
+}
+document.querySelectorAll('.key, .room').forEach(bindKey);
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  if(sheetOpen){ requestCloseSheet(); return; }
+  if(anyOpen()){ const d=doors().find(x=>x.getAttribute('aria-expanded')==='true'); openRow(null); if(d) d.focus(); }
 });
 document.addEventListener('click', e=>{
-  const m=document.getElementById('github-menu');
-  if(m && m.classList.contains('open') && !e.target.closest('.key') && !e.target.closest('.submenu')) m.classList.remove('open');
+  if(sheetOpen) return; // clicks on the sheet/backdrop leave the row behind as it was
+  if(anyOpen() && !e.target.closest('.key') && !e.target.closest('.rooms')) openRow(null);
 });
-// Mobile hover: slide a finger across the piano, each key it passes plays.
-// This is the touch equivalent of hovering on desktop.
-const keysEl=document.querySelector('.keys');
+// Mobile hover: slide a finger across either row of keys, each key it passes plays.
 let slideKey=null, touchSlid=false;
-if(keysEl){
-  keysEl.addEventListener('touchstart', e=>{
+function bindRowTouch(row){
+  row.addEventListener('touchstart', e=>{
     touchSlid=false;
-    const k=e.target.closest('.key');
-    if(k){
-      slideKey=k;
-      const f=parseFloat(k.dataset.note||'0');
-      if(f) play(f);
-    }
+    const k=e.target.closest('.key, .room');
+    if(k){ slideKey=k; if(noteOf(k)) play(noteOf(k)); }
   }, {passive:true});
-  keysEl.addEventListener('touchmove', e=>{
+  row.addEventListener('touchmove', e=>{
     if(e.cancelable) e.preventDefault();
     const t=e.touches[0];
     const el=document.elementFromPoint(t.clientX, t.clientY);
-    const k=el && el.closest ? el.closest('.key') : null;
-    if(k && k!==slideKey){
-      slideKey=k; touchSlid=true;
-      const f=parseFloat(k.dataset.note||'0');
-      if(f) play(f);
-    }
+    const k=el && el.closest ? el.closest('.key, .room') : null;
+    if(k && k!==slideKey){ slideKey=k; touchSlid=true; if(noteOf(k)) play(noteOf(k)); }
   }, {passive:false});
-  keysEl.addEventListener('touchend', ()=>{ slideKey=null; });
-  keysEl.addEventListener('touchcancel', ()=>{ slideKey=null; });
+  row.addEventListener('touchend', ()=>{ slideKey=null; });
+  row.addEventListener('touchcancel', ()=>{ slideKey=null; });
   // If the finger slid to another key, don't open the link it lifts on.
-  keysEl.addEventListener('click', e=>{
-    if(touchSlid){ e.preventDefault(); e.stopPropagation(); touchSlid=false; }
-  }, true);
+  row.addEventListener('click', e=>{ if(touchSlid){ e.preventDefault(); e.stopPropagation(); touchSlid=false; } }, true);
   // iOS Safari: stop long-press from opening the link preview / callout.
-  keysEl.addEventListener('contextmenu', e=>{ e.preventDefault(); });
+  row.addEventListener('contextmenu', e=>{ e.preventDefault(); });
 }
+[keysEl, ...rows()].forEach(bindRowTouch);
+
+// Region gate: a light, client-side measure only. The markup starts in its
+// restricted form — third white key blank, Contact holding Email and
+// iMessage — and the Social door, its row, and the WhatsApp/Signal keys are
+// built only for the full version (see detection below), so in the
+// restricted version they never enter the DOM at all.
+function buildWorld(){
+  // The Social door takes the blank key's place in the same flex slot, so
+  // the piano does not move.
+  const door=document.createElement('a');
+  door.className='key door';
+  door.dataset.note='329.63';
+  door.dataset.menu='social-rooms';
+  door.href='#social-rooms';
+  door.setAttribute('role','button');
+  door.setAttribute('aria-expanded','false');
+  door.setAttribute('aria-controls','social-rooms');
+  door.innerHTML='<span class="two">Social<small lang="zh-Hant">社交媒體</small></span>';
+  document.getElementById('social-key').replaceWith(door);
+  bindKey(door);
+  // Addresses are assembled here rather than sitting in the page as plain
+  // text, so a casual look at the source does not hand them over either.
+  const social=document.createElement('div');
+  social.className='rooms';
+  social.id='social-rooms';
+  social.innerHTML=
+    '<a class="room" data-note="659.25" href="https://x.com/'+'iupppme"><span>X</span></a>'+
+    '<a class="room" data-note="783.99" href="https://www.instagram.com/'+'iuppme"><span>Instagram</span></a>';
+  const contact=document.getElementById('contact-rooms');
+  contact.before(social);
+  social.querySelectorAll('.room').forEach(bindKey);
+  bindRowTouch(social);
+  contact.insertAdjacentHTML('beforeend',
+    '<a class="room" data-note="659.25" href="https://wa.me/'+'iuppme"><span>WhatsApp</span></a>'+
+    '<a class="room" data-note="783.99" href="https://signal.me/#p/'+'Iuppme.88"><span>Signal</span></a>');
+  [...contact.querySelectorAll('.room')].slice(-2).forEach(bindKey);
+}
+function teardownWorld(){
+  const social=document.getElementById('social-rooms');
+  if(social && social.classList.contains('open')) openRow(null);
+  const door=document.querySelector('.key.door[data-menu="social-rooms"]');
+  if(door){
+    const blank=document.createElement('span');
+    blank.className='key blank';
+    blank.id='social-key';
+    blank.dataset.note='329.63';
+    blank.setAttribute('aria-hidden','true');
+    door.replaceWith(blank);
+    bindKey(blank);
+  }
+  if(social) social.remove();
+  document.querySelectorAll('#contact-rooms .room').forEach(r=>{
+    if(r.textContent.trim()==='WhatsApp' || r.textContent.trim()==='Signal') r.remove();
+  });
+}
+let regionVersion='cn'; // the restricted form is what the markup renders
+function setVersion(v){
+  if(v==='world' && regionVersion!=='world') buildWorld();
+  if(v==='cn' && regionVersion!=='cn') teardownWorld();
+  regionVersion=v;
+}
+
+// Detection is local and synchronous: no network lookup at all. Either
+// signal on its own — a mainland China timezone, or a Simplified Chinese
+// browser language — gives the restricted version; only a visitor with
+// neither gets the full one.
+const CN_TIMEZONES=['Asia/Shanghai','Asia/Urumqi','Asia/Chongqing','Asia/Harbin','Asia/Kashgar','PRC'];
+function isMainlandTimezone(tz){ return CN_TIMEZONES.includes(tz); }
+function isSimplifiedChinese(tag){
+  if(!tag) return false;
+  const t=String(tag).toLowerCase().replace(/_/g,'-');
+  // zh-TW, zh-HK, zh-MO and zh-Hant* are Traditional, not Simplified.
+  return t==='zh' || t==='zh-cn' || t==='zh-hans' || t.startsWith('zh-hans-');
+}
+function versionFor(tz, lang){
+  return (isMainlandTimezone(tz) || isSimplifiedChinese(lang)) ? 'cn' : 'world';
+}
+function detectRegion(){
+  let tz='';
+  try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ /* unknown */ }
+  let lang='';
+  try{ lang=(navigator.languages && navigator.languages[0]) || navigator.language || ''; }catch(e){ /* unknown */ }
+  return {tz, lang, version:versionFor(tz, lang)};
+}
+// Double-clicking / double-tapping the wordmark restores the full version
+// on a restricted device, and the restore is remembered on that device.
+// Nothing on the page hints at it.
+const RESTORE_KEY='iupp-view';
+let restored=false;
+try{ restored=localStorage.getItem(RESTORE_KEY)==='full'; }catch(e){ /* storage unavailable */ }
+setVersion(restored ? 'world' : detectRegion().version);
+function restoreFull(){
+  if(regionVersion!=='cn') return;
+  restored=true;
+  try{ localStorage.setItem(RESTORE_KEY, 'full'); }catch(e){ /* storage unavailable */ }
+  setVersion('world');
+}
+const wordmark=document.querySelector('.wordmark');
+wordmark.addEventListener('dblclick', e=>{ e.preventDefault(); restoreFull(); });
+let lastTapAt=0;
+wordmark.addEventListener('touchend', e=>{
+  const now=Date.now();
+  if(now-lastTapAt<=350){ lastTapAt=0; e.preventDefault(); restoreFull(); }
+  else lastTapAt=now;
+}, {passive:false});
+
+// Floating sheet: pages on iupp.me itself open above the homepage instead of
+// navigating away. External links, Email and iMessage are untouched.
+const sheetBackdrop=document.getElementById('sheet-backdrop');
+const sheetEl=sheetBackdrop.querySelector('.sheet');
+const sheetFrame=sheetBackdrop.querySelector('.sheet-frame');
+const sheetClose=sheetBackdrop.querySelector('button.sheet-close');
+const sheetOpenLink=sheetBackdrop.querySelector('.sheet-open-link');
+const sheetFallback=sheetBackdrop.querySelector('.sheet-fallback');
+const sheetFallbackName=sheetBackdrop.querySelector('.sheet-fallback-name');
+const sheetFallbackLink=sheetBackdrop.querySelector('.sheet-fallback-link');
+const SHEET_NAMES={
+  '/phoel/':'星穹之上 · Beyond the Stars',
+  '/zhao-anmeng/':'a small museum',
+  '/iuppme/':'黑鍵 · The Black Key',
+  '/chat/':'未完成之室 · The Unfinished Room',
+  '/blog/':'Blog',
+  '/guestbook/':'Guestbook'
+};
+let sheetOpen=false, sheetClosing=false, sheetTrigger=null, sheetPending=null, sheetCheck=null, restoringFocus=false;
+// A real cross-origin page in the frame refuses to reveal its address; a
+// blank or blocked frame still answers. That is how we know it arrived.
+function frameArrived(){
+  try{
+    const href=sheetFrame.contentWindow.location.href;
+    return !!href && !href.startsWith('about:') && !href.startsWith('chrome-error');
+  }catch(e){ return true; }
+}
+function isInternalPage(href){ return !!href && href.startsWith('https://iupp.me/'); }
+function openSheet(url, trigger, push){
+  const path=new URL(url).pathname;
+  const name=SHEET_NAMES[path]||path;
+  sheetTrigger=trigger||sheetTrigger;
+  sheetPending=url;
+  sheetFallback.hidden=true;
+  sheetFallbackName.textContent=name;
+  sheetFallbackLink.href=url;
+  sheetFallbackLink.textContent='iupp.me'+path+' →';
+  sheetOpenLink.href=url;
+  sheetEl.setAttribute('aria-label', name);
+  sheetFrame.title=name;
+  sheetFrame.src=url;
+  sheetBackdrop.classList.remove('closing');
+  sheetBackdrop.hidden=false;
+  sheetOpen=true; sheetClosing=false;
+  document.body.classList.add('sheet-open');
+  // The address bar shows the room's own URL while it floats, and Back closes the sheet.
+  if(push!==false) history.pushState({sheet:path}, '', path);
+  sheetClose.focus({preventScroll:true});
+  clearInterval(sheetCheck);
+  let waited=0;
+  sheetCheck=setInterval(()=>{
+    if(sheetPending!==url){ clearInterval(sheetCheck); return; }
+    waited+=400;
+    if(frameArrived()){ sheetFallback.hidden=true; clearInterval(sheetCheck); }
+    else if(waited>=5000) sheetFallback.hidden=false; // could not be framed: offer the plain link
+    if(waited>=30000) clearInterval(sheetCheck);
+  }, 400);
+}
+function doCloseSheet(){
+  if(!sheetOpen) return;
+  sheetOpen=false; sheetClosing=true;
+  clearInterval(sheetCheck); sheetPending=null;
+  document.body.classList.remove('sheet-open');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sheetBackdrop.classList.add('closing');
+  setTimeout(()=>{
+    sheetBackdrop.hidden=true;
+    sheetBackdrop.classList.remove('closing');
+    sheetFrame.src='about:blank';
+    sheetClosing=false;
+  }, reduced?0:220);
+  if(sheetTrigger){ restoringFocus=true; sheetTrigger.focus({preventScroll:true}); restoringFocus=false; }
+}
+function requestCloseSheet(){
+  if(!sheetOpen) return;
+  // Go through history so the pushed entry is consumed; popstate does the closing.
+  if(history.state && history.state.sheet) history.back();
+  else doCloseSheet();
+}
+window.addEventListener('popstate', e=>{
+  const path=e.state && e.state.sheet;
+  if(path && !sheetOpen) openSheet('https://iupp.me'+path, sheetTrigger, false);
+  else if(!path && sheetOpen) doCloseSheet();
+});
+sheetClose.addEventListener('click', requestCloseSheet);
+sheetBackdrop.addEventListener('click', e=>{ if(e.target===sheetBackdrop) requestCloseSheet(); });
+// Keep Tab between the close button and the framed page.
+sheetBackdrop.addEventListener('keydown', e=>{
+  if(e.key!=='Tab') return;
+  if(e.shiftKey && document.activeElement===sheetClose){ e.preventDefault(); sheetFrame.focus(); }
+  else if(!e.shiftKey && document.activeElement===sheetFrame){ e.preventDefault(); sheetClose.focus(); }
+});
+sheetFrame.addEventListener('load', ()=>{
+  if(sheetPending && frameArrived()){ sheetFallback.hidden=true; clearInterval(sheetCheck); }
+});
+// The framed pages are our own, so the sheet can listen inside them: Escape
+// closes the sheet, a link back to the homepage closes it instead of loading
+// the homepage inside itself, and links to other sites open outside the sheet.
+sheetFrame.addEventListener('load', ()=>{
+  try{
+    const w=sheetFrame.contentWindow, d=w.document;
+    if(!sheetOpen || w.location.href.startsWith('about:')) return;
+    if(w.location.pathname==='/'){ requestCloseSheet(); return; }
+    sheetOpenLink.href=w.location.href;
+    d.addEventListener('keydown', e=>{
+      if(e.key!=='Escape') return;
+      if(d.querySelector('.lightbox.open')) return; // the photo viewer takes Escape first
+      requestCloseSheet();
+    }, true);
+    d.addEventListener('click', e=>{
+      const a=e.target.closest ? e.target.closest('a[href]') : null;
+      if(!a) return;
+      const u=new URL(a.getAttribute('href'), w.location.href);
+      if(u.origin===location.origin && u.pathname==='/'){ e.preventDefault(); requestCloseSheet(); }
+      else if(u.origin!==location.origin && (u.protocol==='https:' || u.protocol==='http:')){ a.target='_blank'; a.rel='noopener'; }
+    }, true);
+  }catch(e){ /* not same-origin: nothing to wire */ }
+});
+document.querySelector('.guestbook a').addEventListener('click', e=>{
+  e.preventDefault();
+  openSheet(e.currentTarget.getAttribute('href'), e.currentTarget);
+});
 </script>
 </body>
 </html>
