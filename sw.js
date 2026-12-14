@@ -1,6 +1,6 @@
 // iupp.me service worker: the network always comes first, the saved copy
 // is only for when there is no connection.
-const CACHE = 'iupp-v7';
+const CACHE = 'iupp-v8';
 const SHELL = ['/', '/phoel/', '/zhao-anmeng/', '/iuppme/', '/chat/', '/blog/', '/blog/hello/', '/guestbook/',
   '/pwa.js', '/fonts.css?v=3', '/share.js', '/manifest.webmanifest', '/apple-touch-icon.png', '/favicon.png'];
 

@@ -143,7 +143,7 @@ function qrCode(text){
     var x = c.getContext('2d');
     x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
     x.textBaseline = 'top';
-    var TOP = 226, QR = 212, QY = H - 100 - QR, LIMIT = QY - 64 - 112 - 52;
+    var TOP = 226, QR = 212, QY = H - 100 - QR, LIMIT = QY - 64 - 112 - 52 - 84;
     var blocks = collect(), laid = [], y = 0, cut = false;
     for (var i = 0; i < blocks.length; i++) {
       var kind = blocks[i][0], st = STYLE[kind], f = font(st[0], st[1], st[5]);
@@ -156,7 +156,10 @@ function qrCode(text){
     while (laid.length && (laid[laid.length - 1][0] === 'h2' || laid[laid.length - 1][0] === 'h2Zh')) drop();
 
     x.fillStyle = INK; x.font = font('sans', 46, 800);
-    x.fillText('iupp.me', M, 78);
+    x.fillText('iupp', M, 78);
+    var wmW = x.measureText('iupp').width;
+    x.fillStyle = '#C9C9C9'; x.font = font('sans', 46, 200);
+    x.fillText('.me', M + wmW, 78);
     x.font = font('serif', 23, 400); x.fillStyle = MUTE;
     var sec = 'BLOG  ·  博客';
     x.fillText(sec, W - M - x.measureText(sec).width, 98);
@@ -176,6 +179,9 @@ function qrCode(text){
     x.font = font('serif', 28, 600); x.fillStyle = SOFT;
     x.fillText(cut ? '未完，請掃描或長按二維碼閱讀全文。'
                    : '請掃描或長按二維碼，到 iupp.me 閱讀原文。', M, ny + 70);
+    x.font = font('serif', 23, 400); x.fillStyle = MUTE;
+    wrapLines(x, '長按識別二維碼；如遇微信安全提示，點「繼續訪問」即可——個人小站，無商業備案。', x.font)
+      .forEach(function (l, n) { x.fillText(l, M, ny + 112 + n * 34); });
 
     // signature: four white keys, three black, level with the code
     var kw = 44, kh = 132, kx = M, ky = QY + QR - kh, i2;
