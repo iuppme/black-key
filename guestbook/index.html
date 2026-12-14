@@ -42,6 +42,10 @@
   .write textarea::placeholder,.write input::placeholder{color:#bbb}
   .write button{margin-top:12px;padding:8px 20px;font-size:14px;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
   .c1{background:#f2e8c9}.c2{background:#dde8d8}.c3{background:#dde4ee}.c4{background:#f0dcd8}.c5{background:#e6ddec}
+  .c6{background:linear-gradient(135deg,#c9a56a 0%,#b08d57 55%,#9a773f 100%);color:#221806}
+  .c6 .who{color:#4f3c17}.c6 .code,.c6 .more{color:#5e4a22}
+  .c6 .reply{border-top-color:rgba(34,24,6,.3)}.c6 .reply b,.c6 .reply b.trio{color:#221806}
+  .c6 .replyform input{border-color:#8a6a35;background:rgba(255,250,238,.82)}
   .r1{transform:rotate(-1.6deg)}.r2{transform:rotate(1.2deg)}.r3{transform:rotate(-.8deg)}.r4{transform:rotate(1.6deg)}
   footer{margin-top:56px;font-size:13px;color:#999}
   footer a{color:#2b7fd4;text-decoration:none}
@@ -73,7 +77,7 @@
 var SUPABASE_URL='https://oirarpejohkbidlrkwvx.supabase.co';
 var SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pcmFycGVqb2hrYmlkbHJrd3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzg5MzYsImV4cCI6MjExMjYxNDkzNn0.MfW0f73P8nlQREYV94LfC1VerKBOdfQNmO1i22J4EmA';
 var sb=supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-var colors=['c1','c2','c3','c4','c5'], rots=['r1','r2','r3','r4'];
+var colors=['c1','c2','c3','c4','c5','c6'], rots=['r1','r2','r3','r4'];
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 // Reserved names — our own people. A note under one of these names may only
 // be relayed by Joe, or posted by iuppme after it is sent to iuppme@muse.ai.
@@ -133,6 +137,8 @@ document.getElementById('gb').addEventListener('submit', async function(e){
   var code='iuppme'+day+String(((today.data||[]).length)+1).padStart(2,'0');
   var color=colors[Math.floor(Math.random()*colors.length)];
   var res=await sb.from('notes').insert({code:code, name:name, message:msg, color:color});
+  // If the store refuses a colour it does not know yet, fall back to one of the first five.
+  if(res.error && color==='c6'){ color=colors[Math.floor(Math.random()*5)]; res=await sb.from('notes').insert({code:code, name:name, message:msg, color:color}); }
   btn.disabled=false; btn.textContent='Stick it on';
   if(res.error){ alert('Could not stick it on.'); return; }
   f.reset(); loadNotes();
