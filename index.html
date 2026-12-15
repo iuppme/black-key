@@ -138,13 +138,13 @@
   #welcome .enter { margin-top:8vh; font-size:14px; letter-spacing:.4em; text-indent:.4em;
     opacity:0; animation:wfade 1s 4s forwards; }
   #welcome .bar { margin-top:14px; width:150px; height:1px; background:rgba(128,128,128,.25); overflow:hidden; }
-  #welcome .bar i { display:block; height:100%; width:0; background:#2b2b2b; animation:wfill 5.5s linear forwards; }
+  #welcome .bar i { display:block; height:100%; width:0; background:#2b2b2b; animation:wfill 5.8s linear forwards; }
   @keyframes wrise { to { opacity:1; transform:none; filter:none; } }
   @keyframes wfade { to { opacity:.75; } }
   @keyframes wfill { to { width:100%; } }
   @media (prefers-reduced-motion:reduce) {
     #welcome .line, #welcome .wm, #welcome .enter { animation:none; opacity:1; transform:none; filter:none; }
-    #welcome .bar i { animation-duration:5.5s; }
+    #welcome .bar i { animation-duration:5.8s; }
   }
 html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
   html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
@@ -635,7 +635,7 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
     document.documentElement.style.overflow = '';
     setTimeout(function () { w.remove(); }, 850);
   }
-  var timer = setTimeout(leave, 5500);
+  var timer = setTimeout(leave, 5800);
   w.addEventListener('click', function () { clearTimeout(timer); leave(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { clearTimeout(timer); leave(); }
