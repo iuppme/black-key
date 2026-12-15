@@ -105,7 +105,8 @@ function qrCode(text){
     poemLine:   ['serif', 44, SOFT, 72, 36, 400],
     poemMine:   ['serif', 44, INK, 72, 36, 700],
     pZhCenter:  ['serif', 36, INK, 56, 36, 700],
-    enCenter:   ['serifI', 26, MUTE, 40, 14, 400]
+    enCenter:   ['serifI', 26, MUTE, 40, 14, 400],
+    coda:       ['serif', 28, MUTE, 44, 72, 400]
   };
 
   function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
@@ -125,6 +126,7 @@ function qrCode(text){
         var t = part.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
         if (t) add(mine ? 'poemMine' : 'poemLine', t);
       });
+      add('coda', text(wrap.querySelector('.coda')));
       return blocks;
     }
     if (zhFirst) {
@@ -199,7 +201,7 @@ function qrCode(text){
     var spare = Math.max(0, LIMIT - TOP - y), top = TOP + (document.querySelector('[data-share="short"]') ? spare / 2.4 : Math.min(48, spare / 3));
     laid.forEach(function (b) {
       x.font = b[2]; x.fillStyle = b[3];
-      var center = ['poemLine', 'poemMine', 'pZhCenter', 'enCenter'].indexOf(b[0]) >= 0;
+      var center = ['poemLine', 'poemMine', 'pZhCenter', 'enCenter', 'coda'].indexOf(b[0]) >= 0;
       b[5].forEach(function (l, n) {
         var lx = center ? M + (CW - x.measureText(l).width) / 2 : M;
         x.fillText(l, lx, top + b[1] + n * b[4]);
