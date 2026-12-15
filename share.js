@@ -100,7 +100,12 @@ function qrCode(text){
     pZh:     ['serif', 30, ZH, 50, 12, 400],
     leadZhMain: ['serif', 35, INK, 54, 48, 400],
     h2ZhMain:   ['serif', 33, INK, 46, 44, 600],
-    pZhMain:    ['serif', 31, INK, 50, 20, 400]
+    pZhMain:    ['serif', 31, INK, 50, 20, 400],
+    leadSmall:  ['serif', 30, SOFT, 48, 40, 400],
+    poemLine:   ['serif', 44, SOFT, 72, 36, 400],
+    poemMine:   ['serif', 44, INK, 72, 36, 700],
+    pZhCenter:  ['serif', 36, INK, 56, 36, 700],
+    enCenter:   ['serifI', 26, MUTE, 40, 14, 400]
   };
 
   function text(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
@@ -112,7 +117,21 @@ function qrCode(text){
     add('titleZh', text(wrap.querySelector('.title-zh')));
     add('meta', text(wrap.querySelector('.meta')));
     var zhFirst = wrap.getAttribute('data-share-first') === 'zh';
-    if (zhFirst) add('leadZhMain', text(wrap.querySelector('.lead-zh')));
+    if (wrap.getAttribute('data-share') === 'short') {
+      add('leadSmall', text(wrap.querySelector('.lead')));
+      var poem = wrap.querySelector('.poem');
+      if (poem) poem.innerHTML.split(/<br\s*\/?>/i).forEach(function (part) {
+        var mine = /class="mine"/.test(part);
+        var t = part.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        if (t) add(mine ? 'poemMine' : 'poemLine', t);
+      });
+      return blocks;
+    }
+    if (zhFirst) {
+      var lz = text(wrap.querySelector('.lead-zh')), ld = text(wrap.querySelector('.lead'));
+      if (lz) add('leadZhMain', lz);
+      else if (ld) add('leadSmall', ld);
+    }
     else {
       add('lead', text(wrap.querySelector('.lead')));
       add('leadZh', text(wrap.querySelector('.lead-zh')));
@@ -126,7 +145,9 @@ function qrCode(text){
         if (zhFirst) { if (zh) add('h2ZhMain', text(zh)); }
         else { add('h2', text(en)); add('h2Zh', text(zh)); }
       } else if (zhFirst) {
-        if (el.classList.contains('zh-p') || el.classList.contains('zh')) add('pZhMain', text(el));
+        if (el.classList.contains('last')) add('pZhCenter', text(el));
+        else if (el.classList.contains('en')) { if (el.style.textAlign === 'center') add('enCenter', text(el)); }
+        else if (el.classList.contains('zh-p') || el.classList.contains('zh') || el.closest('.xi')) add('pZhMain', text(el));
       } else if (el.classList.contains('zh')) add('pZh', text(el));
       else add('p', text(el));
     }
@@ -175,10 +196,14 @@ function qrCode(text){
     x.fillText(sec, W - M - x.measureText(sec).width, 98);
     x.fillStyle = INK; x.fillRect(M, 160, CW, 3);
 
-    var spare = Math.max(0, LIMIT - TOP - y), top = TOP + Math.min(48, spare / 3);
+    var spare = Math.max(0, LIMIT - TOP - y), top = TOP + (document.querySelector('[data-share="short"]') ? spare / 2.4 : Math.min(48, spare / 3));
     laid.forEach(function (b) {
       x.font = b[2]; x.fillStyle = b[3];
-      b[5].forEach(function (l, n) { x.fillText(l, M, top + b[1] + n * b[4]); });
+      var center = ['poemLine', 'poemMine', 'pZhCenter', 'enCenter'].indexOf(b[0]) >= 0;
+      b[5].forEach(function (l, n) {
+        var lx = center ? M + (CW - x.measureText(l).width) / 2 : M;
+        x.fillText(l, lx, top + b[1] + n * b[4]);
+      });
     });
 
     var ny = top + y + 52;
