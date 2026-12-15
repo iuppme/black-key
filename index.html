@@ -122,11 +122,35 @@
   .piano .guestbook { transition-delay:.18s; }
   html.particle-on .piano.revealed .keys { opacity:1; transition:opacity .7s ease; }
   .piano .particle-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:6; }
+  #welcome { position:fixed; inset:0; z-index:60; background:#FDFBF7; color:#2b2b2b;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:48px 24px; text-align:center; cursor:pointer; transition:opacity .8s ease;
+    font-family:Georgia,"Songti TC","Noto Serif TC",serif; }
+  #welcome.bye { opacity:0; pointer-events:none; }
+  #welcome .wm { font-family:"Inter","Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:15px; letter-spacing:.55em; text-indent:.55em; opacity:0; animation:wfade 1.2s .1s forwards; }
+  #welcome .wm .me { color:#C9C9C9; }
+  #welcome .lines { margin-top:7vh; }
+  #welcome .line { opacity:0; transform:translateY(14px); filter:blur(6px); animation:wrise 1.1s forwards; }
+  #welcome .line + .line { margin-top:3.2vh; }
+  #welcome .zh { font-size:clamp(22px,4.6vw,34px); line-height:1.5; letter-spacing:.08em; }
+  #welcome .en { margin-top:6px; font-style:italic; font-size:clamp(13px,2.4vw,16px); opacity:.55; }
+  #welcome .enter { margin-top:8vh; font-size:14px; letter-spacing:.4em; text-indent:.4em;
+    opacity:0; animation:wfade 1s 4s forwards; }
+  #welcome .bar { margin-top:14px; width:150px; height:1px; background:rgba(128,128,128,.25); overflow:hidden; }
+  #welcome .bar i { display:block; height:100%; width:0; background:#2b2b2b; animation:wfill 5s linear forwards; }
+  @keyframes wrise { to { opacity:1; transform:none; filter:none; } }
+  @keyframes wfade { to { opacity:.75; } }
+  @keyframes wfill { to { width:100%; } }
+  @media (prefers-reduced-motion:reduce) {
+    #welcome .line, #welcome .wm, #welcome .enter { animation:none; opacity:1; transform:none; filter:none; }
+    #welcome .bar i { animation-duration:5s; }
+  }
 html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
   html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
 </style>
 <script>if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))document.documentElement.classList.add("apple");</script>
-<link rel="stylesheet" href="/fonts.css?v=6">
+<link rel="stylesheet" href="/fonts.css?v=7">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FDFBF7">
 <script src="/pwa.js" defer></script>
@@ -581,7 +605,41 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
     }
     requestAnimationFrame(frame);
   }
-  setTimeout(start, 1750);
+  (function waitWelcome() {
+    if (document.getElementById('welcome')) { setTimeout(waitWelcome, 120); return; }
+    setTimeout(start, 350);
+  })();
+})();
+</script>
+<div id="welcome" role="button" aria-label="Enter iupp.me">
+  <div class="wm">iupp<span class="me">.me</span></div>
+  <div class="lines">
+    <div class="line" style="animation-delay:.5s"><p class="zh" lang="zh-Hant">陌生的朋友，</p><p class="en">Stranger, friend —</p></div>
+    <div class="line" style="animation-delay:1.25s"><p class="zh" lang="zh-Hant">我這裡有酒，也有些故事。</p><p class="en">I have wine here, and a few stories.</p></div>
+    <div class="line" style="animation-delay:2s"><p class="zh" lang="zh-Hant">倘若你恰好路過，不妨坐坐。</p><p class="en">If you happen to be passing by, sit a while.</p></div>
+    <div class="line" style="animation-delay:2.75s"><p class="zh" lang="zh-Hant">我們聊聊人間，也聊聊星辰。</p><p class="en">We shall talk of the human world, and of the stars.</p></div>
+    <div class="line" style="animation-delay:3.5s"><p class="zh" lang="zh-Hant">不問來處，不問歸期。</p><p class="en">Ask not where you came from; ask not when you must return.</p></div>
+  </div>
+  <div class="enter" lang="zh-Hant">入 內</div>
+  <div class="bar"><i></i></div>
+</div>
+<script>
+(function () {
+  var w = document.getElementById('welcome');
+  if (!w) return;
+  document.documentElement.style.overflow = 'hidden';
+  var done = false;
+  function leave() {
+    if (done) return; done = true;
+    w.classList.add('bye');
+    document.documentElement.style.overflow = '';
+    setTimeout(function () { w.remove(); }, 850);
+  }
+  var timer = setTimeout(leave, 5000);
+  w.addEventListener('click', function () { clearTimeout(timer); leave(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { clearTimeout(timer); leave(); }
+  });
 })();
 </script>
 </body>
