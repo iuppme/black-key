@@ -89,13 +89,13 @@ var GB_T0=Date.now();
 var colors=['c1','c2','c3','c4','c5','c6'], rots=['r1','r2','r3','r4'];
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 // Reserved names — our own people. A note under one of these names may only
-// be relayed by Joe, or posted by iuppme after it is sent to iuppme@muse.ai.
+// be relayed by Joe, or posted by iuppme after it is sent to iuppme@outlook.com.
 // Client-side block only — stops casual impersonation; a determined caller
 // can still hit the API directly.
 function normName(s){return String(s||'').toLowerCase().replace(/[\s\-_\.·．]+/g,'');}
 var RESERVED_NAMES=['joe','phoel','iuppme','小chat','xiao chat','趙安萌','赵安萌','anmengzhao','anmeng','zhaoanmeng','licorne'];
 function isReserved(name){return RESERVED_NAMES.map(normName).indexOf(normName(name))>=0;}
-function reservedAlert(){alert('This name is reserved — please use your own name.\n這個名字是保留的，請用自己的名字。\nTo post under this name, please ask Joe to relay it, or email iuppme@muse.ai and iuppme will post it for you.\n如需以此名字留言，請由 Joe 轉告，或寫信至 iuppme@muse.ai，由 iuppme 代為張貼。');}
+function reservedAlert(){alert('This name is reserved — please use your own name.\n這個名字是保留的，請用自己的名字。\nTo post under this name, please ask Joe to relay it, or email iuppme@outlook.com and iuppme will post it for you.\n如需以此名字留言，請由 Joe 轉告，或寫信至 iuppme@outlook.com，由 iuppme 代為張貼。');}
 function noteEl(n, replies){
   var d=document.createElement('div');
   var idx=colors.indexOf(n.color); if(idx<0) idx=(n.id||0)%colors.length;
