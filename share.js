@@ -103,6 +103,7 @@ function qrCode(text){
     pZhMain:    ['serif', 31, INK, 50, 20, 400],
     leadSmall:  ['serif', 30, SOFT, 48, 40, 400],
     poemLine:   ['serif', 44, SOFT, 72, 36, 400],
+    spacer:     ['serif', 20, SOFT, 44, 0, 400],
     poemMine:   ['serif', 44, INK, 72, 36, 700],
     pZhCenter:  ['serif', 36, INK, 56, 36, 700],
     enCenter:   ['serifI', 26, MUTE, 40, 14, 400],
@@ -120,11 +121,14 @@ function qrCode(text){
     var zhFirst = wrap.getAttribute('data-share-first') === 'zh';
     if (wrap.getAttribute('data-share') === 'short') {
       add('leadSmall', text(wrap.querySelector('.lead')));
-      var poem = wrap.querySelector('.poem');
-      if (poem) poem.innerHTML.split(/<br\s*\/?>/i).forEach(function (part) {
+      var poems = wrap.querySelectorAll('.poem');
+      poems.forEach(function (poem, pi) {
+        if (pi) add('spacer', '');
+        poem.innerHTML.split(/<br\s*\/?>/i).forEach(function (part) {
         var mine = /class="mine"/.test(part);
         var t = part.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
         if (t) add(mine ? 'poemMine' : 'poemLine', t);
+        });
       });
       add('coda', text(wrap.querySelector('.coda')));
       return blocks;
