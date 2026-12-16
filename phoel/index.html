@@ -203,7 +203,7 @@
       .lightbox { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: flex-start; background: #FDFBF7; padding: 92px 16px 20px; overflow-y: auto; font-family: Georgia, "Songti TC", serif; }
       .lightbox.open { display: flex; }
       .lb-stage { position: relative; max-width: min(calc(100vw - 32px), 1100px); }
-      .lightbox img.lb-photo { max-width: 100%; max-height: calc(100dvh - 380px); width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; box-shadow: 0 34px 80px rgba(60,48,28,.22), 0 4px 18px rgba(60,48,28,.12); }
+      .lightbox img.lb-photo { max-width: 100%; max-height: calc(100dvh - 330px); width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; box-shadow: 0 34px 80px rgba(60,48,28,.22), 0 4px 18px rgba(60,48,28,.12); }
       .lb-seal { position: absolute; z-index: 6; left: 49%; top: 0; width: 88px; transform: translate(-50%,-38%) rotate(-4deg); filter: drop-shadow(0 4px 6px rgba(60,5,12,.32)); cursor: pointer; transition: transform .18s ease; }
       .lb-seal:hover { transform: translate(-50%,-38%) rotate(-4deg) scale(1.05); }
       .lightbox .lb-cap { margin-top: 24px; text-align: center; color: #111; }
@@ -220,7 +220,7 @@
       .lightbox .lb-prev, .lightbox .lb-next { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; }
       .lightbox .lb-prev { left: 16px; }
       .lightbox .lb-next { right: 16px; }
-      @media (max-width: 640px) { .lightbox .lb-prev { left: 8px; } .lightbox .lb-next { right: 8px; } .lightbox img.lb-photo { max-height: calc(100dvh - 380px); } .lb-seal { width: 72px; } }
+      @media (max-width: 640px) { .lightbox .lb-prev { left: 8px; } .lightbox .lb-next { right: 8px; } .lightbox img.lb-photo { max-height: calc(100dvh - 330px); } .lb-seal { width: 72px; } }
       @media (prefers-reduced-motion: reduce) {
         .wall.arrive .tile { transition: none; }
         .tile .ph { transition: none; }
@@ -607,7 +607,7 @@
       document.getElementById('lb-close').addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
       document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); showLb(lbIdx - 1); });
       document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); showLb(lbIdx + 1); });
-      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      lb.addEventListener('click', function () { closeLb(); });
 // Compact QR encoder: byte mode, error-correction level M, versions 1-6 (up to 106 bytes).
 // Returns {size, get(x,y)} with no quiet zone. Written for iupp.me's share card.
 function qrCode(text){
@@ -702,9 +702,7 @@ function qrCode(text){
           var wmW = x.measureText('iupp').width;
           x.fillStyle = '#C9C9C9'; x.font = '200 46px -apple-system,"Helvetica Neue",sans-serif';
           x.fillText('.me', M + wmW, 78);
-          x.font = '30px Georgia,"Songti TC",serif'; x.fillStyle = '#8C867C';
-          '星穹之上'.split('').forEach(function (ch, i) { x.fillText(ch, 30, 420 + i * 62); });
-          x.fillStyle = '#d8cfba'; x.fillRect(44, 420 + 4 * 62 + 6, 1, 110);
+
           x.fillStyle = '#111'; x.fillRect(M, 160, CW, 3);
           if (sealImg.complete && sealImg.naturalWidth) {
             x.save(); x.translate(W * 0.49, 160); x.rotate(-4 * Math.PI / 180);
@@ -722,6 +720,8 @@ function qrCode(text){
           x.fillStyle = '#8C867C'; x.font = '32px Georgia,"Songti TC",serif';
           x.fillText(p.zh.split('').join(' '), W / 2, cy + 84);
           x.fillRect(W / 2 - 28, cy + 150, 56, 3);
+          x.fillStyle = '#8C867C'; x.font = '34px Georgia,"Songti TC",serif';
+          x.fillText('星 穹 之 上', W / 2, cy + 196);
           x.textAlign = 'left';
           var QR = 212, QY = H - 100 - QR;
           var kw = 44, kh = 132, kx = M, ky = QY + QR - kh, i2;
