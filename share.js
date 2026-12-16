@@ -135,7 +135,8 @@ function qrCode(text){
     }
     if (zhFirst) {
       var lz = text(wrap.querySelector('.lead-zh')), ld = text(wrap.querySelector('.lead'));
-      if (lz) add('leadZhMain', lz);
+      var zhLead = /[\u4e00-\u9fff]/.test(ld) ? ld : lz;
+      if (zhLead) add('leadZhMain', zhLead);
       else if (ld) add('leadSmall', ld);
     }
     else {
