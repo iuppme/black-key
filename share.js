@@ -253,14 +253,37 @@ function qrCode(text){
       var name = 'iupp.me-blog-share.png';
       var file = null;
       try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], title: document.title }).catch(function () {});
-      } else {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = name;
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      var imgUrl = URL.createObjectURL(blob);
+      var ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#FDFBF7;opacity:0;transition:opacity .4s ease;';
+      ov.innerHTML = '<div style="position:relative;transform:translateY(36px) scale(.97);opacity:0;transition:all .6s cubic-bezier(.2,.7,.3,1)">' +
+        '<img alt="" style="height:min(74dvh,800px);display:block;border-radius:10px;box-shadow:0 34px 80px rgba(60,48,28,.22),0 4px 18px rgba(60,48,28,.12)">' +
+        '<img id="wax-seal" src="/wax-seal.png" alt="分享" style="position:absolute;left:49%;top:6px;width:94px;transform:translate(-50%,0) rotate(-4deg);cursor:pointer;filter:drop-shadow(0 4px 6px rgba(60,5,12,.32));transition:transform .18s ease">' +
+        '</div><div style="color:#8a7a5c;font-size:13px;letter-spacing:.24em">點蠟封分享 · 點任意處關閉</div>';
+      ov.querySelector('img').src = imgUrl;
+      document.body.appendChild(ov);
+      requestAnimationFrame(function () {
+        ov.style.opacity = '1';
+        var stage = ov.firstChild;
+        stage.style.transform = 'none'; stage.style.opacity = '1';
+      });
+      function close() {
+        ov.style.opacity = '0';
+        setTimeout(function () { ov.remove(); URL.revokeObjectURL(imgUrl); }, 420);
       }
+      ov.addEventListener('click', function (e) {
+        if (e.target.id !== 'wax-seal') close();
+      });
+      ov.querySelector('#wax-seal').addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: document.title }).catch(function () {});
+        } else {
+          var a = document.createElement('a');
+          a.href = imgUrl; a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+        }
+      });
     }, 'image/png');
   }
 
