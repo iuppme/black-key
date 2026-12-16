@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Stats · iupp.me</title>
+<style>
+body{font-family:-apple-system,"PingFang TC",sans-serif;background:#FDFBF7;color:#111;margin:0;padding:56px 24px}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-family:Georgia,serif;font-weight:400;font-size:34px}
+.big{font-size:64px;font-family:Georgia,serif;margin:24px 0 4px}
+table{width:100%;border-collapse:collapse;margin:18px 0 36px}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #eee;font-size:15px}
+th{color:#999;font-weight:400;letter-spacing:.1em;font-size:12px}
+h2{font-size:13px;letter-spacing:.24em;color:#999;margin-top:36px}
+</style>
+</head>
+<body><div class="wrap">
+<p style="color:#999;letter-spacing:.28em;font-size:12px">IUPP<span style="color:#C9C9C9">.ME</span> · STATS</p>
+<div id="out">Loading…</div>
+</div>
+<script>
+var key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9pcmFycGVqb2hrYmlkbHJrd3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMzg5MzYsImV4cCI6MjExMjYxNDkzNn0.MfW0f73P8nlQREYV94LfC1VerKBOdfQNmO1i22J4EmA';
+var token=new URLSearchParams(location.search).get('k')||localStorage.getItem('iupp-stats-k')||'';
+if(token)localStorage.setItem('iupp-stats-k',token);
+function tbl(title,rows,cols){
+  var h='<h2>'+title+'</h2><table><tr>'+cols.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>';
+  rows.forEach(function(r){h+='<tr>'+cols.map(function(c){return '<td>'+r[c.toLowerCase()]+'</td>'}).join('')+'</tr>'});
+  return h+'</table>';
+}
+fetch('https://oirarpejohkbidlrkwvx.supabase.co/rest/v1/rpc/get_visit_stats',{
+  method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
+  body:JSON.stringify({token:token})
+}).then(function(r){return r.json()}).then(function(d){
+  if(!d||d.error){document.getElementById('out').innerHTML='<h1>需要鑰匙</h1><p>用帶鑰匙的連結打開一次即可。</p>';return;}
+  document.getElementById('out').innerHTML='<div class="big">'+d.total+'</div><p style="color:#999">總訪問（人次·頁）</p>'
+    +tbl('BY DAY · 每日',d.by_day,['Day','Visitors','Visits'])
+    +tbl('BY PAGE · 頁面',d.by_page,['Page','Visits'])
+    +tbl('BY COUNTRY · 國家',d.by_country,['Country','Visits']);
+}).catch(function(){document.getElementById('out').textContent='讀取失敗，稍後再試。';});
+</script>
+</body></html>
