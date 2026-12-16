@@ -265,7 +265,6 @@
 <link rel="stylesheet" href="/fonts.css?v=17">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="/pwa.js" defer></script>
-<script src="/share.js?v=5" defer></script>
 <script src="/counter.js" defer></script>
 </head>
   <body>
@@ -609,6 +608,85 @@
       document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); showLb(lbIdx - 1); });
       document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); showLb(lbIdx + 1); });
       lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+// Compact QR encoder: byte mode, error-correction level M, versions 1-6 (up to 106 bytes).
+// Returns {size, get(x,y)} with no quiet zone. Written for iupp.me's share card.
+function qrCode(text){
+  var EXP=[],LOG=[],x=1,i;
+  for(i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11d;}
+  for(i=255;i<512;i++)EXP[i]=EXP[i-255];
+  function mul(a,b){return a&&b?EXP[LOG[a]+LOG[b]]:0;}
+  var EC=[[10,1,16],[16,1,28],[26,1,44],[18,2,32],[24,2,43],[16,4,27]]; // ec per block, blocks, data per block
+  var bytes=[],j;
+  for(i=0;i<text.length;i++){var c=text.charCodeAt(i);
+    if(c<128)bytes.push(c);else if(c<2048)bytes.push(192|(c>>6),128|(c&63));
+    else bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63));}
+  var v=0;while(v<6&&bytes.length>EC[v][1]*EC[v][2]-2)v++;
+  if(v>5)throw new Error('too long');
+  var ecLen=EC[v][0],nBlk=EC[v][1],dLen=EC[v][2],cap=nBlk*dLen,ver=v+1;
+  var bits=[];
+  function put(val,len){for(var k=len-1;k>=0;k--)bits.push((val>>k)&1);}
+  put(4,4);put(bytes.length,8);
+  for(i=0;i<bytes.length;i++)put(bytes[i],8);
+  put(0,Math.min(4,cap*8-bits.length));
+  while(bits.length%8)bits.push(0);
+  var data=[];for(i=0;i<bits.length;i+=8){var b=0;for(j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b);}
+  for(i=0;data.length<cap;i++)data.push(i%2?0x11:0xec);
+  // Reed-Solomon generator
+  var gen=[1];
+  for(i=0;i<ecLen;i++){var ng=new Array(gen.length+1).fill(0);
+    for(j=0;j<gen.length;j++){ng[j]^=gen[j];ng[j+1]^=mul(gen[j],EXP[i]);}gen=ng;}
+  function ecOf(block){var r=new Array(ecLen).fill(0);
+    for(var a=0;a<block.length;a++){var f=block[a]^r.shift();r.push(0);
+      if(f)for(var b=0;b<ecLen;b++)r[b]^=mul(gen[b+1],f);}
+    return r;}
+  var blocks=[],ecs=[];
+  for(i=0;i<nBlk;i++){var bl=data.slice(i*dLen,(i+1)*dLen);blocks.push(bl);ecs.push(ecOf(bl));}
+  var out=[];
+  for(i=0;i<dLen;i++)for(j=0;j<nBlk;j++)out.push(blocks[j][i]);
+  for(i=0;i<ecLen;i++)for(j=0;j<nBlk;j++)out.push(ecs[j][i]);
+  // matrix
+  var N=ver*4+17,m=[],fn=[];
+  for(i=0;i<N;i++){m.push(new Array(N).fill(0));fn.push(new Array(N).fill(0));}
+  function set(px,py,val){if(px>=0&&px<N&&py>=0&&py<N){m[py][px]=val;fn[py][px]=1;}}
+  function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+    var d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,(d===3||d<=1)?1:0);}}
+  finder(3,3);finder(N-4,3);finder(3,N-4);
+  for(i=8;i<N-8;i++){set(i,6,i%2?0:1);set(6,i,i%2?0:1);}
+  var ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34]];
+  var al=ALIGN[v];
+  for(i=0;i<al.length;i++)for(j=0;j<al.length;j++){
+    if((i===0&&j===0)||(i===0&&j===al.length-1)||(i===al.length-1&&j===0))continue;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+      set(al[j]+dx,al[i]+dy,Math.max(Math.abs(dx),Math.abs(dy))===1?0:1);}
+  for(i=0;i<9;i++){if(!fn[8][i]){fn[8][i]=1;}if(!fn[i][8]){fn[i][8]=1;}}
+  for(i=0;i<8;i++){fn[8][N-1-i]=1;fn[N-1-i][8]=1;fn[8][i]=1;fn[i][8]=1;}
+  set(8,N-8,1);
+  // place data, mask 0: (row+col) even -> flip
+  var bitIdx=0,total=out.length*8;
+  for(var col=N-1;col>0;col-=2){
+    if(col===6)col=5;
+    for(var vert=0;vert<N;vert++)for(var k=0;k<2;k++){
+      var px=col-k,up=((col+1)&2)===0,py=up?N-1-vert:vert;
+      if(fn[py][px])continue;
+      var bit=bitIdx<total?(out[bitIdx>>3]>>(7-(bitIdx&7)))&1:0;bitIdx++;
+      if((px+py)%2===0)bit^=1;
+      m[py][px]=bit;
+    }
+  }
+  // format information for level M (00) + mask 0, BCH computed
+  var fmt=0,rem=fmt;
+  for(i=0;i<10;i++)rem=(rem<<1)^(((rem>>9)&1)?0x537:0);
+  var fbits=((fmt<<10)|rem)^0x5412;
+  function fbit(k){return (fbits>>k)&1;}   // k = 14 is the first bit written
+  for(i=0;i<6;i++)m[8][i]=fbit(14-i);
+  m[8][7]=fbit(8);m[8][8]=fbit(7);m[7][8]=fbit(6);
+  for(i=0;i<6;i++)m[5-i][8]=fbit(5-i);
+  for(i=0;i<7;i++)m[N-1-i][8]=fbit(14-i);
+  for(i=0;i<8;i++)m[8][N-8+i]=fbit(7-i);
+  m[N-8][8]=1;
+  return {size:N,get:function(px,py){return m[py][px];}};
+}
+
       // ---- wax-seal share: 9:16 card, photo whole, seal baked in ----
       var sealImg = new Image(); sealImg.src = '/wax-seal.png';
       function sharePhoto() {
