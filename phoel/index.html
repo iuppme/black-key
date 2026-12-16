@@ -202,7 +202,7 @@
       .tile { cursor: pointer; }
       .lightbox { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; background: #FDFBF7; padding: 64px 24px 36px; font-family: Georgia, "Songti TC", serif; }
       .lightbox.open { display: flex; }
-      .lb-stage { position: relative; max-width: min(92vw, 980px); }
+      .lb-stage { position: relative; max-width: min(calc(100vw - 120px), 980px); }
       .lightbox img.lb-photo { max-width: 100%; max-height: 62vh; width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; box-shadow: 0 34px 80px rgba(60,48,28,.22), 0 4px 18px rgba(60,48,28,.12); }
       .lb-seal { position: absolute; left: 49%; top: 0; width: 88px; transform: translate(-50%,-38%) rotate(-4deg); filter: drop-shadow(0 4px 6px rgba(60,5,12,.32)); cursor: pointer; transition: transform .18s ease; }
       .lb-seal:hover { transform: translate(-50%,-38%) rotate(-4deg) scale(1.05); }
@@ -211,11 +211,11 @@
       .lightbox .lb-cap .zh { display: block; margin-top: 6px; font-size: 14px; color: #8C867C; letter-spacing: 0.3em; }
       .lb-rule { width: 56px; height: 3px; background: #111; margin: 20px auto 0; }
       .lb-hint { margin-top: 14px; color: #8a7a5c; font-size: 13px; letter-spacing: .24em; text-align: center; }
-      .lightbox .lb-count { position: absolute; top: 22px; right: 26px; color: #999; font-size: 13px; letter-spacing: .2em; }
+      .lightbox .lb-count { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); color: #999; font-size: 13px; letter-spacing: .2em; }
       .lb-brand { position: absolute; top: 20px; left: 26px; font-family: -apple-system, sans-serif; font-weight: 800; font-size: 17px; color: #111; }
       .lb-room { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: .55em; font-size: 15px; color: #8C867C; }
       .lb-room::after { content: ''; display: block; width: 1px; height: 72px; background: #d8cfba; margin: 18px auto 0; }
-      @media (max-width: 760px) { .lb-room { left: 12px; font-size: 13px; letter-spacing: .45em; } }
+      @media (max-width: 760px) { .lb-room { left: 16px; font-size: 13px; letter-spacing: .45em; } }
       .lb-brand span { color: #C9C9C9; font-weight: 200; }
       .lightbox button { position: absolute; background: #fff; color: #111; border: 1px solid #e5ded0; border-radius: 999px; cursor: pointer; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
       .lightbox .lb-close { top: 16px; right: 16px; width: 44px; height: 44px; display: none; }
