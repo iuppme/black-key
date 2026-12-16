@@ -204,7 +204,7 @@
       .lightbox.open { display: flex; }
       .lb-stage { position: relative; max-width: min(calc(100vw - 32px), 1100px); }
       .lightbox img.lb-photo { max-width: 100%; max-height: calc(100dvh - 380px); width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; box-shadow: 0 34px 80px rgba(60,48,28,.22), 0 4px 18px rgba(60,48,28,.12); }
-      .lb-seal { position: absolute; left: 49%; top: 0; width: 88px; transform: translate(-50%,-38%) rotate(-4deg); filter: drop-shadow(0 4px 6px rgba(60,5,12,.32)); cursor: pointer; transition: transform .18s ease; }
+      .lb-seal { position: absolute; z-index: 6; left: 49%; top: 0; width: 88px; transform: translate(-50%,-38%) rotate(-4deg); filter: drop-shadow(0 4px 6px rgba(60,5,12,.32)); cursor: pointer; transition: transform .18s ease; }
       .lb-seal:hover { transform: translate(-50%,-38%) rotate(-4deg) scale(1.05); }
       .lightbox .lb-cap { margin-top: 24px; text-align: center; color: #111; }
       .lightbox .lb-cap .en { display: block; font-size: 26px; font-style: italic; }
@@ -215,7 +215,7 @@
       .lb-brand { position: absolute; top: 20px; left: 26px; font-family: -apple-system, sans-serif; font-weight: 800; font-size: 17px; color: #111; }
       .lb-room { margin-top: 22px; letter-spacing: .55em; text-indent: .55em; font-size: 15px; color: #8C867C; text-align: center; }
       .lb-brand span { color: #C9C9C9; font-weight: 200; }
-      .lightbox button { position: absolute; background: #fff; color: #111; border: 1px solid #e5ded0; border-radius: 999px; cursor: pointer; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+      .lightbox button { position: absolute; z-index: 5; background: #fff; color: #111; border: 1px solid #e5ded0; border-radius: 999px; cursor: pointer; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
       .lightbox .lb-close { top: 16px; right: 16px; width: 44px; height: 44px; display: none; }
       .lightbox .lb-prev, .lightbox .lb-next { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; }
       .lightbox .lb-prev { left: 16px; }
