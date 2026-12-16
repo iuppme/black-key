@@ -213,9 +213,7 @@
       .lb-hint { margin-top: 14px; color: #8a7a5c; font-size: 13px; letter-spacing: .24em; text-align: center; }
       .lightbox .lb-count { position: absolute; top: 48px; left: 27px; color: #999; font-size: 13px; letter-spacing: .2em; }
       .lb-brand { position: absolute; top: 20px; left: 26px; font-family: -apple-system, sans-serif; font-weight: 800; font-size: 17px; color: #111; }
-      .lb-room { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: .55em; font-size: 15px; color: #8C867C; }
-      .lb-room::after { content: ''; display: block; width: 1px; height: 72px; background: #d8cfba; margin: 18px auto 0; }
-      @media (max-width: 760px) { .lb-room { left: 16px; font-size: 13px; letter-spacing: .45em; } }
+      .lb-room { margin-top: 34px; letter-spacing: .55em; text-indent: .55em; font-size: 15px; color: #8C867C; text-align: center; }
       .lb-brand span { color: #C9C9C9; font-weight: 200; }
       .lightbox button { position: absolute; background: #fff; color: #111; border: 1px solid #e5ded0; border-radius: 999px; cursor: pointer; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
       .lightbox .lb-close { top: 16px; right: 16px; width: 44px; height: 44px; display: none; }
@@ -505,7 +503,6 @@
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
       <span class="lb-brand">iupp<span>.me</span></span>
-      <span class="lb-room">星穹之上</span>
       <span class="lb-count" id="lb-count"></span>
       <button class="lb-close" id="lb-close" aria-label="Close">×</button>
       <button class="lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
@@ -513,6 +510,7 @@
       <button class="lb-next" id="lb-next" aria-label="Next photo">›</button>
       <div class="lb-cap"><span class="en" id="lb-en"></span><span class="zh" id="lb-zh"></span><div class="lb-rule"></div></div>
       <div class="lb-hint">點蠟封分享 · 左右滑動翻頁 · 點任意處關閉</div>
+      <div class="lb-room">星穹之上</div>
     </div>
 
     <script>
