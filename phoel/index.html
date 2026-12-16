@@ -213,6 +213,9 @@
       .lb-hint { margin-top: 14px; color: #8a7a5c; font-size: 13px; letter-spacing: .24em; text-align: center; }
       .lightbox .lb-count { position: absolute; top: 22px; right: 26px; color: #999; font-size: 13px; letter-spacing: .2em; }
       .lb-brand { position: absolute; top: 20px; left: 26px; font-family: -apple-system, sans-serif; font-weight: 800; font-size: 17px; color: #111; }
+      .lb-room { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; letter-spacing: .55em; font-size: 15px; color: #8C867C; }
+      .lb-room::after { content: ''; display: block; width: 1px; height: 72px; background: #d8cfba; margin: 18px auto 0; }
+      @media (max-width: 760px) { .lb-room { left: 12px; font-size: 13px; letter-spacing: .45em; } }
       .lb-brand span { color: #C9C9C9; font-weight: 200; }
       .lightbox button { position: absolute; background: #fff; color: #111; border: 1px solid #e5ded0; border-radius: 999px; cursor: pointer; font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
       .lightbox .lb-close { top: 16px; right: 16px; width: 44px; height: 44px; display: none; }
@@ -502,6 +505,7 @@
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
       <span class="lb-brand">iupp<span>.me</span></span>
+      <span class="lb-room">星穹之上</span>
       <span class="lb-count" id="lb-count"></span>
       <button class="lb-close" id="lb-close" aria-label="Close">×</button>
       <button class="lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
@@ -622,9 +626,9 @@
           var wmW = x.measureText('iupp').width;
           x.fillStyle = '#C9C9C9'; x.font = '200 46px -apple-system,"Helvetica Neue",sans-serif';
           x.fillText('.me', M + wmW, 78);
-          x.font = '23px Georgia,serif'; x.fillStyle = '#8C867C';
-          var sec = 'PHOEL  ·  星穹之上';
-          x.fillText(sec, W - M - x.measureText(sec).width, 98);
+          x.font = '30px Georgia,"Songti TC",serif'; x.fillStyle = '#8C867C';
+          '星穹之上'.split('').forEach(function (ch, i) { x.fillText(ch, 30, 420 + i * 62); });
+          x.fillStyle = '#d8cfba'; x.fillRect(44, 420 + 4 * 62 + 6, 1, 110);
           x.fillStyle = '#111'; x.fillRect(M, 160, CW, 3);
           if (sealImg.complete && sealImg.naturalWidth) {
             x.save(); x.translate(W * 0.49, 160); x.rotate(-4 * Math.PI / 180);
