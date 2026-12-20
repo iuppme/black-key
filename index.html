@@ -491,6 +491,13 @@ body{
   .piano{padding:20px 18px 16px;border-radius:24px}
   .keys{border-radius:14px}
 }
+
+/* Key press animation: sounding keys dip like a real piano (black keys included) */
+.key{transition:background .35s ease,color .6s ease,transform .09s ease,box-shadow .12s ease}
+.key.pressed{transform:translateY(3px)}
+.key.black{transition:background .25s ease,transform .09s ease,box-shadow .12s ease;transform-origin:50% 0}
+.key.black.pressed{transform:translateY(5px) scaleY(.985);box-shadow:0 4px 10px rgba(30,25,18,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 14px rgba(0,0,0,.45);filter:brightness(1.35)}
+@media (prefers-reduced-motion:reduce){.key,.key.black{transition:none}.key.pressed,.key.black.pressed{transform:none}}
 </style>
 </head>
 <body>
@@ -616,14 +623,15 @@ function openRow(id){
   doors().forEach(d=>d.setAttribute('aria-expanded', d.dataset.menu===id ? 'true' : 'false'));
   keysEl.classList.toggle('has-open', !!id);
 }
+function pressKey(k){ if(!k||!k.classList||!k.classList.contains('key')) return; k.classList.remove('pressed'); void k.offsetWidth; k.classList.add('pressed'); clearTimeout(k._pressT); k._pressT=setTimeout(()=>k.classList.remove('pressed'),190); }
 function bindKey(k){
-  k.addEventListener('mouseenter', ()=>{ if(HOVER() && noteOf(k)) play(noteOf(k)); });
+  k.addEventListener('mouseenter', ()=>{ if(HOVER() && noteOf(k)){ pressKey(k); play(noteOf(k)); } });
   // Keyboard: arriving on a key with Tab plays it, like hovering.
   k.addEventListener('focus', ()=>{ if(!restoringFocus && k.matches(':focus-visible') && noteOf(k)) play(noteOf(k)); });
   k.addEventListener('click', e=>{
     // Click always plays (black keys included); the dedupe in play()
     // keeps a hover-then-click from sounding the same note twice.
-    if(noteOf(k)) play(noteOf(k));
+    if(noteOf(k)){ pressKey(k); play(noteOf(k)); }
     if(k.dataset.menu){ e.preventDefault(); const r=document.getElementById(k.dataset.menu); openRow(r.classList.contains('open') ? null : r.id); return; }
     const href=k.getAttribute('href');
     e.preventDefault();
@@ -648,14 +656,14 @@ function bindRowTouch(row){
   row.addEventListener('touchstart', e=>{
     touchSlid=false;
     const k=e.target.closest('.key, .room');
-    if(k){ slideKey=k; if(noteOf(k)) play(noteOf(k)); }
+    if(k){ slideKey=k; if(noteOf(k)){ pressKey(k); play(noteOf(k)); } }
   }, {passive:true});
   row.addEventListener('touchmove', e=>{
     if(e.cancelable) e.preventDefault();
     const t=e.touches[0];
     const el=document.elementFromPoint(t.clientX, t.clientY);
     const k=el && el.closest ? el.closest('.key, .room') : null;
-    if(k && k!==slideKey){ slideKey=k; touchSlid=true; if(noteOf(k)) play(noteOf(k)); }
+    if(k && k!==slideKey){ slideKey=k; touchSlid=true; if(noteOf(k)){ pressKey(k); play(noteOf(k)); } }
   }, {passive:false});
   row.addEventListener('touchend', ()=>{ slideKey=null; });
   row.addEventListener('touchcancel', ()=>{ slideKey=null; });
