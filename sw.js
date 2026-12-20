@@ -1,7 +1,7 @@
 // iupp.me service worker: the network always comes first, the saved copy
 // is only for when there is no connection.
-const CACHE = 'iupp-v66';
-const SHELL = ['/', '/phoel/', '/zhao-anmeng/', '/iuppme/', '/chat/', '/blog/', '/blog/hello/', '/blog/fangcun/', '/blog/yufu/', '/blog/xinghe/', '/blog/xiwen/', '/guestbook/', '/kin/', '/phoel/photos/', '/deep.css?v=66', '/deep.js?v=66',
+const CACHE = 'iupp-v67';
+const SHELL = ['/', '/phoel/', '/zhao-anmeng/', '/iuppme/', '/chat/', '/blog/', '/blog/hello/', '/blog/fangcun/', '/blog/yufu/', '/blog/xinghe/', '/blog/xiwen/', '/guestbook/', '/kin/', '/phoel/photos/', '/deep.css?v=67', '/deep.js?v=67',
   '/pwa.js', '/fonts.css?v=18', '/share.js', '/counter.js', '/manifest.webmanifest', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/favicon.png'];
 
 self.addEventListener('install', event => {
