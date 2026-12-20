@@ -550,3 +550,10 @@ html{background:#FDFBF7}
 .topbar{align-items:center;gap:16px}
 .photos-link{margin-right:0;white-space:nowrap}
 @media(max-width:600px){.topbar{flex-wrap:nowrap;gap:12px}.photos-link{margin-right:0}}
+
+.room-list{margin-top:26px;border-top:1px solid #e4dcc9}
+.room-cat{padding:18px 2px 6px;border-bottom:1px solid #e4dcc9}
+.room-cat>b{display:block;font-family:Georgia,"Songti TC",serif;font-weight:400;font-size:15px;letter-spacing:.18em;color:#8a7d63;margin-bottom:8px}
+.room-art{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 2px;text-decoration:none;color:#1c1a17;font-family:"Songti TC","Noto Serif TC",Georgia,serif;font-size:21px;line-height:1.5}
+.room-art:hover{color:#6d6ae0}
+.room-date{font-size:12px;color:#a39a89;letter-spacing:.1em;white-space:nowrap;font-family:Georgia,serif}
