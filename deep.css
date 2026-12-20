@@ -454,3 +454,14 @@ html{background:#FDFBF7}
 }
 @media(prefers-reduced-motion:reduce){.ph-tile .ph{transition:none}}
 @media(min-width:981px){.phoel-wall .ph-tile figcaption{font-size:10px!important;gap:5px}.phoel-wall .ph-tile figcaption .zh{letter-spacing:.06em}}
+
+/* enlarge/share final: back board flush with paper (no left notch crescent),
+   seal centred on the paper's top-right corner, half in half out */
+.sheet-back{inset:72px 3px -12px;border-radius:25px}
+.tray2.sheet-paper{background:linear-gradient(170deg,rgba(255,253,248,.94),rgba(250,245,234,.90))}
+#v-enlarge .sheet,#v-share .sheet{margin-left:18px;margin-right:18px}
+.paper-seal{width:88px;height:88px;top:-44px;right:-44px}
+@media(max-width:600px){
+ #v-enlarge .sheet,#v-share .sheet{margin-left:16px;margin-right:16px}
+ .paper-seal{width:72px;height:72px;top:-36px;right:-36px}
+}
