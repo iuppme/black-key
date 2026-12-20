@@ -534,3 +534,5 @@ html{background:#FDFBF7}
 .sheet{margin-top:34px}
 .folder-wrap{margin-top:34px}
 @media(max-width:600px){.sheet{margin-top:28px}.folder-wrap{margin-top:28px}}
+
+.room-dark .tray2.sheet-paper{background:linear-gradient(165deg,#23242c,#14151b);color:#ece7da}
