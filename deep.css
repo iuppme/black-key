@@ -347,3 +347,15 @@ h1{font-size:var(--t-h1)!important;margin-top:18px;line-height:1.12}
 .halo{opacity:.5}
 .sheet-front{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 a:focus-visible,button:focus-visible{outline:2px solid #c9a24d;outline-offset:3px}
+
+/* warm paper stays warm in dark mode — no forced darkening */
+:root{color-scheme:light only}
+html{background:#FDFBF7}
+.paper-seal{top:-18px;right:14px}
+@media(max-width:600px){.paper-seal{top:-14px;right:10px}}
+@media(prefers-color-scheme:dark){
+ body{background:#FDFBF7;color:#1c1a16}
+ .tray2.sheet-paper{background:rgba(255,253,248,.62);color:#1c1a16}
+ .share-card{background:linear-gradient(170deg,#fffdf8,#f7f1e4);color:#1c1a16}
+ #v-room .sheet-paper{color:#f2ead8}
+}
