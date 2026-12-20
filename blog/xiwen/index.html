@@ -34,10 +34,20 @@ html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","H
 <link rel="stylesheet" href="/fonts.css?v=18">
 <script>if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))document.documentElement.classList.add("apple");</script>
 <script src="/counter.js" defer></script>
-</head>
+<style id="v2-polish">
+body{background:linear-gradient(180deg,#f7f2e7,#fbfaf7 320px)}
+.wrap{max-width:760px;padding:56px 28px 96px}
+.wrap::before{content:"";display:block;height:10px;margin-bottom:36px;border-radius:3px;background:repeating-linear-gradient(90deg,#fff 0 34px,#e8e2d4 34px 35px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.8)}
+.eyebrow a:hover{color:#111!important}
+h1{font-size:clamp(36px,6vw,48px)}
+figure img,figure video{border-radius:6px;box-shadow:0 18px 44px rgba(60,45,20,.16)}
+hr{border-top:1px solid #e8e2d4}
+footer a{text-decoration:none}footer a:hover{color:#111!important}
+@media(max-width:600px){.wrap{padding:40px 20px 80px}}
+</style></head>
 <body>
 <div class="wrap" data-share-first="zh">
-  <p class="eyebrow"><a href="https://iupp.me/" style="color:#999;text-decoration:none">iupp<span style="color:#C9C9C9">.me</span></a> &nbsp;/&nbsp; <a href="https://iupp.me/blog/" style="color:#999;text-decoration:none">Blog</a></p>
+  <p class="eyebrow"><a href="/" style="color:#999;text-decoration:none">iupp<span style="color:#C9C9C9">.me</span></a> &nbsp;/&nbsp; <a href="/blog/" style="color:#999;text-decoration:none">Blog</a></p>
   <h1>討天子檄</h1>
   <p class="meta">2026.10.20 &nbsp;·&nbsp; 1 min read</p>
 
@@ -62,8 +72,8 @@ html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","H
 
   <hr>
   <footer>
-    <a href="https://iupp.me/blog/" style="color:#999;text-decoration:none">← All posts · 全部文章</a><br>
-    <a href="https://iupp.me/" style="color:#999;text-decoration:none">← Back to iupp<span style="color:#C9C9C9">.me</span> · 回到主頁</a>
+    <a href="/blog/" style="color:#999;text-decoration:none">← All posts · 全部文章</a><br>
+    <a href="/" style="color:#999;text-decoration:none">← Back to iupp<span style="color:#C9C9C9">.me</span> · 回到主頁</a>
   </footer>
 </div>
 </body>
