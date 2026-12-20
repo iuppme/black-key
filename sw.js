@@ -1,7 +1,7 @@
 // iupp.me service worker: the network always comes first, the saved copy
 // is only for when there is no connection.
-const CACHE = 'iupp-v64';
-const SHELL = ['/', '/phoel/', '/zhao-anmeng/', '/iuppme/', '/chat/', '/blog/', '/blog/hello/', '/blog/fangcun/', '/blog/yufu/', '/blog/xinghe/', '/blog/xiwen/', '/guestbook/', '/kin/', '/phoel/photos/', '/deep.css', '/deep.js',
+const CACHE = 'iupp-v65';
+const SHELL = ['/', '/phoel/', '/zhao-anmeng/', '/iuppme/', '/chat/', '/blog/', '/blog/hello/', '/blog/fangcun/', '/blog/yufu/', '/blog/xinghe/', '/blog/xiwen/', '/guestbook/', '/kin/', '/phoel/photos/', '/deep.css?v=65', '/deep.js?v=65',
   '/pwa.js', '/fonts.css?v=18', '/share.js', '/counter.js', '/manifest.webmanifest', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/favicon.png'];
 
 self.addEventListener('install', event => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // the guestbook store and other sites are left alone
   if (req.headers.has('range')) return;
-  const isPage = req.mode === 'navigate' || req.destination === 'document' || req.destination === 'iframe';
+  const isPage = req.mode === 'navigate' || req.destination === 'document' || req.destination === 'iframe' || url.pathname === '/deep.css' || url.pathname === '/deep.js';
   event.respondWith(
     fetch(isPage ? new Request(req.url, { cache: 'no-store', credentials: 'same-origin' }) : req)
       .then(res => {

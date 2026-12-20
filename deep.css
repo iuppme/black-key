@@ -465,3 +465,17 @@ html{background:#FDFBF7}
  #v-enlarge .sheet,#v-share .sheet{margin-left:16px;margin-right:16px}
  .paper-seal{width:72px;height:72px;top:-36px;right:-36px}
 }
+
+/* v65 all deep pages: no corner notch, larger seal, cache-busted assets.
+   Ear/back/paper share one flush left edge; paper top-left radius matches
+   the ear's straight edge so no tan crescent shows outside the curve. */
+.sheet-back{inset:72px 0 -12px;border-radius:6px 28px 28px 28px}
+.sheet-back:before{left:0}
+.tray2.sheet-paper{border-radius:6px 28px 28px 28px;background:linear-gradient(170deg,rgba(255,253,248,.98),rgba(250,245,234,.96))}
+.folder-back{border-radius:6px 26px 26px 26px}
+.paper-seal{width:96px;height:96px;top:-48px;right:-48px}
+.share-card .sc-seal{width:76px}
+@media(max-width:600px){
+ #v-enlarge .sheet,#v-share .sheet{margin-left:24px;margin-right:24px}
+ .paper-seal{width:80px;height:80px;top:-40px;right:-40px}
+}
