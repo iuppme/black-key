@@ -506,3 +506,11 @@ html{background:#FDFBF7}
  .share-card .sc-photo{margin-top:30px}
  .share-card .sc-photo .paper-seal{top:-25px}
 }
+
+/* v69 enlarge seal: centred on the photo's top edge, like share */
+.enlarge-fig{margin-top:40px}
+.enlarge-fig .paper-seal{left:50%;right:auto;top:-32px;transform:translateX(-50%) rotate(-4deg)}
+@media(max-width:600px){
+ .enlarge-fig{margin-top:36px}
+ .enlarge-fig .paper-seal{top:-29px}
+}
