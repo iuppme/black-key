@@ -200,7 +200,7 @@ function qrCode(text){
     var iW = x.measureText('\u0131').width, uppW = x.measureText('upp').width;
     var baseY = 78 + x.measureText('upp').actualBoundingBoxAscent;
     x.fillText('\u0131upp', M, baseY);
-    var sunX = M + iW / 2, sunY = baseY - x.measureText('upp').actualBoundingBoxAscent - 4;
+    var sunX = M + iW / 2, sunY = baseY - x.measureText('upp').actualBoundingBoxAscent - 8;
     var sg = x.createRadialGradient(sunX - 2, sunY - 2, 1, sunX, sunY, 7);
     sg.addColorStop(0, '#ffe9a8'); sg.addColorStop(.55, '#f2c14e'); sg.addColorStop(1, '#d99a26');
     x.strokeStyle = 'rgba(227,170,53,.85)'; x.lineWidth = 1.4; x.lineCap = 'round';
