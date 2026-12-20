@@ -386,3 +386,71 @@ html{background:#FDFBF7}
 
 /* corner notch truly fixed: back board shares paper top edge and radius, no tan crescent */
 .sheet-back{inset:70px 0 -10px;border-radius:28px}
+
+/* photo wall restored to 1.0 layout (from backup-pre-v2-20261220 /phoel/):
+   a gallery wall, not a grid — photos hang bare, clustered tight around one
+   large focal photo, the rest stepping away diagonally, big and small,
+   landscape and portrait mixed. Twelve fine columns pack densely. */
+.ph-wall.ph-wall{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:34px;grid-auto-flow:dense;gap:13px;column-gap:13px;padding:18px 2px 8px;align-items:stretch}
+.phoel-wall .ph-wall.ph-wall{grid-auto-rows:26px;gap:11px;padding-top:10px}
+.ph-wall .ph-tile.ph-tile{width:auto;margin:0;min-width:0;min-height:0;display:flex;flex-direction:column;transform:translateY(var(--off,0px));cursor:pointer}
+.ph-tile:nth-of-type(20n+1),.ph-tile:nth-of-type(20n+11){grid-column:span 5;grid-row:span 7}
+.ph-tile:nth-of-type(20n+2),.ph-tile:nth-of-type(20n+12){grid-column:span 4;grid-row:span 4}
+.ph-tile:nth-of-type(20n+3),.ph-tile:nth-of-type(20n+13){grid-column:span 3;grid-row:span 3}
+.ph-tile:nth-of-type(20n+4),.ph-tile:nth-of-type(20n+14){grid-column:span 3;grid-row:span 5}
+.ph-tile:nth-of-type(20n+5),.ph-tile:nth-of-type(20n+15){grid-column:span 4;grid-row:span 3}
+.ph-tile:nth-of-type(20n+6),.ph-tile:nth-of-type(20n+16){grid-column:span 3;grid-row:span 4}
+.ph-tile:nth-of-type(20n+7),.ph-tile:nth-of-type(20n+17){grid-column:span 4;grid-row:span 4}
+.ph-tile:nth-of-type(20n+8),.ph-tile:nth-of-type(20n+18){grid-column:span 3;grid-row:span 3}
+.ph-tile:nth-of-type(20n+9),.ph-tile:nth-of-type(20n+19){grid-column:span 5;grid-row:span 3}
+.ph-tile:nth-of-type(20n+10),.ph-tile:nth-of-type(20n+20){grid-column:span 3;grid-row:span 4}
+.ph-tile:nth-of-type(20n+1),.ph-tile:nth-of-type(20n+18){--rot:-1.8deg}
+.ph-tile:nth-of-type(20n+2){--rot:2.4deg}
+.ph-tile:nth-of-type(20n+3),.ph-tile:nth-of-type(20n+20){--rot:-2.6deg}
+.ph-tile:nth-of-type(20n+4){--rot:1.4deg}
+.ph-tile:nth-of-type(20n+5){--rot:-1.2deg}
+.ph-tile:nth-of-type(20n+6){--rot:-2.2deg}
+.ph-tile:nth-of-type(20n+7),.ph-tile:nth-of-type(20n+17){--rot:2.6deg}
+.ph-tile:nth-of-type(20n+8),.ph-tile:nth-of-type(20n+11){--rot:1.8deg}
+.ph-tile:nth-of-type(20n+9){--rot:-1.6deg}
+.ph-tile:nth-of-type(20n+10){--rot:-2.4deg}
+.ph-tile:nth-of-type(20n+12),.ph-tile:nth-of-type(20n+14){--rot:2.2deg}
+.ph-tile:nth-of-type(20n+13){--rot:-1.4deg}
+.ph-tile:nth-of-type(20n+15){--rot:-2deg}
+.ph-tile:nth-of-type(20n+16){--rot:1.2deg}
+.ph-tile:nth-of-type(20n+19){--rot:2deg}
+.ph-tile:nth-of-type(20n+2){--off:8px}
+.ph-tile:nth-of-type(20n+3),.ph-tile:nth-of-type(20n+13){--off:-4px}
+.ph-tile:nth-of-type(20n+5),.ph-tile:nth-of-type(20n+18){--off:8px}
+.ph-tile:nth-of-type(20n+7){--off:5px}
+.ph-tile:nth-of-type(20n+9){--off:8px}
+.ph-tile:nth-of-type(20n+12){--off:7px}
+.ph-tile:nth-of-type(20n+14){--off:4px}
+.ph-tile:nth-of-type(20n+16){--off:8px}
+.ph-tile:nth-of-type(20n+20){--off:5px}
+.ph-tile .ph{position:relative;perspective:900px;flex:1 1 auto;min-height:0;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.20),0 2px 6px rgba(0,0,0,.14);transform:rotate(var(--rot,0deg));transition:transform .45s ease}
+.ph-tile:hover{transform:translateY(var(--off,0px))!important}
+.ph-tile:hover .ph{transform:rotate(0deg)}
+.ph-tile img.face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:0;box-shadow:none;background:#e3e3e6}
+.ph-tile figcaption{flex:0 0 auto;margin-top:5px;font-size:11px!important;color:#777;line-height:1.4;display:flex;justify-content:space-between;gap:8px;padding:0 2px}
+.ph-tile figcaption .zh{color:#777;letter-spacing:.16em;white-space:normal;text-align:right}
+@media(max-width:980px){
+ .ph-wall.ph-wall{max-width:560px;grid-auto-rows:30px}
+ .phoel-wall .ph-wall.ph-wall{grid-auto-rows:30px;gap:13px}
+}
+@media(max-width:640px){
+ .ph-wall.ph-wall{grid-template-columns:repeat(6,1fr);grid-auto-rows:30px;gap:10px;column-gap:10px;padding:14px 2px 6px}
+ .phoel-wall .ph-wall.ph-wall{grid-auto-rows:30px;gap:10px}
+ .ph-tile:nth-of-type(20n+1),.ph-tile:nth-of-type(20n+11){grid-column:span 4;grid-row:span 6}
+ .ph-tile:nth-of-type(20n+2),.ph-tile:nth-of-type(20n+12){grid-column:span 2;grid-row:span 3}
+ .ph-tile:nth-of-type(20n+3),.ph-tile:nth-of-type(20n+13){grid-column:span 2;grid-row:span 3}
+ .ph-tile:nth-of-type(20n+4),.ph-tile:nth-of-type(20n+14){grid-column:span 3;grid-row:span 4}
+ .ph-tile:nth-of-type(20n+5),.ph-tile:nth-of-type(20n+15){grid-column:span 3;grid-row:span 3}
+ .ph-tile:nth-of-type(20n+6),.ph-tile:nth-of-type(20n+16){grid-column:span 3;grid-row:span 4}
+ .ph-tile:nth-of-type(20n+7),.ph-tile:nth-of-type(20n+17){grid-column:span 3;grid-row:span 3}
+ .ph-tile:nth-of-type(20n+8),.ph-tile:nth-of-type(20n+18){grid-column:span 3;grid-row:span 3}
+ .ph-tile:nth-of-type(20n+9),.ph-tile:nth-of-type(20n+19){grid-column:span 6;grid-row:span 3}
+ .ph-tile:nth-of-type(20n+10),.ph-tile:nth-of-type(20n+20){grid-column:span 6;grid-row:span 3}
+}
+@media(prefers-reduced-motion:reduce){.ph-tile .ph{transition:none}}
+@media(min-width:981px){.phoel-wall .ph-tile figcaption{font-size:10px!important;gap:5px}.phoel-wall .ph-tile figcaption .zh{letter-spacing:.06em}}
