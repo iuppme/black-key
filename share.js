@@ -314,6 +314,8 @@ function qrCode(text){
   }
 
   function mount() {
+    var seal = document.querySelector('.seal-share');
+    if (seal) { seal.addEventListener('click', share); return; }
     var footer = document.querySelector('footer');
     if (!footer || document.getElementById('share-card')) return;
     var b = document.createElement('button');

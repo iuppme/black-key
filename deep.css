@@ -545,3 +545,8 @@ html{background:#FDFBF7}
 @media(max-width:600px){.phoel-text .sub{font-size:14px!important;margin-top:10px}.phoel-text .body{margin-top:20px}}
 
 .enlarge-fig #to-share{display:block}.enlarge-fig .paper-seal{pointer-events:auto;cursor:pointer}.seal-hint{text-align:center;font-size:12px;letter-spacing:.18em;color:#9a8f7d;margin:14px 0 4px}
+
+/* back button coordinated with wordmark: centred on one line, flush right */
+.topbar{align-items:center;gap:16px}
+.photos-link{margin-right:0;white-space:nowrap}
+@media(max-width:600px){.topbar{flex-wrap:nowrap;gap:12px}.photos-link{margin-right:0}}
