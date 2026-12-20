@@ -514,3 +514,14 @@ html{background:#FDFBF7}
  .enlarge-fig{margin-top:36px}
  .enlarge-fig .paper-seal{top:-29px}
 }
+
+/* v70 seal: 1.0 proportion - visible seal about 18% of photo width (20% box incl. transparent margin), centre pressed on
+   the photo's top edge, half in the photo half out. JS pins it to the
+   actual image box (share photo is letterboxed in a taller stage). */
+.enlarge-fig{margin-top:44px}
+.enlarge-fig .paper-seal,.share-card .sc-photo .paper-seal{width:20%;height:auto;left:50%;right:auto;top:0;transform:translate(-50%,-50%) rotate(-4deg);z-index:6}
+.share-card .sc-photo{margin-top:40px}
+@media(max-width:600px){
+ .enlarge-fig{margin-top:40px}
+ .share-card .sc-photo{margin-top:36px}
+}
