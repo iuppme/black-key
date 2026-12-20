@@ -208,7 +208,7 @@ fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)doc
 (function(){function pin(){document.querySelectorAll('.paper-seal').forEach(function(seal){
  var box=seal.parentElement,img=box?box.querySelector('img:not(.paper-seal)'):null;
  if(!img||!img.offsetWidth)return;
- seal.style.width=(img.offsetWidth*0.20)+'px';
+ seal.style.width=(img.offsetWidth*0.24)+'px';
  seal.style.left=(img.offsetLeft+img.offsetWidth/2)+'px';
  seal.style.top=img.offsetTop+'px';
 });}

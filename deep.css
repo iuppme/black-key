@@ -525,3 +525,5 @@ html{background:#FDFBF7}
  .enlarge-fig{margin-top:40px}
  .share-card .sc-photo{margin-top:36px}
 }
+/* v71 seal: kill square shadow/background inherited from photo img rules; larger, 1.0 proportion */
+.enlarge-fig .paper-seal,.share-card .sc-photo .paper-seal{width:24%;box-shadow:none;background:transparent;border-radius:0}
