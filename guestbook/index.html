@@ -5,77 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guestbook · iupp.me</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:"Inter","Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;background:#fbfaf7;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:960px;margin:0 auto;padding:64px 28px 96px;position:relative;z-index:1}
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #e8e4dc;padding-bottom:24px;position:relative}
-  h1{font-size:34px;font-weight:700;letter-spacing:-.03em}
-  header p{font-size:14px;color:#999}
-  .hint{position:absolute;top:4px;right:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
-  .hint p:last-child{font-size:12px;color:#bbb}
-  @media (max-width:600px){h1{font-size:28px}.hint p{font-size:12px}.hint p:last-child{font-size:11px}}
-  .board{margin-top:36px;position:relative}
-  body::after{content:"";position:fixed;right:-90px;bottom:-110px;width:560px;height:560px;background:url('iuppme-character.webp') center/cover no-repeat;opacity:.12;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%)}
-  .notes{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start;position:relative;z-index:1}
-  .note{width:200px;min-height:180px;padding:30px 18px 16px;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.10);position:relative;font-size:15px;line-height:1.65}
-  .note::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0786a,#9e2b1e);box-shadow:0 1px 2px rgba(0,0,0,.3)}
-  .note .who{font-size:12px;color:#8a8578;margin-bottom:8px;letter-spacing:.02em}
-  .note .code{display:none;font-size:11px;color:#c4beb2}
-  .note.open .code{display:block;margin-top:10px}
-  .note .body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-  .note.open .body{display:block;-webkit-line-clamp:unset}
-  .note .more{display:none;font-size:12px;color:#a39d8f;margin-top:10px}
-  .note.clamped .more{display:block}
-  .note .reply{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.15);font-size:13px;line-height:1.55}
-  .note .reply b{color:#111}
-  .note .reply b.trio{color:#c9a227}
-  .note .replyform{margin-top:12px;display:none}
-  .note.open .replyform{display:block}
-  .note .replyform input{width:100%;padding:7px 9px;font-size:13px;font-family:inherit;border:1px solid #d8d2c4;border-radius:7px;margin-top:6px;background:rgba(255,255,255,.7)}
-  .note .replyform button{margin-top:8px;padding:6px 14px;font-size:13px;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
-  .write{background:#fff;border:1px solid #e8e4dc;box-shadow:0 8px 18px rgba(0,0,0,.06);cursor:default}
-  .write::before{background:radial-gradient(circle at 35% 35%,#bbb,#888)}
-  .write input,.write textarea{width:100%;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;line-height:1.65;color:#111;resize:none}
-  .write input{font-size:14px;color:#666;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:8px}
-  .write textarea{min-height:96px}
-  .write textarea::placeholder,.write input::placeholder{color:#bbb}
-  .write button{margin-top:12px;padding:8px 20px;font-size:14px;background:#111;color:#fff;border:none;border-radius:999px;cursor:pointer}
-  .c1{background:#f2e8c9}.c2{background:#dde8d8}.c3{background:#dde4ee}.c4{background:#f0dcd8}.c5{background:#e6ddec}
-  .c6{background:linear-gradient(135deg,#c9a56a 0%,#b08d57 55%,#9a773f 100%);color:#221806}
-  .c6 .who{color:#4f3c17}.c6 .code,.c6 .more{color:#5e4a22}
-  .c6 .reply{border-top-color:rgba(34,24,6,.3)}.c6 .reply b,.c6 .reply b.trio{color:#221806}
-  .c6 .replyform input{border-color:#8a6a35;background:rgba(255,250,238,.82)}
-  .r1{transform:rotate(-1.6deg)}.r2{transform:rotate(1.2deg)}.r3{transform:rotate(-.8deg)}.r4{transform:rotate(1.6deg)}
-  footer{margin-top:56px;font-size:13px;color:#999}
-  footer a{color:#2b7fd4;text-decoration:none}
-html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
-  html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
-</style>
+
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="/pwa.js" defer></script>
 <link rel="stylesheet" href="/fonts.css?v=18">
 <script>if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))document.documentElement.classList.add("apple");</script>
 <script src="/counter.js" defer></script>
-<style id="v2-polish">
-body{background:linear-gradient(180deg,#f7f2e7,#fbfaf7 340px)}
-.wrap{max-width:980px;padding:56px 28px 96px}
-header{border-bottom:none;padding-bottom:8px}
-h1{font-family:Georgia,"Songti TC",serif;font-weight:400;font-size:clamp(34px,6vw,46px)}
-.note{border-radius:10px;box-shadow:0 14px 32px rgba(60,45,20,.13)}
-.write{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9)}
-footer a{color:#999}footer a:hover{color:#111}
-@media(max-width:600px){.wrap{padding:48px 18px 80px}.note{width:calc(50% - 11px)}}
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,"Songti TC","Noto Serif TC",serif;background:linear-gradient(180deg,#efe7d8,#f7f2e7 300px,#fbfaf7);color:#1c1a16;min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:34px 22px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.word{font-family:Helvetica,Arial,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.04em}.word .me{color:#b9b2a4;font-weight:600;font-size:.72em}
+.back{background:linear-gradient(135deg,#8b7cf0,#a794ff);color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-family:Helvetica,Arial,sans-serif;font-size:15px;box-shadow:0 12px 28px rgba(120,100,240,.35)}
+.slogan{font-style:italic;color:#6b6455;font-size:19px;margin:14px 0 4px}.slogan2{color:#a39a86;letter-spacing:.35em;font-size:13px;margin-bottom:34px}
+.ear{display:inline-block;background:#e9dfc9;color:#8a7c5c;letter-spacing:.28em;font-size:12px;padding:10px 26px 22px;border-radius:18px 26px 0 0;font-family:Helvetica,Arial,sans-serif}
+.paper{background:rgba(255,253,248,.92);border-radius:6px 30px 30px 30px;padding:38px 34px 44px;box-shadow:0 30px 70px rgba(80,60,25,.16);backdrop-filter:blur(10px)}
+h1{font-size:clamp(42px,7vw,64px);font-weight:400}.sub{color:#8a8172;margin:8px 0 34px;font-size:16px}
+.notes{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.note{width:212px;min-height:196px;padding:28px 20px 18px;border-radius:20px;position:relative;font-size:16px;line-height:1.65;color:#23201a;box-shadow:0 18px 38px rgba(70,50,20,.18),inset 0 1px 0 rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.55);cursor:pointer;transition:transform .35s ease}
+.note:hover{transform:rotate(0) translateY(-4px)!important}
+.note::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:34px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.who{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(40,35,25,.55);margin-bottom:10px}
+.code{display:none;font-size:11px;color:rgba(40,35,25,.45)}.note.open .code{display:block;margin-top:12px}
+.body{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.note.open .body{display:block}
+.more{display:none;color:rgba(40,35,25,.5);margin-top:8px}.note.clamped .more{display:block}
+.reply{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.18);font-size:14px}.reply b.trio{color:#9a7b1e}
+.replyform{margin-top:12px;display:none}.note.open .replyform{display:block}
+.replyform input{width:100%;padding:8px 10px;margin-top:6px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:rgba(255,255,255,.65);font-family:inherit}
+.replyform button,.write button{margin-top:10px;padding:8px 18px;border:none;border-radius:999px;background:#1c1a16;color:#fff;cursor:pointer;font-family:Helvetica,Arial,sans-serif}
+.c1{background:linear-gradient(150deg,#f6e3ae,#eecf8a)}.c2{background:linear-gradient(150deg,#cfe3c8,#a9cba4)}
+.c3{background:linear-gradient(150deg,#c9d9ee,#9fb9dd)}.c4{background:linear-gradient(150deg,#f3d2c8,#e3aFA4)}
+.c5{background:linear-gradient(150deg,#ddd2ee,#bda9dd)}.c6{background:linear-gradient(150deg,#d8b878,#a9823f);color:#2a1e08}
+.r1{transform:rotate(-1.8deg)}.r2{transform:rotate(1.4deg)}.r3{transform:rotate(-.9deg)}.r4{transform:rotate(1.9deg)}
+.write{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);cursor:default}
+.write input,.write textarea{width:100%;border:none;outline:none;background:transparent;font-family:inherit;font-size:16px;resize:none;color:#1c1a16}
+.write input{border-bottom:1px solid #e3dccb;padding-bottom:8px;margin-bottom:10px;font-size:14px}
+.write textarea{min-height:100px}::placeholder{color:#b6ad9a}
+@media(max-width:600px){.paper{padding:30px 20px 36px}.note{width:calc(50% - 12px);min-height:176px;padding:24px 14px 14px;font-size:14px}.back{padding:10px 16px;font-size:13px}}
 </style></head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Guestbook</h1>
-    <div class="hint">
-      <p>Leave a note · 寫一句話，貼上去</p>
-      <p>Tap a note to reply · 點開便簽可以回覆</p>
-    </div>
-  </header>
+  <div class="top"><div class="word"><span style="position:relative">ı<span style="position:absolute;left:50%;top:-.32em;transform:translateX(-50%);width:.18em;height:.18em;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d9a441)"></span></span>upp<span style="display:inline-block;width:.16em;height:.62em;background:#111;border-radius:2px;margin:0 .02em"></span><span class="me">me</span></div><a class="back" href="/">← 回到上一頁 · Back</a></div>
+<div class="slogan">I, unbound. Purely personal.</div><div class="slogan2">自由而獨立，只屬於自己</div>
+<div class="ear">GUESTBOOK · 留言板</div><div class="paper"><h1>留言板</h1><p class="sub">Leave a note · 寫一句話，貼上去</p>
   <div class="board">
     <div class="notes" id="notes">
       <div class="note write r2" id="write-note">
@@ -88,7 +61,7 @@ footer a{color:#999}footer a:hover{color:#111}
       </div>
     </div>
   </div>
-  <footer><a href="/">← Back · 回到上一頁</a></footer>
+  </div>
 </div>
 <script>
 var SUPABASE_URL='https://oirarpejohkbidlrkwvx.supabase.co';
