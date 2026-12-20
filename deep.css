@@ -369,3 +369,17 @@ html{background:#FDFBF7}
 .paper-seal{width:84px;height:84px;top:-30px;right:22px}
 @media(max-width:600px){.paper-seal{width:64px;height:64px;top:-24px;right:16px}}
 .share-card .sc-seal{width:68px;right:94px;bottom:76px}
+
+/* photo wall recomposed — editorial pairs, breathing room, gentle tilt */
+.phoel-wall .sub,#v-photos .sub,#v-photos .sub-zh{margin-left:0;max-width:100%}
+.ph-wall{column-gap:7%;padding:30px 4px 6px;align-items:flex-start}
+.ph-wall .ph-tile{width:var(--w,45%);margin-top:var(--mt,0px);margin-left:var(--ml,0);margin-bottom:52px;transform:rotate(var(--rot,0deg))}
+.phoel-wall .ph-wall .ph-tile{margin-top:var(--mt,0px);margin-bottom:44px}
+.ph-tile img{border-radius:3px;box-shadow:0 18px 38px rgba(60,50,35,.16),0 3px 10px rgba(60,50,35,.08)}
+.ph-tile figcaption{margin-top:10px;color:#6b6455}
+@media(max-width:600px){
+ .ph-wall{column-gap:6%;padding:22px 2px 2px}
+ .ph-wall .ph-tile{width:var(--w,45%);margin-top:calc(var(--mt,0px)*.55);margin-bottom:36px}
+ .phoel-wall .ph-wall .ph-tile{margin-top:calc(var(--mt,0px)*.55);margin-bottom:32px}
+ .ph-tile figcaption{margin-top:7px}
+}
