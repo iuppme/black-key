@@ -383,3 +383,6 @@ html{background:#FDFBF7}
  .phoel-wall .ph-wall .ph-tile{margin-top:calc(var(--mt,0px)*.55);margin-bottom:32px}
  .ph-tile figcaption{margin-top:7px}
 }
+
+/* corner notch truly fixed: back board shares paper top edge and radius, no tan crescent */
+.sheet-back{inset:70px 0 -10px;border-radius:28px}
