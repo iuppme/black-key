@@ -32,6 +32,9 @@
   .wordmark .sun { position:absolute; left:50%; top:.05em; transform:translateX(-50%); width:.24em; height:.24em; overflow:visible; }
   .wordmark .blackkey { width:.15em; height:.36em; margin:0 .02em 0 .045em; align-self:flex-end; transform:translateY(-.185em); overflow:visible; filter:drop-shadow(0 .012em .012em rgba(60,45,20,.28)); }
   .wordmark .me { font-size:.68em; letter-spacing:-.02em; }
+  .wordmark .g-iupp { background:linear-gradient(180deg,#cfcfd6 0%,#8e8e97 9%,#4a4a52 28%,#1d1d21 47%,#34343c 62%,#777781 82%,#3a3a41 94%,#17171a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; filter:drop-shadow(0 .010em .010em rgba(40,35,25,.24)) drop-shadow(0 -.004em 0 rgba(255,255,255,.50)); }
+  .wordmark .me { background:linear-gradient(180deg,#f4f4f4 0%,#d2d2d2 22%,#a6a6a6 50%,#c9c9c9 74%,#9f9f9f 92%,#b8b8b8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; filter:drop-shadow(0 .008em .008em rgba(40,35,25,.18)) drop-shadow(0 -.003em 0 rgba(255,255,255,.65)); }
+
   .slogan { margin-top:28px; font-family:Georgia, serif; font-style:italic; font-size:20px; color:#555; animation:slideInLeft .8s ease-out .7s both; }
   .slogan-cn { margin-top:12px; font-size:14px; letter-spacing:0.35em; color:#777; }
   @keyframes dropIn { from { transform:translateY(-140px); opacity:0; } to { transform:translateY(0); opacity:1; } }
@@ -509,7 +512,7 @@ body{
 <body>
 <div class="wrap">
   <div class="left">
-    <h1 class="wordmark" aria-label="iupp.me"><span class="iwrap">&#305;<svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="38%" cy="35%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f2c14e"/><stop offset="100%" stop-color="#d99a26"/></radialGradient></defs><g stroke="#e3aa35" stroke-width="4" stroke-linecap="round" opacity=".85"><line x1="0" y1="-34" x2="0" y2="-44"/><line x1="24" y1="-24" x2="31" y2="-31"/><line x1="34" y1="0" x2="44" y2="0"/><line x1="24" y1="24" x2="31" y2="31"/><line x1="0" y1="34" x2="0" y2="44"/><line x1="-24" y1="24" x2="-31" y2="31"/><line x1="-34" y1="0" x2="-44" y2="0"/><line x1="-24" y1="-24" x2="-31" y2="-31"/></g><circle r="25" fill="url(#sg)"/></svg></span><span>upp</span><svg class="blackkey" id="wordmark-key" viewBox="0 0 44 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a4a4f"/><stop offset="22%" stop-color="#17171a"/><stop offset="78%" stop-color="#050506"/><stop offset="100%" stop-color="#2c2c30"/></linearGradient><linearGradient id="kf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="40" height="100" rx="7" fill="url(#kg)" stroke="#c9a24d" stroke-width="2.4"/><rect x="5" y="5" width="34" height="94" rx="5" fill="url(#kf)"/><rect x="8" y="8" width="7" height="78" rx="3.5" fill="#fff" opacity=".16"/><rect x="5" y="91" width="34" height="3" rx="1.5" fill="#d8b25e" opacity=".9"/></svg><span class="me" id="wordmark-me">me</span></h1>
+    <h1 class="wordmark" aria-label="iupp.me"><span class="iwrap"><span class="g-iupp">&#305;</span><svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="38%" cy="35%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f2c14e"/><stop offset="100%" stop-color="#d99a26"/></radialGradient></defs><g stroke="#e3aa35" stroke-width="4" stroke-linecap="round" opacity=".85"><line x1="0" y1="-34" x2="0" y2="-44"/><line x1="24" y1="-24" x2="31" y2="-31"/><line x1="34" y1="0" x2="44" y2="0"/><line x1="24" y1="24" x2="31" y2="31"/><line x1="0" y1="34" x2="0" y2="44"/><line x1="-24" y1="24" x2="-31" y2="31"/><line x1="-34" y1="0" x2="-44" y2="0"/><line x1="-24" y1="-24" x2="-31" y2="-31"/></g><circle r="25" fill="url(#sg)"/></svg></span><span class="g-iupp">upp</span><svg class="blackkey" id="wordmark-key" viewBox="0 0 44 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a4a4f"/><stop offset="22%" stop-color="#17171a"/><stop offset="78%" stop-color="#050506"/><stop offset="100%" stop-color="#2c2c30"/></linearGradient><linearGradient id="kf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="40" height="100" rx="7" fill="url(#kg)" stroke="#c9a24d" stroke-width="2.4"/><rect x="5" y="5" width="34" height="94" rx="5" fill="url(#kf)"/><rect x="8" y="8" width="7" height="78" rx="3.5" fill="#fff" opacity=".16"/><rect x="5" y="91" width="34" height="3" rx="1.5" fill="#d8b25e" opacity=".9"/></svg><span class="me" id="wordmark-me">me</span></h1>
     <p class="slogan">I, unbound. Purely personal.</p>
     <p class="slogan-cn" lang="zh-Hant">自由而獨立，只屬於自己。</p>
   </div>
@@ -1096,6 +1099,93 @@ function inkOff(el,ch){var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),cv
 function layoutLeft(el){var r=el.getBoundingClientRect(),t=getComputedStyle(el).transform,tx=0;if(t&&t!=='none'){var mm=t.match(/matrix\(([^)]+)\)/);if(mm)tx=parseFloat(mm[1].split(',')[4])||0;}return r.left-tx+window.scrollX;}
 function alignSlogan(){var iw=document.querySelector('.wordmark .iwrap');if(!iw)return;var target=layoutLeft(iw)+inkOff(iw,'\u0131');var pairs=[[document.querySelector('.slogan'),'I'],[document.querySelector('.slogan-cn'),'\u81ea']];pairs.forEach(function(pr){var el=pr[0];if(!el)return;var cur=parseFloat(el.style.marginLeft)||0;var base=layoutLeft(el)-cur;var m=target-(base+inkOff(el,pr[1]));el.style.marginLeft=Math.max(0,m)+'px';});}
 requestAnimationFrame(fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
+</script>
+
+<style>
+/* folder redo after reference: one frosted material, no borders/stitching,
+   depth from translucency + soft shadow only */
+/* back sheet: inner face, smooth tab silhouette, tint deepens into pocket */
+#folder-overlay .rooms::after{left:0;right:0;
+ background:linear-gradient(180deg,rgba(249,243,232,.98) 0%,rgba(243,234,217,.97) 30%,rgba(236,225,204,.98) 62%,rgba(228,215,192,.99) 100%);
+ border:none;
+ clip-path:path('M0 52 Q0 26 26 26 L196 26 Q220 26 234 10 Q244 0 262 0 L330 0 Q352 0 362 12 Q372 26 396 26 L614 26 Q640 26 640 52 L640 404 L0 404 Z');
+ box-shadow:none;
+ -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+/* inner face shading: soft pocket shadow where front sheet overlaps */
+#folder-overlay .folder-lining{position:absolute;left:0;right:0;top:236px;bottom:0;z-index:0;border-radius:20px;pointer-events:none;
+ clip-path:path('M0 52 Q0 26 26 26 L196 26 Q220 26 234 10 Q244 0 262 0 L330 0 Q352 0 362 12 Q372 26 396 26 L614 26 Q640 26 640 52 L640 404 L0 404 Z');
+ background:
+  linear-gradient(180deg,rgba(120,98,66,.20) 0px,rgba(120,98,66,.07) 26px,rgba(120,98,66,0) 64px),
+  linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 22%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+ transform-origin:50% 100%;transition:transform .85s cubic-bezier(.22,1.45,.32,1)}
+#folder-overlay .rooms.fanned .folder-lining{transform:rotateX(8deg) translateY(6px) scale(.99)}
+#folder-overlay .rooms.fanned::after{transform:rotateX(8deg) translateY(6px) scale(.99)}
+#folder-overlay .rooms.fanned::before{transform:rotateX(-13deg) translateY(10px)}
+/* front sheet: frosted glass, contents ghost through, label bottom-left like reference */
+#folder-overlay .rooms::before{
+ background:
+  radial-gradient(90% 70% at 18% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),
+  linear-gradient(165deg,rgba(253,249,241,.80) 0%,rgba(248,241,229,.68) 45%,rgba(243,234,218,.76) 100%);
+ border:none;
+ box-shadow:0 34px 64px rgba(74,60,40,.20),0 8px 20px rgba(74,60,40,.10),inset 0 1px 0 rgba(255,255,255,.95);
+ -webkit-backdrop-filter:blur(20px) saturate(1.15);backdrop-filter:blur(20px) saturate(1.15);
+ display:flex;align-items:flex-end;padding:0 0 30px 34px;
+ font-size:21px;font-weight:650;letter-spacing:.01em;color:#2a241b;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#folder-overlay #tribe-rooms::before{content:""}
+#folder-overlay #blog-rooms::before{content:""}
+#folder-overlay #social-rooms::before{content:""}
+#folder-overlay #contact-rooms::before{content:""}
+#folder-overlay .rooms.fanned::before{box-shadow:0 52px 84px rgba(74,60,40,.26),0 10px 24px rgba(74,60,40,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+/* cards: clean edge, soft shadow */
+#folder-overlay .room.glass-card,#folder-overlay .room.contact-card{
+ border:1px solid rgba(255,255,255,.55);
+ box-shadow:0 18px 38px rgba(50,40,26,.22),inset 0 1px 0 rgba(255,255,255,.8)}
+#folder-overlay .room.glass-card::after,#folder-overlay .room.contact-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+ background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 82%,rgba(0,0,0,.10) 100%)}
+/* lining is first child: card slots shift by one */
+#folder-overlay .room:nth-child(2){z-index:1;transform:translateY(-46px) rotate(-1deg)}
+#folder-overlay .room:nth-child(3){z-index:2;transform:translateY(-36px) rotate(-.3deg)}
+#folder-overlay .room:nth-child(4){z-index:3;transform:translateY(-26px) rotate(.3deg)}
+#folder-overlay .room:nth-child(5){z-index:4;transform:translateY(-16px) rotate(1deg)}
+#folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-72px,-404px) rotate(-5deg)}
+#folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(-24px,-300px) rotate(-1.8deg)}
+#folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(24px,-196px) rotate(1.8deg)}
+#folder-overlay .rooms.fanned .room:nth-child(5){transform:translate(72px,-92px) rotate(5deg)}
+#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(2){transform:translate(24px,-196px) rotate(1.8deg)}
+#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(3){transform:translate(72px,-92px) rotate(5deg)}
+@media(max-width:700px){
+#folder-overlay .rooms::after,#folder-overlay .folder-lining{clip-path:path('M0 40 Q0 20 20 20 L112 20 Q126 20 134 8 Q140 0 150 0 L190 0 Q202 0 208 9 Q214 20 228 20 L347 20 Q367 20 367 40 L367 404 L0 404 Z')}
+#folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-40px,-340px) rotate(-5deg)}
+#folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(-14px,-240px) rotate(-1.8deg)}
+#folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(14px,-140px) rotate(1.8deg)}
+#folder-overlay .rooms.fanned .room:nth-child(5){transform:translate(40px,-40px) rotate(5deg)}
+#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(2){transform:translate(14px,-140px) rotate(1.8deg)}
+#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(3){transform:translate(40px,-40px) rotate(5deg)}
+}
+</style>
+<style>
+/* folder ear (Joe, 2026-12-20): classic tab ear on the inner/back sheet,
+   top-left like the reference folders, slanted right shoulder, raised so
+   the ear actually shows above the converged files instead of hiding. */
+#folder-overlay .rooms::after,#folder-overlay .folder-lining{
+ top:208px;
+ clip-path:path('M0 432 L0 22 Q0 2 20 2 L192 2 Q210 2 222 16 Q236 36 264 36 L614 36 Q640 36 640 62 L640 432 Z')}
+#folder-overlay .rooms::after{
+ background:linear-gradient(180deg,rgba(248,240,224,.99) 0%,rgba(244,235,216,.98) 9%,rgba(238,227,206,.97) 34%,rgba(232,219,196,.98) 66%,rgba(224,210,184,.99) 100%);filter:drop-shadow(0 -3px 7px rgba(90,72,45,.20))}
+#folder-overlay .folder-lining{
+ background:
+  linear-gradient(180deg,rgba(255,255,255,.85) 0px,rgba(255,255,255,0) 3px),
+  linear-gradient(180deg,rgba(120,98,66,.16) 30px,rgba(120,98,66,.06) 58px,rgba(120,98,66,0) 96px),
+  linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 18%)}
+@media(max-width:700px){
+#folder-overlay .rooms::after,#folder-overlay .folder-lining{
+ top:182px;
+ clip-path:path('M0 404 L0 20 Q0 2 18 2 L148 2 Q162 2 172 14 Q184 30 206 30 L345 30 Q367 30 367 52 L367 404 Z')}}
+</style>
+<script>
+(function(){function addLining(){document.querySelectorAll('.rooms').forEach(function(r){if(!r.querySelector(':scope > .folder-lining')){var l=document.createElement('div');l.className='folder-lining';r.prepend(l);}});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLining);else addLining();})();
 </script>
 </body>
 </html>
