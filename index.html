@@ -428,6 +428,70 @@ body:has(#folder-overlay.show) .wrap{filter:blur(16px) saturate(1.05);transition
  #folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(2){transform:translate(40px,-40px) rotate(5deg)}
 }
 </style>
+<style>
+/* Homepage piano in restrained frosted glass.
+   Warm paper stays; glass is semi-opaque ivory, not full Apple transparency. */
+body{
+  background:
+    radial-gradient(720px 460px at 82% 22%, rgba(236,217,188,.50), rgba(236,217,188,0) 68%),
+    radial-gradient(640px 520px at 8% 88%, rgba(242,231,212,.55), rgba(242,231,212,0) 70%),
+    #FDFBF7;
+}
+.piano{
+  padding:26px 26px 20px;
+  border-radius:28px;
+  background:linear-gradient(155deg, rgba(255,255,255,.58), rgba(249,243,232,.42) 55%, rgba(243,235,220,.50));
+  -webkit-backdrop-filter:blur(16px) saturate(1.12);
+  backdrop-filter:blur(16px) saturate(1.12);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    0 24px 54px rgba(84,68,44,.13),
+    0 4px 14px rgba(84,68,44,.07),
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(214,198,168,.35);
+}
+.piano h2{color:#a2937a;margin-bottom:12px}
+.piano .guestbook{margin-top:14px}
+.piano .guestbook a{color:#a2937a}
+.keys{
+  border:1px solid rgba(38,34,28,.58);
+  border-radius:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(246,240,228,.45));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -18px 30px rgba(206,190,160,.16),
+    0 10px 26px rgba(84,68,44,.10);
+}
+.key{
+  background:linear-gradient(180deg, rgba(255,255,255,.90), rgba(251,247,239,.74) 62%, rgba(243,236,223,.82));
+  -webkit-backdrop-filter:blur(10px) saturate(1.08);
+  backdrop-filter:blur(10px) saturate(1.08);
+  border-right:1px solid rgba(126,110,84,.20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset -1px 0 0 rgba(255,255,255,.55), inset 0 -16px 24px rgba(211,195,166,.16);
+  transition:background .35s ease, color .6s ease;
+}
+.key:hover{background:linear-gradient(180deg, rgba(255,252,246,.96), rgba(247,239,225,.88) 62%, rgba(239,229,210,.90))}
+.key:focus-visible{background:rgba(247,239,225,.92)}
+.key.black{
+  background:linear-gradient(180deg, rgba(58,53,48,.94), rgba(24,22,20,.97) 58%, rgba(12,11,10,.98));
+  -webkit-backdrop-filter:blur(10px) saturate(1.05);
+  backdrop-filter:blur(10px) saturate(1.05);
+  border:1px solid rgba(255,255,255,.16);
+  border-top:none;
+  border-radius:0 0 10px 10px;
+  box-shadow:
+    0 12px 22px rgba(30,25,18,.28),
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 1px 0 0 rgba(255,255,255,.10),
+    inset -1px 0 0 rgba(0,0,0,.35);
+}
+.key.black:hover{background:linear-gradient(180deg, rgba(72,65,58,.95), rgba(30,27,24,.97) 58%, rgba(16,15,13,.98))}
+.key.black:focus-visible{background:rgba(24,22,20,.97)}
+@media (max-width:700px){
+  .piano{padding:20px 18px 16px;border-radius:24px}
+  .keys{border-radius:14px}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
