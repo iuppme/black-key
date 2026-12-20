@@ -536,3 +536,10 @@ html{background:#FDFBF7}
 @media(max-width:600px){.sheet{margin-top:28px}.folder-wrap{margin-top:28px}}
 
 .room-dark .tray2.sheet-paper{background:linear-gradient(165deg,#23242c,#14151b);color:#ece7da}
+
+/* phoel header simplified (Joe 2026-12-20): one eyebrow, title, English line */
+.phoel-text .eyebrow{letter-spacing:.34em}
+.phoel-text h1{margin-top:16px;font-style:normal;letter-spacing:.04em}
+.phoel-text .sub{margin-left:0;margin-top:12px;font-family:Georgia,serif;font-style:italic;font-size:17px!important;color:#8a8172;letter-spacing:.02em}
+.phoel-text .body{margin-top:26px}
+@media(max-width:600px){.phoel-text .sub{font-size:14px!important;margin-top:10px}.phoel-text .body{margin-top:20px}}
