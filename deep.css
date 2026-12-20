@@ -364,3 +364,8 @@ html{background:#FDFBF7}
 .sheet-back{border-radius:4px 28px 28px 28px}
 .folder-back{border-radius:4px 26px 26px 26px}
 .tray2.sheet-paper{border-radius:28px;transform:none}
+
+/* seal proportion: larger, pressed over the paper's top-right corner */
+.paper-seal{width:84px;height:84px;top:-30px;right:22px}
+@media(max-width:600px){.paper-seal{width:64px;height:64px;top:-24px;right:16px}}
+.share-card .sc-seal{width:68px;right:94px;bottom:76px}
