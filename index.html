@@ -484,13 +484,36 @@ body:has(#folder-overlay.show) .wrap{filter:blur(16px) saturate(1.05);transition
 <script>
 let ctx;
 let lastFreq=0, lastTime=0;
+function ensureAudio(){
+  ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+  return ctx;
+}
+// Browsers only let audio start from a real gesture: hovering is not one,
+// so unlock on the first pointer press or key press anywhere.
+function unlockAudio(){
+  try{
+    ensureAudio();
+    if(ctx.state==='suspended') ctx.resume();
+    lastFreq=0; // a hover note swallowed while suspended must not mute the click
+  }catch(e){}
+}
+window.unlockPianoAudio=unlockAudio;
+document.addEventListener('pointerdown', unlockAudio, true);
+document.addEventListener('keydown', unlockAudio, true);
+document.addEventListener('touchstart', unlockAudio, {capture:true, passive:true});
 function play(freq){
   if(!freq || sheetOpen || sheetClosing) return; // the piano stays silent while a sheet floats above it
+  ensureAudio();
+  if(ctx.state==='suspended'){
+    // Wait for the unlock gesture to land, then sound the note if it is
+    // still fresh; never schedule into a suspended context.
+    const requested=Date.now();
+    ctx.resume().then(()=>{ if(Date.now()-requested<1500) play(freq); }).catch(()=>{});
+    return;
+  }
   const now=Date.now();
   if(freq===lastFreq && now-lastTime<800) return;
   lastFreq=freq; lastTime=now;
-  ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
-  if(ctx.state==='suspended') ctx.resume();
   const t=ctx.currentTime;
   const master=ctx.createGain();
   master.gain.setValueAtTime(0.9, t);
@@ -534,8 +557,9 @@ function bindKey(k){
   // Keyboard: arriving on a key with Tab plays it, like hovering.
   k.addEventListener('focus', ()=>{ if(!restoringFocus && k.matches(':focus-visible') && noteOf(k)) play(noteOf(k)); });
   k.addEventListener('click', e=>{
-    // Desktop: hover already plays the note, so click stays silent. Touch has no hover, so click plays.
-    if(noteOf(k) && !HOVER()) play(noteOf(k));
+    // Click always plays (black keys included); the dedupe in play()
+    // keeps a hover-then-click from sounding the same note twice.
+    if(noteOf(k)) play(noteOf(k));
     if(k.dataset.menu){ e.preventDefault(); const r=document.getElementById(k.dataset.menu); openRow(r.classList.contains('open') ? null : r.id); return; }
     const href=k.getAttribute('href');
     e.preventDefault();
@@ -936,6 +960,7 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
   var done = false;
   function leave() {
     if (done) return; done = true;
+    if (window.unlockPianoAudio) window.unlockPianoAudio();
     w.classList.add('bye');
     document.documentElement.style.overflow = '';
     setTimeout(function () { w.remove(); }, 850);
