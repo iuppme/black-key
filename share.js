@@ -177,7 +177,7 @@ function qrCode(text){
     return lines.filter(function (l) { return l; });
   }
 
-  function draw(url) {
+  function draw(url, hero) {
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
     x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
@@ -187,7 +187,7 @@ function qrCode(text){
     for (var i = 0; i < blocks.length; i++) {
       var kind = blocks[i][0], st = STYLE[kind], f = font(st[0], st[1], st[5]);
       var lines = wrapLines(x, blocks[i][1], f);
-      if (TOP + y + st[4] + lines.length * st[3] > LIMIT) { cut = true; break; }
+      if (TOP + y + st[4] + lines.length * st[3] > (hero ? LIMIT - 476 : LIMIT)) { cut = true; break; }
       y += st[4]; laid.push([kind, y, f, st[2], st[3], lines]); y += lines.length * st[3];
     }
     function drop() { var k = laid.pop(); y = k[1] - STYLE[k[0]][4]; }
@@ -227,7 +227,12 @@ function qrCode(text){
       x.drawImage(sealImg, -ss / 2, -ss / 2, ss, ss); x.restore();
     }
 
-    var spare = Math.max(0, LIMIT - TOP - y), top = TOP + (document.querySelector('[data-share="short"]') ? spare / 2.4 : Math.min(48, spare / 3));
+    var spare = Math.max(0, LIMIT - TOP - y);
+    var heroH = 0;
+    if (hero && spare > 340) heroH = Math.min(spare - 104, 640);
+    if (heroH) heroH = Math.min(heroH, LIMIT - TOP - 24 - y - 56);
+    if (heroH < 260) heroH = 0;
+    var top = TOP + (heroH ? 24 : (document.querySelector('[data-share="short"]') ? spare / 2.4 : Math.min(48, spare / 3)));
     laid.forEach(function (b) {
       x.font = b[2]; x.fillStyle = b[3];
       var center = ['poemLine', 'poemMine', 'pZhCenter', 'enCenter', 'coda'].indexOf(b[0]) >= 0;
@@ -238,6 +243,17 @@ function qrCode(text){
     });
 
     var ny = top + y + 52;
+    if (heroH >= 260) {
+      var iy = top + y + 56, iw = hero.naturalWidth || hero.width, ih = hero.naturalHeight || hero.height;
+      var sc = Math.max(CW / iw, heroH / ih), dw = iw * sc, dh = ih * sc;
+      x.save();
+      x.shadowColor = 'rgba(60,48,28,.22)'; x.shadowBlur = 28; x.shadowOffsetY = 12;
+      x.beginPath(); x.roundRect(M, iy, CW, heroH, 18); x.fillStyle = '#fff'; x.fill();
+      x.shadowColor = 'transparent'; x.clip();
+      x.drawImage(hero, M + (CW - dw) / 2, iy + (heroH - dh) / 2, dw, dh);
+      x.restore();
+      ny = iy + heroH + 52;
+    }
     x.fillStyle = INK; x.fillRect(M, ny, 56, 3);
     x.font = font('serifI', 30, 400);
     x.fillText(cut ? 'To be continued. Scan or long-press the code to read on.'
@@ -269,11 +285,57 @@ function qrCode(text){
     return c;
   }
 
+  function heroSource(done) {
+    var wrap = document.querySelector('.wrap') || document.body;
+    var vid = wrap.querySelector('video');
+    if (vid) {
+      var v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      var finished = false;
+      function finish(hero) { if (!finished) { finished = true; done(hero); } }
+      function poster() {
+        if (!vid.getAttribute('poster')) return finish(null);
+        var pi = new Image();
+        pi.onload = function () { finish(pi); };
+        pi.onerror = function () { finish(null); };
+        pi.src = vid.getAttribute('poster');
+      }
+      v.onloadedmetadata = function () {
+        try { v.currentTime = Math.min(v.duration * 0.45, v.duration - 0.1); }
+        catch (e) { poster(); }
+      };
+      v.onseeked = function () {
+        try {
+          var fc = document.createElement('canvas');
+          fc.width = v.videoWidth; fc.height = v.videoHeight;
+          fc.getContext('2d').drawImage(v, 0, 0);
+          finish(fc);
+        } catch (e) { poster(); }
+      };
+      v.onerror = poster;
+      setTimeout(function () { if (!finished) poster(); }, 4000);
+      v.src = vid.currentSrc || vid.getAttribute('src');
+      return;
+    }
+    var imgs = wrap.querySelectorAll('img'), el = null;
+    for (var i = 0; i < imgs.length; i++)
+      if (!/wax-seal/.test(imgs[i].getAttribute('src') || '')) { el = imgs[i]; break; }
+    if (!el) return done(null);
+    var im = new Image();
+    im.onload = function () { done(im); };
+    im.onerror = function () { done(null); };
+    im.src = el.currentSrc || el.getAttribute('src');
+  }
+
   function share() {
     if (!sealImg.complete) { sealImg.onload = share; sealImg.onerror = share; return; }
+    heroSource(function (hero) { render(hero); });
+  }
+
+  function render(hero) {
     var url = location.href.split('#')[0].split('?')[0];
     var canvas;
-    try { canvas = draw(url); } catch (e) { return; }
+    try { canvas = draw(url, hero); } catch (e) { return; }
     canvas.toBlob(function (blob) {
       if (!blob) return;
       var name = 'iupp.me-blog-share.png';
