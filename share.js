@@ -194,11 +194,28 @@ function qrCode(text){
     if (cut && laid.length && laid[laid.length - 1][0] === 'p') drop();
     while (laid.length && (laid[laid.length - 1][0] === 'h2' || laid[laid.length - 1][0] === 'h2Zh')) drop();
 
+    // New-generation wordmark: gold sun on the i, black short key as the dot, grey smaller me.
+    x.textBaseline = 'alphabetic';
     x.fillStyle = INK; x.font = font('sans', 46, 800);
-    x.fillText('iupp', M, 78);
-    var wmW = x.measureText('iupp').width;
-    x.fillStyle = '#C9C9C9'; x.font = font('sans', 46, 200);
-    x.fillText('.me', M + wmW, 78);
+    var iW = x.measureText('\u0131').width, uppW = x.measureText('upp').width;
+    var baseY = 78 + x.measureText('upp').actualBoundingBoxAscent;
+    x.fillText('\u0131upp', M, baseY);
+    var sunX = M + iW / 2, sunY = baseY - x.measureText('upp').actualBoundingBoxAscent - 4;
+    var sg = x.createRadialGradient(sunX - 2, sunY - 2, 1, sunX, sunY, 7);
+    sg.addColorStop(0, '#ffe9a8'); sg.addColorStop(.55, '#f2c14e'); sg.addColorStop(1, '#d99a26');
+    x.strokeStyle = 'rgba(227,170,53,.85)'; x.lineWidth = 1.4; x.lineCap = 'round';
+    [[0,-9,0,-12],[6.4,-6.4,8.5,-8.5],[9,0,12,0],[6.4,6.4,8.5,8.5],[-9,0,-12,0],[-6.4,-6.4,-8.5,-8.5]].forEach(function(r){x.beginPath();x.moveTo(sunX+r[0],sunY+r[1]);x.lineTo(sunX+r[2],sunY+r[3]);x.stroke();});
+    x.fillStyle = sg; x.beginPath(); x.arc(sunX, sunY, 6.5, 0, 7); x.fill();
+    x.font = font('sans', 31, 200);
+    var mAsc = x.measureText('m').actualBoundingBoxAscent, keyX = M + iW + uppW + 3, keyW = 7;
+    var kg = x.createLinearGradient(keyX, 0, keyX + keyW, 0);
+    kg.addColorStop(0, '#4a4a4f'); kg.addColorStop(.22, '#17171a'); kg.addColorStop(.78, '#050506'); kg.addColorStop(1, '#2c2c30');
+    x.fillStyle = kg; x.strokeStyle = '#c9a24d'; x.lineWidth = 1;
+    x.beginPath(); x.roundRect(keyX, baseY - mAsc, keyW, mAsc, 2); x.fill(); x.stroke();
+    x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(keyX + 1.2, baseY - mAsc + 2, 1.4, mAsc - 6);
+    x.fillStyle = '#C9C9C9';
+    x.fillText('me', keyX + keyW + 2, baseY);
+    x.textBaseline = 'top';
     x.font = font('serif', 23, 400); x.fillStyle = MUTE;
     var sec = 'BLOG  ·  博客';
     x.fillText(sec, W - M - x.measureText(sec).width, 98);
