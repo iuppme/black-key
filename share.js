@@ -222,7 +222,7 @@ function qrCode(text){
     x.fillStyle = INK; x.fillRect(M, 160, CW, 3);
     if (sealImg.complete && sealImg.naturalWidth) {
       var ss = 200;
-      x.save(); x.translate(W * 0.49, 160); x.rotate(-4 * Math.PI / 180);
+      x.save(); x.translate(W * 0.49 - 2.6, 164.7); x.rotate(-4 * Math.PI / 180);
       x.shadowColor = 'rgba(60,5,12,.30)'; x.shadowBlur = 10; x.shadowOffsetY = 5;
       x.drawImage(sealImg, -ss / 2, -ss / 2, ss, ss); x.restore();
     }
@@ -346,7 +346,7 @@ function qrCode(text){
       ov.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#FDFBF7;opacity:0;transition:opacity .4s ease;';
       ov.innerHTML = '<div style="position:relative;transform:translateY(36px) scale(.97);opacity:0;transition:all .6s cubic-bezier(.2,.7,.3,1)">' +
         '<img alt="" style="height:min(74dvh,800px);display:block;border-radius:10px;box-shadow:0 34px 80px rgba(60,48,28,.22),0 4px 18px rgba(60,48,28,.12)">' +
-        '<img id="wax-seal" src="/wax-seal.png?v=4" alt="分享" style="position:absolute;left:49%;top:8.33%;width:18.5%;transform:translate(-50%,-50%) rotate(-4deg);cursor:pointer;filter:drop-shadow(0 4px 6px rgba(60,5,12,.32));transition:transform .18s ease">' +
+        '<img id="wax-seal" src="/wax-seal.png?v=4" alt="分享" style="position:absolute;left:48.76%;top:8.50%;width:18.5%;transform:translate(-50%,-50%) rotate(-4deg);cursor:pointer;filter:drop-shadow(0 4px 6px rgba(60,5,12,.32));transition:transform .18s ease">' +
         '</div><div style="color:#8a7a5c;font-size:13px;letter-spacing:.24em">點印章分享 · 點任意處關閉</div>';
       ov.querySelector('img').src = imgUrl;
       document.body.appendChild(ov);
