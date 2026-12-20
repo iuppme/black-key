@@ -359,3 +359,8 @@ html{background:#FDFBF7}
  .share-card{background:linear-gradient(170deg,#fffdf8,#f7f1e4);color:#1c1a16}
  #v-room .sheet-paper{color:#f2ead8}
 }
+
+/* corner notch fix: ear, back board and paper share one top-left corner */
+.sheet-back{border-radius:4px 28px 28px 28px}
+.folder-back{border-radius:4px 26px 26px 26px}
+.tray2.sheet-paper{border-radius:28px;transform:none}
