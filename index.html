@@ -1195,8 +1195,9 @@ requestAnimationFrame(fit);window.addEventListener('resize',fit);if(document.fon
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLining);else addLining();})();
 </script>
 <style>
-/* folder fixes: front sheet + title bar never block files */
-#folder-overlay .rooms.fanned::before{pointer-events:none}
+/* folder body takes the click: tapping the front sheet retracts the
+   files; only the exposed part of a file opens it (no click-through) */
+#folder-overlay .rooms.fanned::before{pointer-events:auto;cursor:pointer}
 #folder-overlay .ov-head{pointer-events:none}
 #folder-overlay .ov-close{pointer-events:auto}
 #folder-overlay .room{cursor:pointer}
