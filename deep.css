@@ -527,3 +527,10 @@ html{background:#FDFBF7}
 }
 /* v71 seal: kill square shadow/background inherited from photo img rules; larger, 1.0 proportion */
 .enlarge-fig .paper-seal,.share-card .sc-photo .paper-seal{width:24%;box-shadow:none;background:transparent;border-radius:0}
+
+/* header black-key band removed (Joe 2026-12-20): slogan stands alone, sheet breathing room */
+.head-keys{display:none!important}
+.head-slogan{padding-bottom:4px}
+.sheet{margin-top:34px}
+.folder-wrap{margin-top:34px}
+@media(max-width:600px){.sheet{margin-top:28px}.folder-wrap{margin-top:28px}}
