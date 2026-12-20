@@ -493,10 +493,11 @@ body{
 }
 
 /* Key press animation: sounding keys dip like a real piano (black keys included) */
-.key{transition:background .35s ease,color .6s ease,transform .09s ease,box-shadow .12s ease}
-.key.pressed{transform:translateY(3px)}
-.key.black{transition:background .25s ease,transform .09s ease,box-shadow .12s ease;transform-origin:50% 0}
-.key.black.pressed{transform:translateY(5px) scaleY(.985);box-shadow:0 4px 10px rgba(30,25,18,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 14px rgba(0,0,0,.45);filter:brightness(1.35)}
+.key{transition:background .35s ease,color .6s ease,transform .26s cubic-bezier(.22,.61,.36,1),box-shadow .26s ease-out}
+.key.pressed{transform:translateY(1.5px);box-shadow:inset 0 2px 6px rgba(90,75,55,.10)}
+.keys{perspective:520px}
+.key.black{transition:background .25s ease,transform .26s cubic-bezier(.22,.61,.36,1),box-shadow .26s ease-out,filter .26s ease-out;transform-origin:50% 0}
+.key.black.pressed{transform:rotateX(-6deg);box-shadow:0 4px 10px rgba(30,25,18,.26),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.36);filter:brightness(1.16)}
 @media (prefers-reduced-motion:reduce){.key,.key.black{transition:none}.key.pressed,.key.black.pressed{transform:none}}
 </style>
 </head>
@@ -623,7 +624,7 @@ function openRow(id){
   doors().forEach(d=>d.setAttribute('aria-expanded', d.dataset.menu===id ? 'true' : 'false'));
   keysEl.classList.toggle('has-open', !!id);
 }
-function pressKey(k){ if(!k||!k.classList||!k.classList.contains('key')) return; k.classList.remove('pressed'); void k.offsetWidth; k.classList.add('pressed'); clearTimeout(k._pressT); k._pressT=setTimeout(()=>k.classList.remove('pressed'),190); }
+function pressKey(k){ if(!k||!k.classList||!k.classList.contains('key')) return; k.classList.remove('pressed'); void k.offsetWidth; k.classList.add('pressed'); clearTimeout(k._pressT); k._pressT=setTimeout(()=>k.classList.remove('pressed'),300); }
 function bindKey(k){
   k.addEventListener('mouseenter', ()=>{ if(HOVER() && noteOf(k)){ pressKey(k); play(noteOf(k)); } });
   // Keyboard: arriving on a key with Tab plays it, like hovering.
