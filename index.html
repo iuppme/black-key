@@ -183,8 +183,14 @@
     font-family:Georgia,"Songti TC","Noto Serif TC",serif; }
   #welcome.bye { opacity:0; pointer-events:none; }
   #welcome .wm { font-family:"Inter","Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-size:15px; letter-spacing:.55em; text-indent:.55em; opacity:0; animation:wfade 1.2s .1s forwards; }
-  #welcome .wm .me { color:#C9C9C9; }
+    font-weight:800; font-size:46px; letter-spacing:-0.045em; line-height:1; display:flex; align-items:baseline; justify-content:center;
+    opacity:0; animation:wmlogo 1.2s .1s forwards; }
+  @keyframes wmlogo { to { opacity:1; } }
+  #welcome .wm .iwrap { position:relative; display:inline-block; letter-spacing:0; margin-right:-.045em; }
+  #welcome .wm .sun { position:absolute; left:82%; top:-.04em; transform:translateX(-50%); width:.30em; height:.30em; overflow:visible; }
+  #welcome .wm .blackkey { width:.15em; height:.36em; margin:0 .02em 0 .045em; align-self:flex-end; transform:translateY(-.185em); overflow:visible; filter:drop-shadow(0 .012em .012em rgba(60,45,20,.28)); }
+  #welcome .wm .g-iupp { background:linear-gradient(180deg,#cfcfd6 0%,#8e8e97 9%,#4a4a52 28%,#1d1d21 47%,#34343c 62%,#777781 82%,#3a3a41 94%,#17171a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; filter:drop-shadow(0 .010em .010em rgba(40,35,25,.24)); }
+  #welcome .wm .me { font-weight:200; font-size:.68em; letter-spacing:-.02em; background:linear-gradient(180deg,#f4f4f4 0%,#d2d2d2 22%,#a6a6a6 50%,#c9c9c9 74%,#9f9f9f 92%,#b8b8b8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
   #welcome .lines { margin-top:7vh; }
   #welcome .line { opacity:0; transform:translateY(14px); filter:blur(6px); animation:wrise 1.1s forwards; }
   #welcome .line + .line { margin-top:3.2vh; }
@@ -634,13 +640,13 @@ function openRow(id){
 }
 function pressKey(k){ if(!k||!k.classList||!k.classList.contains('key')) return; k.classList.remove('pressed'); void k.offsetWidth; k.classList.add('pressed'); clearTimeout(k._pressT); k._pressT=setTimeout(()=>k.classList.remove('pressed'),300); }
 function bindKey(k){
-  k.addEventListener('mouseenter', ()=>{ if(HOVER() && noteOf(k)){ pressKey(k); play(noteOf(k)); } });
+  k.addEventListener('mouseenter', ()=>{ if(k.classList.contains('key') && HOVER() && noteOf(k)){ pressKey(k); play(noteOf(k)); } });
   // Keyboard: arriving on a key with Tab plays it, like hovering.
-  k.addEventListener('focus', ()=>{ if(!restoringFocus && k.matches(':focus-visible') && noteOf(k)) play(noteOf(k)); });
+  k.addEventListener('focus', ()=>{ if(k.classList.contains('key') && !restoringFocus && k.matches(':focus-visible') && noteOf(k)) play(noteOf(k)); });
   k.addEventListener('click', e=>{
     // Click always plays (black keys included); the dedupe in play()
     // keeps a hover-then-click from sounding the same note twice.
-    if(noteOf(k)){ pressKey(k); play(noteOf(k)); }
+    if(k.classList.contains('key') && noteOf(k)){ pressKey(k); play(noteOf(k)); }
     if(k.dataset.menu){ e.preventDefault(); const r=document.getElementById(k.dataset.menu); openRow(r.classList.contains('open') ? null : r.id); return; }
     const href=k.getAttribute('href');
     e.preventDefault();
@@ -664,14 +670,14 @@ let slideKey=null, touchSlid=false;
 function bindRowTouch(row){
   row.addEventListener('touchstart', e=>{
     touchSlid=false;
-    const k=e.target.closest('.key, .room');
+    const k=e.target.closest('.key');
     if(k){ slideKey=k; if(noteOf(k)){ pressKey(k); play(noteOf(k)); } }
   }, {passive:true});
   row.addEventListener('touchmove', e=>{
     if(e.cancelable) e.preventDefault();
     const t=e.touches[0];
     const el=document.elementFromPoint(t.clientX, t.clientY);
-    const k=el && el.closest ? el.closest('.key, .room') : null;
+    const k=el && el.closest ? el.closest('.key') : null;
     if(k && k!==slideKey){ slideKey=k; touchSlid=true; if(noteOf(k)){ pressKey(k); play(noteOf(k)); } }
   }, {passive:false});
   row.addEventListener('touchend', ()=>{ slideKey=null; });
@@ -687,7 +693,7 @@ function bindRowTouch(row){
 document.addEventListener('click', e=>{
   if(HOVER() || sheetOpen) return;
   const row=e.target.closest ? e.target.closest('.rooms') : null;
-  if(row && row.classList.contains('open') && !row.classList.contains('fanned')){
+  if(row && row.classList.contains('open') && !row.classList.contains('fanned') && !(e.target.closest && e.target.closest('.room'))){
     e.preventDefault(); e.stopPropagation(); row.classList.add('fanned');
   }
 }, true);
@@ -1022,7 +1028,7 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
 })();
 </script>
 <div id="welcome" role="button" aria-label="Enter iupp.me">
-  <div class="wm">iupp<span class="me">.me</span></div>
+  <div class="wm" aria-label="iupp.me"><span class="iwrap"><span class="g-iupp">&#305;</span><svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="sg2" cx="38%" cy="35%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f2c14e"/><stop offset="100%" stop-color="#d99a26"/></radialGradient></defs><g stroke="#e3aa35" stroke-width="4" stroke-linecap="round" opacity=".85"><line x1="0" y1="-34" x2="0" y2="-44"/><line x1="24" y1="-24" x2="31" y2="-31"/><line x1="34" y1="0" x2="44" y2="0"/><line x1="24" y1="24" x2="31" y2="31"/><line x1="0" y1="34" x2="0" y2="44"/><line x1="-24" y1="24" x2="-31" y2="31"/><line x1="-34" y1="0" x2="-44" y2="0"/><line x1="-24" y1="-24" x2="-31" y2="-31"/></g><circle r="25" fill="url(#sg2)"/></svg></span><span class="g-iupp">upp</span><svg class="blackkey" viewBox="0 0 44 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a4a4f"/><stop offset="22%" stop-color="#17171a"/><stop offset="78%" stop-color="#050506"/><stop offset="100%" stop-color="#2c2c30"/></linearGradient><linearGradient id="kf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="40" height="100" rx="7" fill="url(#kg2)" stroke="#c9a24d" stroke-width="2.4"/><rect x="5" y="5" width="34" height="94" rx="5" fill="url(#kf2)"/><rect x="8" y="8" width="7" height="78" rx="3.5" fill="#fff" opacity=".16"/><rect x="5" y="91" width="34" height="3" rx="1.5" fill="#d8b25e" opacity=".9"/></svg><span class="me">me</span></div>
   <div class="lines">
     <div class="line" style="animation-delay:.5s"><p class="zh" lang="zh-Hant">陌生的朋友，</p><p class="en">Stranger, friend —</p></div>
     <div class="line" style="animation-delay:1.25s"><p class="zh" lang="zh-Hant">我這裡有酒，也有些故事。</p><p class="en">I have wine here, and a few stories.</p></div>
@@ -1083,8 +1089,9 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
   }
   slot.addEventListener('click',function(e){
     if(!current)return;
-    if(!current.classList.contains('fanned')){e.preventDefault();e.stopPropagation();current.classList.add('fanned');}
-    else if(!(e.target.closest&&e.target.closest('.room'))){e.preventDefault();e.stopPropagation();current.classList.remove('fanned');}
+    if(e.target.closest&&e.target.closest('.room'))return; // file opens directly
+    e.preventDefault();e.stopPropagation();
+    current.classList.toggle('fanned');
   },true);
   new MutationObserver(sync).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
   function close(){if(typeof openRow==='function')openRow(null);}
@@ -1187,5 +1194,13 @@ requestAnimationFrame(fit);window.addEventListener('resize',fit);if(document.fon
 (function(){function addLining(){document.querySelectorAll('.rooms').forEach(function(r){if(!r.querySelector(':scope > .folder-lining')){var l=document.createElement('div');l.className='folder-lining';r.prepend(l);}});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLining);else addLining();})();
 </script>
+<style>
+/* folder fixes: front sheet + title bar never block files */
+#folder-overlay .rooms.fanned::before{pointer-events:none}
+#folder-overlay .ov-head{pointer-events:none}
+#folder-overlay .ov-close{pointer-events:auto}
+#folder-overlay .room{cursor:pointer}
+#folder-overlay .room,#folder-overlay .room *{text-shadow:none!important}
+</style>
 </body>
 </html>
