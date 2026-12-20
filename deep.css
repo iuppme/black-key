@@ -479,3 +479,11 @@ html{background:#FDFBF7}
  #v-enlarge .sheet,#v-share .sheet{margin-left:24px;margin-right:24px}
  .paper-seal{width:80px;height:80px;top:-40px;right:-40px}
 }
+
+/* v66 seal: smaller, tucked in over the corner, never clipped at screen edge */
+.paper-seal{width:76px;height:76px;top:-30px;right:-22px}
+.share-card .sc-seal{width:64px}
+@media(max-width:600px){
+ #v-enlarge .sheet,#v-share .sheet{margin-left:14px;margin-right:14px}
+ .paper-seal{width:62px;height:62px;top:-24px;right:-14px}
+}
