@@ -4,20 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <script>
-(function(){
-  try{
-    if(localStorage.getItem('iupp-no-count'))return;
-    var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
-    var mainland=['Asia/Shanghai','Asia/Urumqi','Asia/Chongqing','Asia/Harbin','Asia/Kashgar','PRC'].indexOf(tz)>=0;
-    var lang=(navigator.language||'').toLowerCase();
-    var simplified=lang==='zh'||lang.indexOf('zh-cn')===0||lang.indexOf('zh-hans')===0;
-    if(mainland||simplified){
-      document.documentElement.innerHTML='<head><meta charset="utf-8"><title>iupp.me</title></head><body style="background:#FDFBF7"></body>';
-    }
-  }catch(e){}
-})();
-</script>
 
     <link rel="icon" href="data:," />
     <title>星穹之上 · Beyond the Stars — Phoel · iupp.me</title>

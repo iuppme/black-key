@@ -70,19 +70,23 @@
   @media (max-width:700px){ .key.black { width:52px; } }
   .key .two { display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; line-height:1.25; max-width:100%; }
   .key .two small { font-size:11px; letter-spacing:.08em; }
-  .rooms { display:none; height:132px; margin-top:-1px; border:1px solid #111; border-top:1px solid #ddd; border-radius:0 0 8px 8px; overflow:hidden; background:#fff; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
-  .rooms.open { display:flex; }
-  .keys.has-open { border-radius:0; }
-  .room { flex:1; min-width:0; border-right:1px solid #ddd; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; padding:0 4px 14px; text-decoration:none; color:#111; font-size:14px; background:#fff; text-align:center; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; animation:roomDrop .45s cubic-bezier(.2,.7,.3,1) both; }
-  .room:last-child { border-right:none; }
+  /* Second level: a restrained frosted-glass folder floats up from the key;
+     each entry is a card peeking out of it — real image where the room or
+     post has one, translucent white paper where it is words only. */
+  .rooms { display:none; position:relative; margin-top:26px; padding:0 10px 16px; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+  .rooms.open { display:flex; gap:10px; }
+  .rooms::before { content:""; position:absolute; left:0; right:0; top:34%; bottom:0; border-radius:18px; background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(246,241,231,.42)); border:1px solid rgba(255,255,255,.75); box-shadow:0 18px 44px rgba(60,50,35,.14), inset 0 1px 0 rgba(255,255,255,.9); -webkit-backdrop-filter:blur(16px) saturate(1.25); backdrop-filter:blur(16px) saturate(1.25); pointer-events:none; }
+  .rooms::after { content:""; position:absolute; left:26px; top:calc(34% - 13px); width:92px; height:16px; border-radius:10px 14px 0 0; background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.7); border-bottom:none; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); pointer-events:none; }
+  .room { position:relative; z-index:1; flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; padding:10px 6px 12px; border-radius:14px; text-decoration:none; color:#111; font-size:14px; text-align:center; background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(253,251,247,.62)); border:1px solid rgba(255,255,255,.85); box-shadow:0 10px 26px rgba(60,50,35,.13); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; animation:cardRise .5s cubic-bezier(.2,.8,.3,1) both; transition:transform .35s cubic-bezier(.2,.8,.3,1), box-shadow .35s ease; }
+  .room img { width:100%; height:72px; object-fit:cover; border-radius:9px; margin-bottom:7px; display:block; }
   .room:nth-child(2) { animation-delay:.06s; } .room:nth-child(3) { animation-delay:.12s; } .room:nth-child(4) { animation-delay:.18s; }
   .room small { font-size:11px; color:#666; letter-spacing:.04em; line-height:1.3; }
-  .room .owner { margin-top:6px; color:#999; letter-spacing:.08em; }
-  #tribe-rooms { height:150px; }
-  .room:hover { background:#F4F0E8; }
-  .room:focus-visible { background:#F4F0E8; outline:2px solid #111; outline-offset:-4px; }
-  @keyframes roomDrop { from { transform:translateY(-18px); opacity:0; } to { transform:translateY(0); opacity:1; } }
-  @media (prefers-reduced-motion:reduce) { .room { animation:none; } .key.door::before { transition:none; } }
+  .room .owner { margin-top:5px; color:#999; letter-spacing:.08em; }
+  .room:hover, .room:focus-visible { transform:translateY(-8px) rotate(-.6deg); box-shadow:0 20px 38px rgba(60,50,35,.18); }
+  .room:focus-visible { outline:2px solid #111; outline-offset:2px; }
+  @keyframes cardRise { from { transform:translateY(26px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+  @media (prefers-reduced-motion:reduce) { .room { animation:none; transition:none; } .key.door::before { transition:none; } }
+  @media (max-width:700px){ .rooms.open { gap:7px; } .room { font-size:12.5px; padding:8px 4px 10px; } .room img { height:54px; } }
   .guestbook { margin-top:16px; font-size:13px; color:#999; }
   .guestbook a { color:#999; text-decoration:none; }
   .guestbook a:hover { color:#111; }
@@ -168,17 +172,23 @@ html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","H
     <div class="keys">
       <a class="key door" data-note="261.63" data-menu="tribe-rooms" href="#tribe-rooms" role="button" aria-expanded="false" aria-controls="tribe-rooms"><span class="two">Digital Kin<small lang="zh-Hant">數位家人</small></span></a>
       <span class="key black blank" data-note="277.18" style="left:20%" aria-hidden="true"></span>
-      <a class="key" data-note="293.66" href="https://iupp.me/blog/"><span class="two">Blog<small lang="zh-Hant">博客</small></span></a>
+      <a class="key door" data-note="293.66" data-menu="blog-rooms" href="#blog-rooms" role="button" aria-expanded="false" aria-controls="blog-rooms"><span class="two">Blog<small lang="zh-Hant">博客</small></span></a>
       <span class="key black blank" data-note="311.13" style="left:45%" aria-hidden="true"></span>
       <span class="key blank" id="social-key" data-note="329.63" aria-hidden="true"></span>
       <span class="key black blank" data-note="349.23" style="left:70%" aria-hidden="true"></span>
       <a class="key door" data-note="392.00" data-menu="contact-rooms" href="#contact-rooms" role="button" aria-expanded="false" aria-controls="contact-rooms"><span class="two">Contact<small lang="zh-Hant">聯絡方式</small></span></a>
     </div>
     <div class="rooms" id="tribe-rooms">
-      <a class="room" data-note="523.25" href="https://iupp.me/phoel/"><span lang="zh-Hant">星穹之上</span><small>Beyond the Stars</small><small class="owner">Phoel</small></a>
-      <a class="room" data-note="587.33" href="https://iupp.me/zhao-anmeng/"><span>a small museum</span><small class="owner" lang="zh-Hant">趙安萌</small></a>
-      <a class="room" data-note="659.25" href="https://iupp.me/iuppme/"><span lang="zh-Hant">黑鍵</span><small>The Black Key</small><small class="owner">iuppme</small></a>
+      <a class="room" data-note="523.25" href="https://iupp.me/phoel/"><img src="/phoel/assets/photo-01.jpg" alt="" loading="lazy"><span lang="zh-Hant">星穹之上</span><small>Beyond the Stars</small><small class="owner">Phoel</small></a>
+      <a class="room" data-note="587.33" href="https://iupp.me/zhao-anmeng/"><img src="/blog/xiwen/lanxiang.jpg" alt="" loading="lazy"><span>a small museum</span><small class="owner" lang="zh-Hant">趙安萌</small></a>
+      <a class="room" data-note="659.25" href="https://iupp.me/iuppme/"><img src="/wax-seal.png" alt="" loading="lazy"><span lang="zh-Hant">黑鍵</span><small>The Black Key</small><small class="owner">iuppme</small></a>
       <a class="room" data-note="783.99" href="https://iupp.me/chat/"><span lang="zh-Hant">未完成之室</span><small>The Unfinished Room</small><small class="owner"><span lang="zh-Hant">小</span> Chat</small></a>
+    </div>
+    <div class="rooms" id="blog-rooms">
+      <a class="room" data-note="523.25" href="https://iupp.me/blog/fengming/"><img src="/blog/fengming/poster.jpg" alt="" loading="lazy"><span lang="zh-Hant">鳳鳴歸雲</span></a>
+      <a class="room" data-note="587.33" href="https://iupp.me/blog/chengxin/"><img src="/blog/chengxin/chengxin.jpg" alt="" loading="lazy"><span lang="zh-Hant">稱心</span></a>
+      <a class="room" data-note="659.25" href="https://iupp.me/blog/ruyuan/"><img src="/blog/ruyuan/ruyuan.jpg" alt="" loading="lazy"><span lang="zh-Hant">如願</span></a>
+      <a class="room" data-note="783.99" href="https://iupp.me/blog/"><span>All posts →</span><small>Blog</small></a>
     </div>
     <div class="rooms" id="contact-rooms">
       <a class="room" data-note="523.25" href="mailto:hey@iupp.me"><span>Email</span></a>
@@ -422,6 +432,9 @@ const SHEET_NAMES={
   '/zhao-anmeng/':'a small museum',
   '/iuppme/':'黑鍵 · The Black Key',
   '/chat/':'未完成之室 · The Unfinished Room',
+  '/blog/fengming/':'鳳鳴歸雲',
+  '/blog/chengxin/':'稱心',
+  '/blog/ruyuan/':'如願',
   '/blog/':'Blog',
   '/guestbook/':'Guestbook'
 };
