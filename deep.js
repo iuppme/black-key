@@ -18,7 +18,7 @@ function renderFolder(anim){if(!document.getElementById('files'))return;
  var slice=posts.slice(page*per,page*per+per);
  document.getElementById('files').innerHTML=slice.map(function(p,j){
   var i=page*per+j,top=36+j*86,rot=(j-2)*1.1,x=(j-2)*10;
-  return '<a class="file'+(anim?' flip':'')+'" href="#article" data-i="'+i+'" style="background:'+p[4].replace(/\.[0-9]+\)/g,'.97)')+';top:'+top+'px;z-index:'+(10+j)+';transform:rotate('+rot+'deg) translateX('+x+'px)"><span class="open">OPEN</span><p class="date">'+(i+1)+' · '+p[0]+'</p><h2>'+p[1]+'</h2><p class="ex">'+p[2]+'</p>'+(p[3]?'<p class="ex-en">'+p[3]+'</p>':'')+'</a>';}).join('');
+  return '<a class="file'+(anim?' flip':'')+'" href="#article" data-i="'+i+'" style="background:'+p[4].replace(/\.[0-9]+\)/g,'.97)')+';top:'+top+'px;z-index:'+(10+j)+';transform:rotate('+rot+'deg) translateX('+x+'px)"><p class="date">'+(i+1)+' · '+p[0]+'</p><h2>'+p[1]+'</h2><p class="ex">'+p[2]+'</p>'+(p[3]?'<p class="ex-en">'+p[3]+'</p>':'')+'</a>';}).join('');
  var a=page*per+1,b=Math.min(posts.length,page*per+per);
  document.getElementById('range').textContent=a+' – '+b+' / '+posts.length;
  document.getElementById('front-range').textContent=a+' – '+b;
