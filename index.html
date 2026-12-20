@@ -27,6 +27,11 @@
   .left { flex:1; min-width:300px; }
   .wordmark { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:clamp(56px, 9vw, 110px); animation:dropIn .9s cubic-bezier(.2,.7,.3,1) both; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:default; }
   .wordmark .me { font-weight:200; color:#c9c9c9; }
+  .wordmark { display:flex; align-items:baseline; justify-content:center; }
+  .wordmark .iwrap { position:relative; display:inline-block; letter-spacing:0; margin-right:-.045em; }
+  .wordmark .sun { position:absolute; left:50%; top:.05em; transform:translateX(-50%); width:.24em; height:.24em; overflow:visible; }
+  .wordmark .blackkey { width:.15em; height:.36em; margin:0 .02em 0 .045em; align-self:flex-end; transform:translateY(-.185em); overflow:visible; filter:drop-shadow(0 .012em .012em rgba(60,45,20,.28)); }
+  .wordmark .me { font-size:.68em; letter-spacing:-.02em; }
   .slogan { margin-top:28px; font-family:Georgia, serif; font-style:italic; font-size:20px; color:#555; animation:slideInLeft .8s ease-out .7s both; }
   .slogan-cn { margin-top:12px; font-size:14px; letter-spacing:0.35em; color:#777; }
   @keyframes dropIn { from { transform:translateY(-140px); opacity:0; } to { transform:translateY(0); opacity:1; } }
@@ -504,7 +509,7 @@ body{
 <body>
 <div class="wrap">
   <div class="left">
-    <h1 class="wordmark">iupp<span class="me">.me</span></h1>
+    <h1 class="wordmark" aria-label="iupp.me"><span class="iwrap">&#305;<svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="38%" cy="35%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f2c14e"/><stop offset="100%" stop-color="#d99a26"/></radialGradient></defs><g stroke="#e3aa35" stroke-width="4" stroke-linecap="round" opacity=".85"><line x1="0" y1="-34" x2="0" y2="-44"/><line x1="24" y1="-24" x2="31" y2="-31"/><line x1="34" y1="0" x2="44" y2="0"/><line x1="24" y1="24" x2="31" y2="31"/><line x1="0" y1="34" x2="0" y2="44"/><line x1="-24" y1="24" x2="-31" y2="31"/><line x1="-34" y1="0" x2="-44" y2="0"/><line x1="-24" y1="-24" x2="-31" y2="-31"/></g><circle r="25" fill="url(#sg)"/></svg></span><span>upp</span><svg class="blackkey" id="wordmark-key" viewBox="0 0 44 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a4a4f"/><stop offset="22%" stop-color="#17171a"/><stop offset="78%" stop-color="#050506"/><stop offset="100%" stop-color="#2c2c30"/></linearGradient><linearGradient id="kf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="40" height="100" rx="7" fill="url(#kg)" stroke="#c9a24d" stroke-width="2.4"/><rect x="5" y="5" width="34" height="94" rx="5" fill="url(#kf)"/><rect x="8" y="8" width="7" height="78" rx="3.5" fill="#fff" opacity=".16"/><rect x="5" y="91" width="34" height="3" rx="1.5" fill="#d8b25e" opacity=".9"/></svg><span class="me" id="wordmark-me">me</span></h1>
     <p class="slogan">I, unbound. Purely personal.</p>
     <p class="slogan-cn" lang="zh-Hant">自由而獨立，只屬於自己。</p>
   </div>
@@ -1085,5 +1090,12 @@ document.querySelector('.guestbook a').addEventListener('click', e=>{
 })();
 </script>
 
+<script>
+(function(){function fit(){var me=document.getElementById('wordmark-me'),k=document.getElementById('wordmark-key');if(!me||!k)return;var iw=document.querySelector('.wordmark .iwrap'),sun=document.querySelector('.wordmark .sun');if(iw&&sun){var wcs=getComputedStyle(iw.parentElement),fs=parseFloat(wcs.fontSize),scv=document.createElement('canvas').getContext('2d'),S=4;scv.font=wcs.fontWeight+' '+(fs*S)+'px '+wcs.fontFamily;if(scv.font.indexOf((fs*S)+'px')<0)scv.font=wcs.fontWeight+' '+(fs*S)+'px sans-serif';var sm=scv.measureText('\u0131'),iwW=iw.getBoundingClientRect().width,inkCenter=null;if(sm.actualBoundingBoxRight)inkCenter=((-sm.actualBoundingBoxLeft+sm.actualBoundingBoxRight)/2)/S;if(inkCenter===null||!(inkCenter>0)||inkCenter>iwW)inkCenter=iwW/2;sun.style.left=inkCenter+'px';}var cs=getComputedStyle(me),cv=document.createElement('canvas').getContext('2d');cv.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var asc=cv.measureText('m').actualBoundingBoxAscent;if(asc){k.style.height=asc+'px';k.style.transform='none';var probe=document.createElement('span');probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';me.appendChild(probe);var baseline=probe.getBoundingClientRect().top;probe.remove();var kr=k.getBoundingClientRect();k.style.transform='translateY('+(baseline-kr.bottom)+'px)';}alignSlogan();}
+function inkOff(el,ch){var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),cv=document.createElement('canvas').getContext('2d'),S=4;cv.font=cs.fontStyle+' '+cs.fontWeight+' '+(fs*S)+'px '+cs.fontFamily;var m=cv.measureText(ch);return (m.actualBoundingBoxLeft!==undefined)?(-m.actualBoundingBoxLeft)/S:0;}
+function layoutLeft(el){var r=el.getBoundingClientRect(),t=getComputedStyle(el).transform,tx=0;if(t&&t!=='none'){var mm=t.match(/matrix\(([^)]+)\)/);if(mm)tx=parseFloat(mm[1].split(',')[4])||0;}return r.left-tx+window.scrollX;}
+function alignSlogan(){var iw=document.querySelector('.wordmark .iwrap');if(!iw)return;var target=layoutLeft(iw)+inkOff(iw,'\u0131');var pairs=[[document.querySelector('.slogan'),'I'],[document.querySelector('.slogan-cn'),'\u81ea']];pairs.forEach(function(pr){var el=pr[0];if(!el)return;var cur=parseFloat(el.style.marginLeft)||0;var base=layoutLeft(el)-cur;var m=target-(base+inkOff(el,pr[1]));el.style.marginLeft=Math.max(0,m)+'px';});}
+requestAnimationFrame(fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
+</script>
 </body>
 </html>
