@@ -1,5 +1,6 @@
 
 var posts=[
+["2026.12.22 · 5 sec · 點點","紅紙船","第一次在本機、而非雲端做成的影片。留作紀念。","The Red Paper Boat","linear-gradient(140deg,rgba(190,60,60,.85),rgba(90,140,170,.8))"],
 ["2026.12.18 · 18 sec","鳳鳴歸雲","鳳凰飛過天街，落在園林，回首清嘯。","The Phoenix Comes Home","linear-gradient(140deg,rgba(220,80,50,.82),rgba(240,140,60,.78))"],
 ["2026.12.16 · 3 min","稱心","她在家裡已經許久不曾這樣笑過了。","Her Heart’s Desire","linear-gradient(140deg,rgba(217,164,65,.85),rgba(230,190,90,.78))"],
 ["2026.12.16 · 3 min","如願","從前她在人堆裡也是一眼就能認出來的。","As He Had Wished","linear-gradient(140deg,rgba(124,93,220,.82),rgba(167,139,250,.78))"],
@@ -32,7 +33,7 @@ var _n=document.getElementById('next'),_p=document.getElementById('prev'),_f=doc
 if(_n)_n.onclick=function(){go(1)};if(_p)_p.onclick=function(){go(-1)};
 if(_f)_f.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.file'))return;if(page<pages-1)go(1);else{page=0;renderFolder(true);}});
 
-function openArticle(i){var slugs=['fengming','chengxin','ruyuan','boxin','qiangchou','yufu','fangcun','xinghe','xiwen','hello'];if(slugs[i])location.href='/blog/'+slugs[i]+'/';}
+function openArticle(i){var slugs=['paper-boat','fengming','chengxin','ruyuan','boxin','qiangchou','yufu','fangcun','xinghe','xiwen','hello'];if(slugs[i])location.href='/blog/'+slugs[i]+'/';}
 document.addEventListener('click',function(e){
  var c=e.target.closest?e.target.closest('.file'):null;
  if(!c)return;
