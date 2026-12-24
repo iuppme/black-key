@@ -240,6 +240,18 @@
   var DWELL=5000;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var index=0, timer=null, userPaused=reduced, hovering=false;
+  // Circular loop: clone last slide before the first and first slide after
+  // the last, so wrapping keeps sliding the same direction instead of
+  // rewinding through every photo. Physical position pos = index + 1.
+  var firstClone=track.children[0].cloneNode(true);
+  var lastClone=track.children[count-1].cloneNode(true);
+  [firstClone,lastClone].forEach(function(c){
+    c.setAttribute('aria-hidden','true');
+    var img=c.querySelector('img');if(img){img.alt='';img.removeAttribute('fetchpriority');}
+  });
+  track.appendChild(firstClone);
+  track.insertBefore(lastClone,track.children[0]);
+  var pos=1;
 
   var dots=[];
   for(var i=0;i<count;i++){
@@ -253,10 +265,27 @@
     })(i);
   }
   function render(){
-    track.style.transform='translateX('+(-index*100)+'%)';
+    track.style.transform='translateX('+(-pos*100)+'%)';
     dots.forEach(function(d,i){d.setAttribute('aria-current',i===index?'true':'false');});
   }
-  function go(i){index=(i%count+count)%count;render();}
+  function snap(){
+    if(pos===0)pos=count;
+    else if(pos===count+1)pos=1;
+    else return;
+    track.classList.add('dragging'); // transition:none
+    render();
+    void track.offsetWidth; // commit the jump before re-enabling transition
+    track.classList.remove('dragging');
+  }
+  track.addEventListener('transitionend',function(e){
+    if(e.propertyName==='transform')snap();
+  });
+  function go(i){
+    snap(); // settle any unfinished wrap first
+    if(i===count){index=0;pos=count+1;render();if(reduced)snap();return;}
+    if(i===-1){index=count-1;pos=0;render();if(reduced)snap();return;}
+    index=(i%count+count)%count;pos=index+1;render();
+  }
   function schedule(){
     clearTimeout(timer);
     if(userPaused||hovering)return;
@@ -292,7 +321,7 @@
   viewport.addEventListener('pointermove',function(e){
     if(startX===null)return;
     dx=e.clientX-startX;
-    var pct=-index*100+dx/viewport.clientWidth*100;
+    var pct=-pos*100+dx/viewport.clientWidth*100;
     track.style.transform='translateX('+pct+'%)';
   });
   function endSwipe(){
