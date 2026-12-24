@@ -1,1207 +1,312 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="color-scheme" content="light only">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>iupp.me — I, unbound. Purely personal.</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
-<link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon.png?v=2">
-<meta name="apple-mobile-web-app-title" content="iupp.me">
-<meta name="application-name" content="iupp.me">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="I, unbound. Purely personal. 自由而獨立，只屬於自己。">
-<meta property="og:title" content="iupp.me — I, unbound. Purely personal.">
-<meta property="og:description" content="自由而獨立，只屬於自己。">
+<meta name="color-scheme" content="light only">
+<title>iupp.me — Coming Soon</title>
+<meta name="description" content="A new way to remember. Some moments deserve to last longer than a memory.">
+<meta property="og:title" content="iupp.me — Coming Soon">
+<meta property="og:description" content="Not everything meaningful makes history. But everything has a story.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://iupp.me/">
-<meta property="og:image" content="https://iupp.me/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://iupp.me/og-image.png">
+<meta property="og:image" content="assets/electronics.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23bc4b24'/%3E%3C/svg%3E">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"Inter","Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif; background:#FDFBF7; color:#111; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:48px 24px; }
-  .wrap { display:flex; gap:64px; align-items:center; max-width:1100px; width:100%; flex-wrap:wrap; }
-  .left { flex:1; min-width:300px; }
-  .wordmark { font-weight:800; letter-spacing:-0.045em; line-height:1; font-size:clamp(56px, 9vw, 110px); animation:dropIn .9s cubic-bezier(.2,.7,.3,1) both; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:default; }
-  .wordmark .me { font-weight:200; color:#c9c9c9; }
-  .wordmark { display:flex; align-items:baseline; justify-content:flex-start; }
-  .wordmark .iwrap { position:relative; display:inline-block; letter-spacing:0; margin-right:-.045em; }
-  .wordmark .sun { position:absolute; left:50%; top:.04em; transform:translateX(-50%); width:.24em; height:.24em; overflow:visible; }
-  .wordmark .blackkey { width:.15em; height:.36em; margin:0 .02em 0 .045em; align-self:flex-end; transform:translateY(-.185em); overflow:visible; filter:drop-shadow(0 .012em .012em rgba(60,45,20,.28)); }
-  .wordmark .me { font-size:.68em; letter-spacing:-.02em; }
-  .wordmark .g-iupp { background:linear-gradient(180deg,#cfcfd6 0%,#8e8e97 9%,#4a4a52 28%,#1d1d21 47%,#34343c 62%,#777781 82%,#3a3a41 94%,#17171a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; filter:drop-shadow(0 .010em .010em rgba(40,35,25,.24)) drop-shadow(0 -.004em 0 rgba(255,255,255,.50)); }
-  .wordmark .me { background:linear-gradient(180deg,#f4f4f4 0%,#d2d2d2 22%,#a6a6a6 50%,#c9c9c9 74%,#9f9f9f 92%,#b8b8b8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; filter:drop-shadow(0 .008em .008em rgba(40,35,25,.18)) drop-shadow(0 -.003em 0 rgba(255,255,255,.65)); }
-
-  .slogan { margin-top:28px; font-family:Georgia, serif; font-style:italic; font-size:20px; color:#555; animation:slideInLeft .8s ease-out .7s both; }
-  .slogan-cn { margin-top:12px; font-size:14px; letter-spacing:0.35em; color:#777; }
-  @keyframes dropIn { from { transform:translateY(-140px); opacity:0; } to { transform:translateY(0); opacity:1; } }
-  @keyframes slideInLeft { from { transform:translateX(-80px); opacity:0; } to { transform:translateX(0); opacity:1; } }
-  .slogan-cn { animation:slideInLeft .8s ease-out .9s both; }
-  @media (prefers-reduced-motion:reduce) { .wordmark, .slogan, .slogan-cn { animation:none; } }
-  .note { margin-top:28px; font-size:13px; color:#999; line-height:1.8; }
-  /* 横排钢琴键 */
-  .piano { flex:1; min-width:320px; }
-  .piano h2 { font-size:13px; letter-spacing:0.2em; color:#aaa; margin-bottom:2px; font-weight:400; text-transform:lowercase; }
-  .keys { display:flex; height:220px; position:relative; border:1px solid #111; border-radius:0 0 8px 8px; overflow:hidden; background:#fff; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
-  .key { flex:1; border-right:1px solid #ddd; display:flex; align-items:flex-end; justify-content:center; padding-bottom:16px; text-decoration:none; color:#111; font-size:14px; background:#fff; transition:color .6s ease; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
-  .key:last-child { border-right:none; }
-  .key:hover { background:#F4F0E8; }
-  .key.black { position:absolute; top:0; width:72px; height:130px; background:#111; color:#fff; z-index:2; border-radius:0 0 6px 6px; font-size:11px; white-space:nowrap; }
-  /* 桌面：平时隐藏，鼠标悬停才显示 */
-  @media (hover:hover) {
-    .key { color:transparent; }
-    .key:hover { color:#111; }
-    .key.black { color:transparent; }
-    .key.black:hover { color:#fff; }
+  :root{
+    --paper:#f7f3ea; --ink:#14120f; --muted:#575146; --faint:#655f52;
+    --orange:#bc4b24; --line:#ddd3bf;
   }
-  /* Touch devices: top-row labels show for 8 seconds, then hide for 8, all four on one shared clock */
-  @media (hover:none) {
-    .key:not(.black) { transition:color .5s ease; }
-    html.labels-off .key:not(.black) { color:transparent; }
-    html.labels-off .key.door[aria-expanded="true"], html.labels-off .key:focus-visible { color:#111; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{color-scheme:light only}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,"PingFang TC","Noto Sans TC",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
-  /* 4: keyboard focus — reveal the label and show a clear focus ring */
-  .key:focus-visible { color:#111; background:#F4F0E8; outline:2px solid #111; outline-offset:-4px; }
-  .key.black:focus-visible { color:#fff; background:#111; outline:2px solid #fff; outline-offset:-4px; }
-  /* 3: Digital Kin is a door — a small mark that stays visible, and opens into a row of keys */
-  .key.door { position:relative; }
-  .key.door::before { content:""; position:absolute; left:50%; bottom:44px; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#111; transition:background .3s ease, box-shadow .3s ease; }
-  .key.door[aria-expanded="true"]::before { background:#fff; box-shadow:0 0 0 1.5px #111; }
-  .key.nolink { opacity:0.35; cursor:default; }
-  .key.nolink:hover { background:#fff; }
-  .key.black.nolink:hover { background:#111; }
-  .key.blank { cursor:default; }
-  .key.door:has(.two)::before { bottom:66px; }
-  @media (max-width:700px){ .key.black { width:52px; } }
-  .key .two { display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; line-height:1.25; max-width:100%; }
-  .key .two small { font-size:11px; letter-spacing:.08em; }
-  /* Second level: a restrained frosted-glass folder floats up from the key.
-     At rest the cards stay stacked inside it, only their top edges showing;
-     hovering (or tapping, on touch) the folder makes them tilt up and fan
-     out. Real image where the room or post has one, translucent white
-     paper where it is words only. */
-  /* Folder: wide horizontal file cards, stacked inside one glass folder.
-     At rest only their top edges show; hover/tap tilts them out in a fan. */
-  .rooms { display:none; position:relative; margin-top:6px; height:400px; border-radius:22px; clip-path:inset(-260px 0 0 0); touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
-  .rooms.open { display:block; }
-  /* folder back + tab */
-  .rooms::after { content:""; position:absolute; left:34px; top:202px; width:120px; height:22px; z-index:0; border-radius:14px 18px 0 0; background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(246,241,231,.55)); border:1px solid rgba(255,255,255,.95); border-bottom:none; }
-  /* glass front wraps the lower part of the stack */
-  .rooms::before { content:""; position:absolute; left:0; right:0; top:220px; bottom:0; z-index:6; border-radius:20px; background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(248,243,233,.38)); border:1px solid rgba(255,255,255,.95); box-shadow:0 16px 36px rgba(60,50,35,.13), inset 0 1px 0 rgba(255,255,255,1); -webkit-backdrop-filter:blur(10px) saturate(1.35); backdrop-filter:blur(10px) saturate(1.35); pointer-events:none; }
-  .room { display:grid; grid-template-columns:auto 1fr; align-content:center; column-gap:18px; position:absolute; left:16px; right:16px; top:170px; height:150px;  padding:16px 22px; border-radius:16px; text-decoration:none; color:#111; font-size:17px; text-align:left; background:linear-gradient(165deg,rgba(255,255,255,.98),rgba(253,251,247,.92)); border:1px solid rgba(230,222,205,.9); box-shadow:0 10px 26px rgba(60,50,35,.15); -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; transform-origin:50% 100%; transition:transform .55s cubic-bezier(.2,.8,.3,1), box-shadow .35s ease; }
-  .room img { grid-row:1/4; width:170px; height:118px; flex:none; object-fit:cover; border-radius:11px; display:block; }
-  .room > span { font-weight:600; align-self:end; } .room:not(:has(img)) > * { grid-column:1/3; }
+  .page{max-width:1280px;margin:0 auto;padding:42px 48px 30px;min-height:100svh;display:flex;flex-direction:column}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(.22,.8,.24,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}.d4{animation-delay:.34s}.d5{animation-delay:.46s}
 
-  /* Universal white-paper file card: words-only rooms / awaiting own image.
-     Translucent paper, ruled lines, margin rule, piano keys, wax-red seal. */
-  .room.paper { overflow:hidden; padding-left:40px; align-content:start; padding-top:15px; row-gap:3px;
-    background:
-      repeating-linear-gradient(to bottom, transparent 0 27px, rgba(176,164,140,.16) 27px 28px),
-      linear-gradient(160deg,rgba(255,255,255,.96),rgba(253,251,247,.92) 55%,rgba(247,241,230,.95));
-    border:1px solid rgba(255,255,255,.95);
-    box-shadow:0 10px 26px rgba(60,50,35,.14), inset 0 0 0 1px rgba(214,202,178,.45), inset 0 1px 0 rgba(255,255,255,1);
-    -webkit-backdrop-filter:blur(8px) saturate(1.25); backdrop-filter:blur(8px) saturate(1.25); }
-  .room.paper::before { content:""; position:absolute; left:24px; top:14px; bottom:14px; width:1px;
-    background:linear-gradient(to bottom,transparent,rgba(178,74,58,.38) 18%,rgba(178,74,58,.38) 82%,transparent); }
-  .room.paper::after { content:""; position:absolute; left:40px; bottom:16px; width:52px; height:15px; opacity:.82;
-    background:
-      linear-gradient(#171512,#171512) 7px 0/8px 10px no-repeat,
-      linear-gradient(#171512,#171512) 22px 0/8px 10px no-repeat,
-      linear-gradient(#171512,#171512) 37px 0/8px 10px no-repeat,
-      linear-gradient(to bottom,rgba(255,255,255,.95),rgba(246,241,231,.9));
-    border:1px solid rgba(190,176,150,.65); border-radius:2px; }
-  .room.paper .kicker { font-size:10px; font-weight:600; letter-spacing:.34em; color:#a08b62; text-transform:uppercase; }
-  .room.paper > span:not(.kicker) { font-size:21px; letter-spacing:.02em; }
-  .room.paper .seal { position:absolute; right:24px; bottom:18px; width:36px; height:36px; display:flex; align-items:center; justify-content:center;
-    font-style:normal; font-size:15px; color:rgba(255,248,238,.96); transform:rotate(-4deg);
-    background:radial-gradient(circle at 35% 30%,#b84a3a,#8e2f24 68%,#7c281e);
-    border-radius:47% 53% 50% 50%/54% 46% 55% 45%;
-    box-shadow:0 3px 8px rgba(110,38,28,.28), inset 0 1px 2px rgba(255,255,255,.35); }
-  @media (max-width:700px){ .room.paper { padding-left:30px; } .room.paper::before{left:17px} .room.paper::after{left:30px;bottom:12px} .room.paper .seal{right:16px;bottom:13px;width:31px;height:31px;font-size:13px} .room.paper > span:not(.kicker){font-size:18px} }
-  .room small { font-size:12px; color:#666; letter-spacing:.04em; }
-  .room .owner { color:#999; letter-spacing:.08em; }
-  /* rest: stacked, slight offsets, top edges peeking above the glass */
-  .room:nth-child(1) { z-index:1; transform:translateY(18px) rotate(-1.2deg); }
-  .room:nth-child(2) { z-index:2; transform:translateY(30px) rotate(.8deg); transition-delay:.04s; }
-  .room:nth-child(3) { z-index:3; transform:translateY(42px) rotate(-.6deg); transition-delay:.08s; }
-  .room:nth-child(4) { z-index:4; transform:translateY(54px) rotate(1.1deg); transition-delay:.12s; }
-  /* fan: cards tilt up out of the folder, each rising a different amount */
-  .rooms:hover .room:nth-child(1), .rooms.fanned .room:nth-child(1), .rooms:focus-within .room:nth-child(1) { transform:translateY(-196px) rotate(-4deg); }
-  .rooms:hover .room:nth-child(2), .rooms.fanned .room:nth-child(2), .rooms:focus-within .room:nth-child(2) { transform:translateY(-132px) rotate(-1.5deg); }
-  .rooms:hover .room:nth-child(3), .rooms.fanned .room:nth-child(3), .rooms:focus-within .room:nth-child(3) { transform:translateY(-68px) rotate(1.5deg); }
-  .rooms:hover .room:nth-child(4), .rooms.fanned .room:nth-child(4), .rooms:focus-within .room:nth-child(4) { transform:translateY(-4px) rotate(4deg); }
-  .rooms:hover .room, .rooms.fanned .room, .rooms:focus-within .room { z-index:7; }
-  .rooms:hover .room:hover, .rooms.fanned .room:hover, .room:focus-visible { z-index:7; box-shadow:0 26px 46px rgba(60,50,35,.22); transition-delay:0s; }
-  .room:focus-visible { outline:2px solid #111; outline-offset:2px; }
-  @media (prefers-reduced-motion:reduce) { .room { transition:none; } .key.door::before { transition:none; } }
-  @media (max-width:700px){ .rooms { height:320px; } .rooms::before { top:150px; } .rooms::after { top:132px; left:22px; width:92px; } .room { left:10px; right:10px; top:104px; height:128px; padding:12px 14px; gap:12px; font-size:15px; } .room img { width:104px; height:100px; } }
-  .guestbook { margin-top:16px; font-size:13px; color:#999; }
-  .guestbook a { color:#999; text-decoration:none; }
-  .guestbook a:hover { color:#111; }
-  /* Floating sheet: own-site pages open above the homepage, slightly smaller */
-  body.sheet-open { overflow:hidden; }
-  .sheet-backdrop { position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; background:rgba(30,26,20,.26); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); overscroll-behavior:contain; animation:sheetFade .3s ease both; }
-  .sheet-backdrop[hidden] { display:none; }
-  .sheet { position:relative; width:min(90vw,1100px); height:88vh; height:88dvh; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 32px 90px rgba(20,16,10,.28), 0 6px 24px rgba(20,16,10,.16);  }
-  .sheet-frame { display:block; width:100%; height:100%; border:0; background:#fff; }
-  .sheet-close { position:absolute; top:14px; right:14px; z-index:2; width:36px; height:36px; border-radius:50%; border:1px solid rgba(17,17,17,.08); background:rgba(255,255,255,.82); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:#333; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s ease, color .2s ease; -webkit-tap-highlight-color:transparent; }
-  .sheet-close:hover { background:#fff; color:#111; }
-  .sheet-close:focus-visible { outline:2px solid #111; outline-offset:2px; }
-  .sheet-open-link { right:60px; text-decoration:none; }
-  .sheet-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:#FDFBF7; color:#555; font-size:15px; }
-  .sheet-fallback[hidden] { display:none; }
-  .sheet-fallback a { color:#111; text-decoration:none; border-bottom:1px solid #ccc; padding-bottom:2px; }
-  .sheet-backdrop.closing { animation:sheetFadeOut .22s ease both; }
-  
-  @keyframes sheetFade { from { opacity:0; } to { opacity:1; } }
-  @keyframes sheetFadeOut { from { opacity:1; } to { opacity:0; } }
-  @keyframes sheetIn { from { opacity:0; transform:translateY(18px) scale(.975); } to { opacity:1; transform:none; } }
-  @keyframes sheetOut { from { opacity:1; transform:none; } to { opacity:0; transform:translateY(10px) scale(.985); } }
-  @keyframes sheetUp { from { transform:translateY(60px); opacity:.4; } to { transform:none; opacity:1; } }
-  @keyframes sheetDown { from { transform:none; opacity:1; } to { transform:translateY(40px); opacity:0; } }
-  @media (max-width:700px){
-    .sheet-backdrop { align-items:flex-end; }
-    .sheet { width:100vw; height:calc(100vh - 56px); height:calc(100dvh - 56px); border-radius:20px 20px 0 0; padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));  }
-    
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .wordmark{font-size:44px;font-weight:680;letter-spacing:-.035em;line-height:1;color:var(--ink);text-decoration:none}
+  .wordmark .dot{color:var(--orange)}
+  .wordmark .me{color:#6e685c;font-weight:560}
+  .tag{font-size:14px;font-weight:560;letter-spacing:.16em;color:var(--faint);white-space:nowrap}
+  .header-right{display:flex;align-items:center;gap:24px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.4)}
+  .lang button{border:0;background:transparent;padding:6px 15px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:620;letter-spacing:.05em;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .lang button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .i18n{transition:opacity .22s ease}
+  body.lang-fade .i18n{opacity:0}
+  /* Traditional Chinese typography: serif headlines, airy tracking */
+  html[lang="zh-Hant"] body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,sans-serif}
+  html[lang="zh-Hant"] h1,html[lang="zh-Hant"] .keep{
+    font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:600;letter-spacing:.015em;line-height:1.34}
+  html[lang="zh-Hant"] h1{font-size:clamp(33px,4.1vw,54px);max-width:25ch}
+  html[lang="zh-Hant"] h1 .story{margin-top:.42em}
+  html[lang="zh-Hant"] .keep{font-size:clamp(32px,3.7vw,46px)}
+  html[lang="zh-Hant"] .eyebrow{font-size:clamp(15px,1.7vw,19px);letter-spacing:.36em}
+  html[lang="zh-Hant"] .sub{letter-spacing:.07em;line-height:1.95}
+  html[lang="zh-Hant"] .tag{letter-spacing:.32em}
+  html[lang="zh-Hant"] .pill{letter-spacing:.32em;padding:11px 20px 11px 24px}
+  html[lang="zh-Hant"] .soon-note{letter-spacing:.09em}
+
+  main{padding-top:54px}
+  .eyebrow{font-size:clamp(17px,2vw,23px);font-weight:720;letter-spacing:.045em;color:var(--orange);text-transform:uppercase}
+  h1{margin-top:24px;font-size:clamp(38px,4.8vw,64px);line-height:1.13;font-weight:650;letter-spacing:-.032em;max-width:21ch}
+  h1 .story{display:block;color:var(--orange);margin-top:.34em}
+  .sub{margin-top:26px;font-size:clamp(18px,1.9vw,22px);line-height:1.5;color:#4f4a41}
+
+  /* carousel */
+  .carousel{position:relative;margin-top:42px}
+  .viewport{overflow:hidden;border-radius:24px;background:#e7dfcf;touch-action:pan-y}
+  .track{display:flex;transition:transform .85s cubic-bezier(.22,.8,.24,1);will-change:transform}
+  .track.dragging{transition:none}
+  .slide{flex:0 0 100%;aspect-ratio:16/7.6}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .arrow{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+    width:50px;height:50px;border-radius:50%;border:1px solid rgba(20,18,15,.08);
+    background:rgba(247,243,234,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:var(--ink);cursor:pointer;display:grid;place-items:center;
+    box-shadow:0 8px 24px rgba(20,18,15,.16);transition:background .2s,transform .2s;
   }
-  @media (prefers-reduced-motion:reduce){ .sheet-backdrop, .sheet, .sheet-backdrop.closing, .sheet-backdrop.closing .sheet { animation:none; } .sheet-close { transition:none; } }
-  @media (max-width:700px){ .wrap { flex-direction:column; gap:40px; align-items:stretch; } .left, .piano { width:100%; min-width:0; } }
-  /* Piano materialises from particles after the wordmark/slogan animation */
-  .piano { position:relative; }
-  html.particle-on .piano h2, html.particle-on .piano .keys, html.particle-on .piano .guestbook { opacity:0; }
-  html.particle-on .piano h2, html.particle-on .piano .guestbook { transform:translateY(6px); }
-  .piano h2, .piano .guestbook { transition:opacity .6s ease, transform .6s ease; }
-  .piano .guestbook { transition-delay:.18s; }
-  html.particle-on .piano.revealed .keys { opacity:1; transition:opacity .7s ease; }
-  .piano .particle-canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:6; }
-  #welcome { position:fixed; inset:0; z-index:60; background:#FDFBF7; color:#2b2b2b;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    padding:48px 24px; text-align:center; cursor:pointer; transition:opacity .8s ease;
-    font-family:Georgia,"Songti TC","Noto Serif TC",serif; }
-  #welcome.bye { opacity:0; pointer-events:none; }
-  #welcome .wm { font-family:"Inter","Noto Sans TC","Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-weight:800; font-size:46px; letter-spacing:-0.045em; line-height:1; display:flex; align-items:baseline; justify-content:center;
-    opacity:0; animation:wmlogo 1.2s .1s forwards; }
-  @keyframes wmlogo { to { opacity:1; } }
-  #welcome .wm .iwrap { position:relative; display:inline-block; letter-spacing:0; margin-right:-.045em; }
-  #welcome .wm .sun { position:absolute; left:50%; top:-.02em; transform:translateX(-50%); width:.30em; height:.30em; overflow:visible; }
-  #welcome .wm .blackkey { width:.15em; height:.36em; margin:0 .02em 0 .045em; align-self:flex-end; transform:translateY(-.185em); overflow:visible; filter:drop-shadow(0 .012em .012em rgba(60,45,20,.28)); }
-  #welcome .wm .g-iupp { background:linear-gradient(180deg,#cfcfd6 0%,#8e8e97 9%,#4a4a52 28%,#1d1d21 47%,#34343c 62%,#777781 82%,#3a3a41 94%,#17171a 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; filter:drop-shadow(0 .010em .010em rgba(40,35,25,.24)); }
-  #welcome .wm .me { font-weight:200; font-size:.68em; letter-spacing:-.02em; background:linear-gradient(180deg,#f4f4f4 0%,#d2d2d2 22%,#a6a6a6 50%,#c9c9c9 74%,#9f9f9f 92%,#b8b8b8 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
-  #welcome .lines { margin-top:7vh; }
-  #welcome .line { opacity:0; transform:translateY(14px); filter:blur(6px); animation:wrise 1.1s forwards; }
-  #welcome .line + .line { margin-top:3.2vh; }
-  #welcome .zh { font-size:clamp(22px,4.6vw,34px); line-height:1.5; letter-spacing:.08em; }
-  #welcome .en { margin-top:6px; font-style:italic; font-size:clamp(13px,2.4vw,16px); opacity:.55; }
-  #welcome .enter { margin-top:8vh; font-size:14px; letter-spacing:.4em; text-indent:.4em;
-    opacity:0; animation:wfade 1s 4s forwards; }
-  #welcome .bar { margin-top:14px; width:150px; height:1px; background:rgba(128,128,128,.25); overflow:hidden; }
-  #welcome .bar i { display:block; height:100%; width:0; background:#2b2b2b; animation:wfill 5.8s linear forwards; }
-  @keyframes wrise { to { opacity:1; transform:none; filter:none; } }
-  @keyframes wfade { to { opacity:.75; } }
-  @keyframes wfill { to { width:100%; } }
-  @media (prefers-reduced-motion:reduce) {
-    #welcome .line, #welcome .wm, #welcome .enter { animation:none; opacity:1; transform:none; filter:none; }
-    #welcome .bar i { animation-duration:5.8s; }
+  .arrow:hover{background:#fff}
+  .arrow:active{transform:translateY(-50%) scale(.94)}
+  .arrow:focus-visible,.dot-btn:focus-visible,.pause-btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+  .arrow.prev{left:18px}.arrow.next{right:18px}
+  .arrow svg{width:20px;height:20px}
+  .controls{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:6px}
+  #dots{display:flex;align-items:center}
+  .dot-btn{width:30px;height:30px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+  .dot-btn i{width:8px;height:8px;border-radius:50%;background:#cfc4ab;transition:all .3s;display:block}
+  .dot-btn[aria-current="true"] i{width:26px;border-radius:99px;background:var(--orange)}
+  .pause-btn{
+    margin-left:10px;width:34px;height:34px;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    display:grid;place-items:center;
   }
-html.apple body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,"PingFang SC","PingFang TC",sans-serif}
-  html.apple{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,"PingFang TC","Microsoft JhengHei",sans-serif}
-</style>
-<script>if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))document.documentElement.classList.add("apple");</script>
-<link rel="stylesheet" href="/fonts.css?v=18">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#FDFBF7">
-<script src="/pwa.js" defer></script>
-<script src="/counter.js" defer></script>
+  .pause-btn svg{width:13px;height:13px}
+  .pause-btn .icon-play{display:none}
+  .pause-btn.paused .icon-play{display:block}
+  .pause-btn.paused .icon-pause{display:none}
 
-<style>
-/* PREVIEW: floating page covers the piano, one big glass folder inside */
-#folder-overlay{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;z-index:45;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:36px 18px 28px;overflow:hidden;background:rgba(250,246,238,.93);-webkit-backdrop-filter:blur(20px) saturate(1.12);backdrop-filter:blur(20px) saturate(1.12);}
-/* uniform cover: blur the whole piano page itself too, so no dark patch
-   (wordmark/keys) ghosts through unevenly where backdrop-filter is weak */
-body:has(#folder-overlay.show) .wrap{filter:blur(16px) saturate(1.05);transition:filter .35s ease}
-.wrap{transition:filter .35s ease}
-#folder-overlay.show{display:flex}
-@keyframes ovFade{from{opacity:0}to{opacity:1}}
-#folder-overlay .ov-slot{animation:folderFly .72s cubic-bezier(.22,1.2,.32,1) both;transform-origin:50% 100%}
-@keyframes folderFly{from{opacity:0;transform:translate(var(--fx,0px),var(--fy,180px)) scale(var(--fs,.32)) rotate(-2.5deg)}55%{opacity:1;transform:translate(0,-14px) scale(1.035) rotate(.6deg)}78%{transform:translate(0,4px) scale(.992) rotate(-.2deg)}to{opacity:1;transform:translate(0,0) scale(1) rotate(0)}}
+  .keep{margin-top:46px;font-size:clamp(34px,4vw,48px);font-weight:650;letter-spacing:-.028em}
+  .soon-row{margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;padding:10px 19px;border-radius:999px;
+    border:1.5px solid var(--orange);color:var(--orange);
+    font-size:14px;font-weight:640;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .soon-note{font-size:16px;color:var(--muted)}
 
-/* tap to fan only: hover alone must not open the files */
-#folder-overlay .rooms{cursor:pointer}
-/* click only: hovering must not reveal, lift or shadow the files */
-#folder-overlay .rooms:hover .room:nth-child(1){z-index:1}
-#folder-overlay .rooms:hover .room:nth-child(2){z-index:2}
-#folder-overlay .rooms:hover .room:nth-child(3){z-index:3}
-#folder-overlay .rooms:hover .room:nth-child(4){z-index:4}
-@media (prefers-reduced-motion:reduce){#folder-overlay .ov-slot{animation:none}#folder-overlay .rooms::before,#folder-overlay .rooms::after{transition:none}}
-#folder-overlay .ov-head{width:min(640px,94vw);display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
-#folder-overlay .ov-title{font-size:26px;font-weight:700;letter-spacing:.01em}
-#folder-overlay .ov-title small{font-size:13px;font-weight:400;color:#8a7a5c;letter-spacing:.3em;margin-left:12px}
-#folder-overlay .ov-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(17,17,17,.1);background:rgba(255,255,255,.75);backdrop-filter:blur(8px);cursor:pointer;font-size:16px;color:#333}
-#folder-overlay .ov-hint{width:min(640px,94vw);font-size:12px;color:#a2937a;letter-spacing:.18em;margin-top:10px;text-align:center}
-/* like the reference first folder: front sheet wraps the lower half,
-   files tilt out of the top edge, staggered, most of each file still inside */
-#folder-overlay .rooms{width:min(640px,94vw);height:640px;margin-top:20px;clip-path:inset(-90px -80px 0 -80px);perspective:850px;perspective-origin:50% 72%}
-/* back sheet with tab: leans back when the folder opens */
-#folder-overlay .rooms::after{left:0;right:0;top:236px;bottom:0;width:auto;height:auto;z-index:0;border-radius:20px;background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(246,240,228,.78));border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 40px rgba(60,50,35,.12);clip-path:polygon(0 26px,36px 26px,44px 4px,58px 0,150px 0,164px 4px,172px 26px,100% 26px,100% 100%,0 100%);transform-origin:50% 100%;transition:transform .85s cubic-bezier(.22,1.45,.32,1)}
-#folder-overlay .rooms.fanned::after{transform:rotateX(17deg) translateY(10px) scale(.985)}
-/* front sheet: tilts toward the viewer as files pop out, closes back on retract */
-/* front sheet is folder body: it takes the click (expand/collapse), never the files behind it.
-   Only the part of a file protruding above the front sheet is clickable into its section. */
-#folder-overlay .rooms::before{top:260px;z-index:6;pointer-events:auto;cursor:pointer;transform-origin:50% 100%;transition:transform .85s cubic-bezier(.22,1.45,.32,1)}
-#folder-overlay .rooms.fanned::before{transform:rotateX(-26deg) translateY(16px);box-shadow:0 44px 70px rgba(60,50,35,.30),inset 0 1px 0 rgba(255,255,255,1)}
-#folder-overlay .rooms::before{background:linear-gradient(160deg,rgba(246,238,224,.58),rgba(238,228,208,.46));box-shadow:0 24px 48px rgba(60,50,35,.18),inset 0 1px 0 rgba(255,255,255,1);backdrop-filter:blur(13px) saturate(1.3);-webkit-backdrop-filter:blur(13px) saturate(1.3)}
-#folder-overlay .room{left:20px;right:20px;top:280px;height:340px;padding:12px 22px;border-radius:18px;font-size:19px;align-content:start;row-gap:1px;column-gap:16px;transition:transform .85s cubic-bezier(.22,1.45,.32,1),box-shadow .35s ease}
-#folder-overlay .room img{width:88px;height:88px;border-radius:12px;grid-row:1/6}
-#folder-overlay .room .intro{font-size:13px;color:#7d7261;line-height:1.5;letter-spacing:.02em}
-/* rest: converged inside, only top edges showing; closing falls back in reverse stagger */
-#folder-overlay .room:nth-child(1){z-index:1;transform:translateY(6px) rotate(-1deg);transition-delay:.18s}
-#folder-overlay .room:nth-child(2){z-index:2;transform:translateY(12px) rotate(-.3deg);transition-delay:.12s}
-#folder-overlay .room:nth-child(3){z-index:3;transform:translateY(18px) rotate(.3deg);transition-delay:.06s}
-#folder-overlay .room:nth-child(4){z-index:4;transform:translateY(24px) rotate(1deg);transition-delay:0s}
-/* fanned: tilt out of the top edge one by one, staggered heights, intro band readable */
-#folder-overlay .rooms.fanned .room:nth-child(1){z-index:1;transform:translate(-36px,-300px) rotate(-1.8deg);transition-delay:0s}
-#folder-overlay .rooms.fanned .room:nth-child(2){z-index:2;transform:translate(-12px,-238px) rotate(-0.7deg);transition-delay:.07s}
-#folder-overlay .rooms.fanned .room:nth-child(3){z-index:3;transform:translate(12px,-176px) rotate(0.7deg);transition-delay:.14s}
-#folder-overlay .rooms.fanned .room:nth-child(4){z-index:4;transform:translate(36px,-114px) rotate(1.8deg);transition-delay:.21s}
-@media(max-width:700px){
- #folder-overlay{padding-top:28px}
- #folder-overlay .rooms{height:520px}
- #folder-overlay .rooms::before{top:296px}
- #folder-overlay .rooms::after{top:272px}
- #folder-overlay .room{left:10px;right:10px;top:244px;height:256px;padding:15px 17px;font-size:17px}
- #folder-overlay .room img{width:68px;height:68px}
- #folder-overlay .rooms.fanned .room:nth-child(1){transform:translate(-22px,-250px) rotate(-1.8deg)}
- #folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-8px,-176px) rotate(-0.7deg)}
- #folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(8px,-102px) rotate(0.7deg)}
- #folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(22px,-28px) rotate(1.8deg)}
-}
-</style>
+  footer{margin-top:auto;padding-top:52px}
+  .foot{border-top:1px solid var(--line);padding-top:20px}
+  .foot a{font-size:16px;font-weight:560;color:var(--ink);text-decoration:none}
+  .foot a:hover{color:var(--orange)}
 
-<style>
-/* file-card redesign: full-bleed image cards + refined paper */
-#folder-overlay .room:has(img){padding:22px 0 0;overflow:hidden;background:#e8e2d4;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px}
-#folder-overlay .room:has(img) img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;filter:brightness(1.28) saturate(1.12)}
-#folder-overlay .room:has(img)::after{content:"";position:absolute;inset:0 0 55%;background:linear-gradient(rgba(10,8,5,.28),transparent);border-radius:0 0 18px 18px}
-#folder-overlay .room:has(img)>span,#folder-overlay .room:has(img)>small{align-self:flex-start;text-align:left;position:relative;z-index:2;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.55);margin-left:26px}
-#folder-overlay .room:has(img)>span{margin-top:0;font-size:30px;letter-spacing:.06em}
-#folder-overlay .room:has(img) .intro{color:rgba(255,255,255,.88);margin-bottom:22px}
-#folder-overlay .room:has(img) .owner{color:rgba(255,255,255,.75)}
-#folder-overlay .room.paper{background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(250,245,235,.92));border:1px solid rgba(210,195,165,.8);box-shadow:0 18px 40px rgba(60,50,35,.16),inset 0 1px 0 #fff;padding:34px 40px}
-#folder-overlay .room.paper .kicker{color:#b08d4f;letter-spacing:.42em;font-size:11px}
-#folder-overlay .room.paper>span:not(.kicker){font-size:34px;font-weight:600;letter-spacing:.04em;color:#211c15;margin-top:14px}
-#folder-overlay .room.paper .owner{font-size:15px;color:#8a7a5c;letter-spacing:.18em;margin-top:8px}
-#folder-overlay .room.paper .intro{font-size:15px;color:#6f6455;margin-top:18px;padding-top:16px;border-top:1px solid rgba(176,141,79,.35);max-width:78%}
-#folder-overlay .room.paper .seal{width:30px;height:30px;font-size:13px;right:30px;top:24px;bottom:auto;box-shadow:0 4px 10px rgba(163,59,46,.30)}
-</style>
-<style>
-#folder-overlay .room.paper{background:linear-gradient(155deg,#fffdf8,#f7f1e3);border:1px solid #e3d7bd;border-radius:14px;padding:16px 42px 30px 118px;box-shadow:0 20px 44px rgba(80,64,38,.18)}
-#folder-overlay .room.paper::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;background:linear-gradient(180deg,#c9a86a,#a33b2e);border-radius:14px 0 0 14px;opacity:.92}
-#folder-overlay .room.paper::after{content:"";position:absolute;left:13px;top:26px;bottom:26px;width:8px;background-image:radial-gradient(circle,#fdfbf7 3.2px,transparent 3.6px);background-size:8px 34px;background-repeat:repeat-y}
-#folder-overlay .room.paper .kicker{font-size:10px;letter-spacing:.5em;color:#a33b2e;font-weight:700}
-#folder-overlay .room.paper>span:not(.kicker){font-family:Georgia,"Songti TC",serif;font-size:28px;font-weight:600;color:#1d1912;margin-top:7px}
-#folder-overlay .room.paper .owner{font-size:13px;letter-spacing:.34em;color:#9a8560;margin-top:10px;text-transform:uppercase}
-#folder-overlay .room.paper .intro{font-size:15px;color:#6f6455;margin-top:20px;padding-top:16px;border-top:2px solid #211c15;max-width:82%}
-#folder-overlay .room.paper .seal{width:30px;height:30px;font-size:13px;right:30px;top:24px;bottom:auto;transform:rotate(-4deg)}
-/* contact files: translucent brand-gradient glass, not flat colour */
-#folder-overlay .contact-card{overflow:hidden;padding:30px 38px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:4px;border-radius:18px;color:#fff;border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(14px) saturate(1.75);-webkit-backdrop-filter:blur(14px) saturate(1.75);box-shadow:0 22px 44px rgba(60,50,35,.20),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -18px 32px rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.35)}
-#folder-overlay .contact-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 28%,rgba(255,255,255,0) 52%),radial-gradient(120% 90% at 85% -10%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
-#folder-overlay .contact-card>*{position:relative;z-index:1}
-#folder-overlay .contact-card .c-icon{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px rgba(0,0,0,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#folder-overlay .contact-card .c-icon svg{width:32px;height:32px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.18))}
-#folder-overlay .contact-card .c-name{position:absolute;right:112px;top:36px;font-size:34px;font-weight:700;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.22)}
-#folder-overlay .contact-card small{color:rgba(255,255,255,.92);font-size:14px;letter-spacing:.24em;text-shadow:0 1px 6px rgba(0,0,0,.18)}
-#folder-overlay .contact-card .intro{color:rgba(255,255,255,.96);letter-spacing:.04em;font-size:15px;margin-top:8px}
-#folder-overlay .contact-card .c-open{position:absolute;left:30px;right:auto;top:34px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.95);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px}
-#folder-overlay .c-email{background:linear-gradient(150deg,rgba(246,196,83,.85),rgba(224,138,60,.79) 55%,rgba(201,111,46,.89))}
-#folder-overlay .c-imessage{background:linear-gradient(150deg,rgba(90,208,106,.83),rgba(40,180,99,.79) 55%,rgba(21,153,71,.89))}
-#folder-overlay .c-whatsapp{background:linear-gradient(150deg,rgba(46,230,168,.81),rgba(18,185,129,.79) 55%,rgba(11,143,106,.89))}
-#folder-overlay .c-signal{background:linear-gradient(150deg,rgba(91,140,255,.83),rgba(58,111,224,.79) 55%,rgba(43,79,196,.91))}
-/* delicate small seal: black-key card is warm paper, wax seal a small stamp */
-#folder-overlay .room.sealcard{background:linear-gradient(155deg,#fffdf8,#f4ecdb);padding:34px 40px;overflow:hidden}
-#folder-overlay .room.sealcard img{position:absolute;inset:auto;right:26px;top:22px;width:54px;height:54px;object-fit:contain;border-radius:50%;filter:none;transform:rotate(-4deg);box-shadow:0 5px 14px rgba(120,40,30,.28)}
-#folder-overlay .room.sealcard::after{display:none}
-#folder-overlay .room.sealcard>span,#folder-overlay .room.sealcard>small{color:#211c15;text-shadow:none;margin-left:0}
-#folder-overlay .room.sealcard .intro{color:#6f6455}
-#folder-overlay .room.sealcard .owner{color:#8a7a5c}
-</style>
-<style>
-/* viewport fit: cover is full-screen, folder centred, fan never clipped.
-   The stage is zoom-scaled by JS (fitFolder) to the window, reserving
-   room for the fanned cards' sideways/upward overflow. */
-#folder-overlay{inset:-48px;width:auto;height:auto;justify-content:center;padding:14px 48px;box-sizing:border-box;background:rgba(250,246,238,.72)}
-#folder-overlay .ov-head,#folder-overlay .ov-hint{width:min(640px,calc(100vw - 32px));flex:none}
-#folder-overlay .ov-slot{flex:none;display:flex;justify-content:center}
-#folder-overlay .rooms{width:min(640px,calc(100vw - 32px));margin-top:8px;clip-path:inset(-280px -240px 0 -240px)}
-</style>
-
-<style>
-/* ALL files are gradient glass cards (Joe, 2026-12-20): no photo cards,
-   no white-paper cards. Every file in a folder a different colour. */
-#folder-overlay .glass-card{overflow:hidden;padding:24px 34px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;border-radius:18px;color:#fff;border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(14px) saturate(1.75);-webkit-backdrop-filter:blur(14px) saturate(1.75);box-shadow:0 22px 44px rgba(60,50,35,.20),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -18px 32px rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.35)}
-#folder-overlay .glass-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 28%,rgba(255,255,255,0) 52%),radial-gradient(120% 90% at 85% -10%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%)}
-#folder-overlay .glass-card>*{position:relative;z-index:1}
-#folder-overlay .glass-card .c-icon{position:absolute;right:30px;top:20px;width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.14));border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 18px rgba(0,0,0,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#folder-overlay .glass-card .c-icon svg{width:30px;height:30px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.18))}
-#folder-overlay .glass-card .c-name{position:absolute;right:98px;top:24px;font-size:31px;font-weight:700;line-height:1.15;color:#fff;text-shadow:0 1px 3px rgba(60,40,30,.35),0 2px 14px rgba(60,40,30,.28);white-space:nowrap}
-#folder-overlay .glass-card .owner{position:absolute;right:98px;top:62px;font-size:12.5px;letter-spacing:.14em;color:rgba(255,255,255,.94);text-shadow:0 1px 3px rgba(60,40,30,.32),0 1px 8px rgba(60,40,30,.24);white-space:nowrap}
-#folder-overlay .glass-card .intro{position:absolute;left:122px;top:33px;font-size:13.5px;letter-spacing:.03em;color:rgba(255,255,255,.96);text-shadow:0 1px 3px rgba(60,40,30,.32),0 1px 8px rgba(60,40,30,.24);white-space:nowrap}
-#folder-overlay .glass-card .c-open{position:absolute;left:30px;top:24px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.95);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px}
-/* Digital Kin */
-#folder-overlay .g-phoel{background:linear-gradient(150deg,rgba(99,102,241,.86),rgba(76,58,190,.82) 55%,rgba(49,36,140,.92))}
-#folder-overlay .g-museum{background:linear-gradient(150deg,rgba(244,114,182,.85),rgba(219,72,130,.82) 55%,rgba(168,42,96,.92))}
-#folder-overlay .g-blackkey{background:linear-gradient(150deg,rgba(87,78,66,.88),rgba(43,38,31,.86) 55%,rgba(20,17,13,.94))}
-#folder-overlay .g-unfinished{background:linear-gradient(150deg,rgba(94,190,170,.85),rgba(52,150,140,.82) 55%,rgba(28,105,105,.92))}
-/* Blog */
-#folder-overlay .g-fengming{background:linear-gradient(150deg,rgba(248,113,80,.87),rgba(220,68,52,.84) 55%,rgba(163,38,38,.93))}
-#folder-overlay .g-chengxin{background:linear-gradient(150deg,rgba(245,183,71,.88),rgba(222,138,44,.84) 55%,rgba(180,96,28,.93))}
-#folder-overlay .g-ruyuan{background:linear-gradient(150deg,rgba(192,108,240,.86),rgba(147,64,205,.83) 55%,rgba(103,38,156,.93))}
-#folder-overlay .g-allposts{background:linear-gradient(150deg,rgba(56,189,198,.86),rgba(28,140,180,.83) 55%,rgba(20,96,150,.93))}
-/* Social */
-#folder-overlay .g-x{background:linear-gradient(150deg,rgba(71,85,105,.88),rgba(30,41,59,.86) 55%,rgba(10,15,26,.95))}
-#folder-overlay .g-instagram{background:linear-gradient(150deg,rgba(249,115,22,.86),rgba(219,39,119,.84) 55%,rgba(147,51,180,.93))}
-/* wider fan stagger so name + owner + intro band stays readable */
-#folder-overlay .rooms.fanned .room:nth-child(1){transform:translate(-36px,-324px) rotate(-1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-12px,-252px) rotate(-0.7deg)}
-#folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(12px,-180px) rotate(0.7deg)}
-#folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(36px,-108px) rotate(1.8deg)}
-@media(max-width:700px){
- #folder-overlay .glass-card{padding:18px 20px}
- #folder-overlay .glass-card .c-icon{right:18px;top:15px;width:44px;height:44px;border-radius:13px}
- #folder-overlay .glass-card .c-name{right:74px;top:18px;font-size:24px}
- #folder-overlay .glass-card .owner{right:74px;top:50px;font-size:11px}
- #folder-overlay .glass-card .intro{left:92px;top:27px;font-size:12px}
- #folder-overlay .glass-card .c-open{left:18px;top:18px;padding:6px 10px}
-}
-
-/* two-file folders fan from the lower slots, not off the top */
-#folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(1){transform:translate(12px,-180px) rotate(0.7deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(2){transform:translate(36px,-108px) rotate(1.8deg)}
-@media(max-width:700px){
- #folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(1){transform:translate(8px,-102px) rotate(0.7deg)}
- #folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(2){transform:translate(22px,-28px) rotate(1.8deg)}
-}
-
-/* stage sits lower so the fanned top file clears the title */
-#folder-overlay .ov-head{position:relative;z-index:8}
-#folder-overlay .ov-slot{margin-top:40px}
-</style>
-
-<style>
-/* card typography (Joe, 2026-12-20): flow grid, no absolute text.
-   Title row + one meta line (owner — intro) fits the 72px exposed band;
-   long titles can never collide with the intro again. */
-#folder-overlay .glass-card{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"name open icon" "meta meta meta";align-items:center;column-gap:14px;row-gap:4px;padding:13px 30px;text-align:left}
-#folder-overlay .glass-card .c-name{grid-area:name;position:static;font-size:25px;font-weight:650;line-height:1.12;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#folder-overlay .glass-card .c-meta{grid-area:meta;display:flex;align-items:baseline;gap:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.94);text-shadow:0 1px 3px rgba(60,40,30,.32),0 1px 8px rgba(60,40,30,.24)}
-#folder-overlay .glass-card .owner{position:static;font-size:12.5px;font-weight:600;letter-spacing:.13em;color:#fff}
-#folder-overlay .glass-card .c-sep{opacity:.55;font-size:11px}
-#folder-overlay .glass-card .intro{position:static;font-size:12.5px;letter-spacing:.05em;color:rgba(255,255,255,.90)}
-#folder-overlay .glass-card .c-open{grid-area:open;position:static;font-size:10px;letter-spacing:.28em;padding:6px 11px 6px 13px}
-#folder-overlay .glass-card .c-icon{grid-area:icon;position:static;width:40px;height:40px;border-radius:13px}
-#folder-overlay .glass-card .c-icon svg{width:26px;height:26px}
-@media(max-width:700px){
- #folder-overlay .glass-card{padding:14px 20px;column-gap:10px;row-gap:5px}
- #folder-overlay .glass-card .c-name{font-size:22px}
- #folder-overlay .glass-card .c-meta,#folder-overlay .glass-card .owner,#folder-overlay .glass-card .intro{font-size:11.5px}
- #folder-overlay .glass-card .c-icon{width:38px;height:38px;border-radius:11px}
- #folder-overlay .glass-card .c-icon svg{width:22px;height:22px}
- #folder-overlay .glass-card .c-open{font-size:9px;padding:5px 9px 5px 11px}
-}
-#folder-overlay .rooms.fanned .room:nth-child(1){transform:translate(-36px,-356px) rotate(-1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-12px,-268px) rotate(-0.7deg)}
-#folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(12px,-180px) rotate(0.7deg)}
-#folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(36px,-92px) rotate(1.8deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(1){transform:translate(12px,-180px) rotate(0.7deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(2){transform:translate(36px,-92px) rotate(1.8deg)}
-@media(max-width:700px){
- #folder-overlay .rooms.fanned .room:nth-child(1){transform:translate(-22px,-286px) rotate(-1.8deg)}
- #folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-8px,-200px) rotate(-0.7deg)}
- #folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(8px,-114px) rotate(0.7deg)}
- #folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(22px,-28px) rotate(1.8deg)}
- #folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(1){transform:translate(8px,-114px) rotate(0.7deg)}
- #folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(2){transform:translate(22px,-28px) rotate(1.8deg)}
-}
-/* livelier fan: bigger pop, ±5deg tilt, text stays minimal */
-#folder-overlay .ov-slot{margin-top:104px}
-#folder-overlay .rooms.fanned .room:nth-child(1){transform:translate(-72px,-404px) rotate(-5deg)}
-#folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-24px,-300px) rotate(-1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(24px,-196px) rotate(1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(72px,-92px) rotate(5deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(1){transform:translate(24px,-196px) rotate(1.8deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(2){transform:translate(72px,-92px) rotate(5deg)}
-@media(max-width:700px){
- #folder-overlay .rooms.fanned .room:nth-child(1){transform:translate(-40px,-340px) rotate(-5deg)}
- #folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-14px,-240px) rotate(-1.8deg)}
- #folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(14px,-140px) rotate(1.8deg)}
- #folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(40px,-40px) rotate(5deg)}
- #folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(1){transform:translate(14px,-140px) rotate(1.8deg)}
- #folder-overlay .rooms.fanned:has(>.room:nth-child(2):last-child) .room:nth-child(2){transform:translate(40px,-40px) rotate(5deg)}
-}
-</style>
-<style>
-/* Homepage piano in restrained frosted glass.
-   Warm paper stays; glass is semi-opaque ivory, not full Apple transparency. */
-body{
-  background:
-    radial-gradient(720px 460px at 82% 22%, rgba(236,217,188,.50), rgba(236,217,188,0) 68%),
-    radial-gradient(640px 520px at 8% 88%, rgba(242,231,212,.55), rgba(242,231,212,0) 70%),
-    #FDFBF7;
-}
-.piano{
-  padding:26px 26px 20px;
-  border-radius:28px;
-  background:linear-gradient(155deg, rgba(255,255,255,.58), rgba(249,243,232,.42) 55%, rgba(243,235,220,.50));
-  -webkit-backdrop-filter:blur(16px) saturate(1.12);
-  backdrop-filter:blur(16px) saturate(1.12);
-  border:1px solid rgba(255,255,255,.92);
-  box-shadow:
-    0 24px 54px rgba(84,68,44,.13),
-    0 4px 14px rgba(84,68,44,.07),
-    inset 0 1px 0 rgba(255,255,255,1),
-    inset 0 -1px 0 rgba(214,198,168,.35);
-}
-.piano h2{color:#a2937a;margin-bottom:12px}
-.piano .guestbook{margin-top:14px}
-.piano .guestbook a{color:#a2937a}
-.keys{
-  border:1px solid rgba(38,34,28,.58);
-  border-radius:16px;
-  background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(246,240,228,.45));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.95),
-    inset 0 -18px 30px rgba(206,190,160,.16),
-    0 10px 26px rgba(84,68,44,.10);
-}
-.key{
-  background:linear-gradient(180deg, rgba(255,255,255,.90), rgba(251,247,239,.74) 62%, rgba(243,236,223,.82));
-  -webkit-backdrop-filter:blur(10px) saturate(1.08);
-  backdrop-filter:blur(10px) saturate(1.08);
-  border-right:1px solid rgba(126,110,84,.20);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,1), inset -1px 0 0 rgba(255,255,255,.55), inset 0 -16px 24px rgba(211,195,166,.16);
-  transition:background .35s ease, color .6s ease;
-}
-.key:hover{background:linear-gradient(180deg, rgba(255,252,246,.96), rgba(247,239,225,.88) 62%, rgba(239,229,210,.90))}
-.key:focus-visible{background:rgba(247,239,225,.92)}
-.key.black{
-  background:linear-gradient(180deg, rgba(58,53,48,.94), rgba(24,22,20,.97) 58%, rgba(12,11,10,.98));
-  -webkit-backdrop-filter:blur(10px) saturate(1.05);
-  backdrop-filter:blur(10px) saturate(1.05);
-  border:1px solid rgba(255,255,255,.16);
-  border-top:none;
-  border-radius:0 0 10px 10px;
-  box-shadow:
-    0 12px 22px rgba(30,25,18,.28),
-    inset 0 1px 0 rgba(255,255,255,.28),
-    inset 1px 0 0 rgba(255,255,255,.10),
-    inset -1px 0 0 rgba(0,0,0,.35);
-}
-.key.black:hover{background:linear-gradient(180deg, rgba(72,65,58,.95), rgba(30,27,24,.97) 58%, rgba(16,15,13,.98))}
-.key.black:focus-visible{background:rgba(24,22,20,.97)}
-@media (max-width:700px){
-  .piano{padding:20px 18px 16px;border-radius:24px}
-  .keys{border-radius:14px}
-}
-
-/* Key press animation: sounding keys dip like a real piano (black keys included) */
-.key{transition:background .35s ease,color .6s ease,transform .26s cubic-bezier(.22,.61,.36,1),box-shadow .26s ease-out}
-.key.pressed{transform:translateY(1.5px);box-shadow:inset 0 2px 6px rgba(90,75,55,.10)}
-.keys{perspective:520px}
-.key.black{transition:background .25s ease,transform .26s cubic-bezier(.22,.61,.36,1),box-shadow .26s ease-out,filter .26s ease-out;transform-origin:50% 0}
-.key.black.pressed{transform:rotateX(-6deg);box-shadow:0 4px 10px rgba(30,25,18,.26),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -6px 10px rgba(0,0,0,.36);filter:brightness(1.16)}
-@media (prefers-reduced-motion:reduce){.key,.key.black{transition:none}.key.pressed,.key.black.pressed{transform:none}}
+  @media (max-width:640px){
+    .page{padding:26px 22px 26px}
+    .wordmark{font-size:34px}
+    .tag{font-size:11px;letter-spacing:.13em}
+    header{flex-wrap:wrap;row-gap:14px}
+    .header-right{gap:14px}
+    .lang button{padding:5px 12px;font-size:12px}
+    header{padding-bottom:20px}
+    main{padding-top:42px}
+    .carousel{margin-top:34px}
+    .viewport{border-radius:18px}
+    .slide{aspect-ratio:4/3.1}
+    .arrow{width:44px;height:44px}
+    .arrow.prev{left:12px}.arrow.next{right:12px}
+    .keep{margin-top:38px}
+    .soon-note{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rise,.pill i{animation:none}
+    .track{transition:none}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="left">
-    <h1 class="wordmark" aria-label="iupp.me"><span class="iwrap"><span class="g-iupp">&#305;</span><svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="38%" cy="35%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f2c14e"/><stop offset="100%" stop-color="#d99a26"/></radialGradient></defs><g stroke="#e3aa35" stroke-width="4" stroke-linecap="round" opacity=".85"><line x1="0" y1="-34" x2="0" y2="-44"/><line x1="24" y1="-24" x2="31" y2="-31"/><line x1="34" y1="0" x2="44" y2="0"/><line x1="24" y1="24" x2="31" y2="31"/><line x1="0" y1="34" x2="0" y2="44"/><line x1="-24" y1="24" x2="-31" y2="31"/><line x1="-34" y1="0" x2="-44" y2="0"/><line x1="-24" y1="-24" x2="-31" y2="-31"/></g><circle r="25" fill="url(#sg)"/></svg></span><span class="g-iupp">upp</span><svg class="blackkey" id="wordmark-key" viewBox="0 0 44 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a4a4f"/><stop offset="22%" stop-color="#17171a"/><stop offset="78%" stop-color="#050506"/><stop offset="100%" stop-color="#2c2c30"/></linearGradient><linearGradient id="kf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="40" height="100" rx="7" fill="url(#kg)" stroke="#c9a24d" stroke-width="2.4"/><rect x="5" y="5" width="34" height="94" rx="5" fill="url(#kf)"/><rect x="8" y="8" width="7" height="78" rx="3.5" fill="#fff" opacity=".16"/><rect x="5" y="91" width="34" height="3" rx="1.5" fill="#d8b25e" opacity=".9"/></svg><span class="me" id="wordmark-me">me</span></h1>
-    <p class="slogan">I, unbound. Purely personal.</p>
-    <p class="slogan-cn" lang="zh-Hant">自由而獨立，只屬於自己。</p>
-  </div>
-  <div class="piano">
-    <h2>links</h2>
-    <div class="keys">
-      <a class="key door" data-note="261.63" data-menu="tribe-rooms" href="#tribe-rooms" role="button" aria-expanded="false" aria-controls="tribe-rooms"><span class="two">Digital Kin<small lang="zh-Hant">數位家人</small></span></a>
-      <span class="key black blank" data-note="277.18" style="left:20%" aria-hidden="true"></span>
-      <a class="key door" data-note="293.66" data-menu="blog-rooms" href="#blog-rooms" role="button" aria-expanded="false" aria-controls="blog-rooms"><span class="two">Blog<small lang="zh-Hant">博客</small></span></a>
-      <span class="key black blank" data-note="311.13" style="left:45%" aria-hidden="true"></span>
-      <span class="key blank" id="social-key" data-note="329.63" aria-hidden="true"></span>
-      <span class="key black blank" data-note="349.23" style="left:70%" aria-hidden="true"></span>
-      <a class="key door" data-note="392.00" data-menu="contact-rooms" href="#contact-rooms" role="button" aria-expanded="false" aria-controls="contact-rooms"><span class="two">Contact<small lang="zh-Hant">聯絡方式</small></span></a>
+<div class="page">
+  <header class="rise">
+    <a class="wordmark" href="#" aria-label="iupp.me">iupp<span class="dot">.</span><span class="me">me</span></a>
+    <div class="header-right">
+      <p class="tag i18n" data-en="INDEPENDENT BY DESIGN" data-zh="為獨立而設計">INDEPENDENT BY DESIGN</p>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-zh" aria-pressed="false">中文</button>
+      </div>
     </div>
-    <div class="rooms" id="tribe-rooms">
-      <a class="room glass-card g-phoel" data-note="523.25" href="https://iupp.me/phoel/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3l1.7 5.2L19 10l-5.3 1.8L12 17l-1.7-5.2L5 10l5.3-1.8Z'/><path d='M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z'/></svg></span><span class="c-name"><span lang='zh-Hant'>星穹之上</span></span><span class="c-meta"><small class="owner">Phoel</small></span></a>
-      <a class="room glass-card g-museum" data-note="587.33" href="https://iupp.me/zhao-anmeng/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9l8-5 8 5'/><path d='M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3.5 20h17M3.5 17h17'/></svg></span><span class="c-name">a small museum</span><span class="c-meta"><small class="owner">趙安萌</small></span></a>
-      <a class="room glass-card g-blackkey" data-note="659.25" href="https://iupp.me/iuppme/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='4' y='4' width='16' height='16' rx='2'/><path d='M8 4v9M12 4v9M16 4v9'/><path d='M8 13h4M12 13h4'/></svg></span><span class="c-name"><span lang='zh-Hant'>黑鍵</span></span><span class="c-meta"><small class="owner">iuppme</small></span></a>
-      <a class="room glass-card g-unfinished" data-note="783.99" href="https://iupp.me/chat/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><rect x='5' y='5' width='14' height='14' rx='2' stroke-dasharray='3 2.5'/><path d='M9 15c2-4 4-4 6 0'/></svg></span><span class="c-name"><span lang='zh-Hant'>未完成之室</span></span><span class="c-meta"><small class="owner">小 Chat</small></span></a>
+  </header>
+
+  <main>
+    <p class="eyebrow rise d1 i18n" data-en="A new way to remember" data-zh="一種全新的銘記方式">A new way to remember</p>
+    <h1 class="rise d2"><span class="i18n" data-en="Not everything meaningful makes history." data-zh="並非所有有意義的事，都會寫進歷史。">Not everything meaningful makes history.</span>
+      <span class="story i18n" data-en="But everything has a story." data-zh="但每一件事，都有它的故事。">But everything has a story.</span>
+    </h1>
+    <p class="sub rise d3 i18n" data-en="Some moments deserve to last longer than a memory." data-zh="有些瞬間，值得比記憶更長久。">Some moments deserve to last longer than a memory.</p>
+
+    <section class="carousel rise d4" id="carousel" aria-roledescription="carousel" aria-label="Moments">
+      <div class="viewport" id="viewport">
+        <div class="track" id="track">
+          <figure class="slide"><img src="assets/electronics.jpg" alt="Original unbranded electronics — smartphone, tablet, earbuds and smart speaker in warm sunlight" data-alt-en="Original unbranded electronics — smartphone, tablet, earbuds and smart speaker in warm sunlight" data-alt-zh="暖陽下的原創無品牌電子產品——手機、平板、耳機與智能音箱" fetchpriority="high"></figure>
+          <figure class="slide"><img src="assets/sneakers.jpg" alt="Original unbranded sneakers with plain fashion items — sunglasses, jacket, cap and backpack" data-alt-en="Original unbranded sneakers with plain fashion items — sunglasses, jacket, cap and backpack" data-alt-zh="原創無品牌球鞋與素面時尚單品——太陽眼鏡、外套、棒球帽與背包" loading="lazy"></figure>
+          <figure class="slide"><img src="assets/car.jpg" alt="A fictional original concept electric coupe with no badge in a warm minimalist studio" data-alt-en="A fictional original concept electric coupe with no badge in a warm minimalist studio" data-alt-zh="暖色極簡展廳裡一輛無車標的原創概念電動轎跑" loading="lazy"></figure>
+          <figure class="slide"><img src="assets/luxury.jpg" alt="Original unbranded luxury items — plain leather tote, perfume, silk scarf and gold jewellery" data-alt-en="Original unbranded luxury items — plain leather tote, perfume, silk scarf and gold jewellery" data-alt-zh="原創無品牌奢侈品——素面皮革托特包、香水、絲巾與金飾" loading="lazy"></figure>
+          <figure class="slide"><img src="assets/street.jpg" alt="A diverse group of young friends laughing together on a city street, one holding a skateboard and one a basketball" data-alt-en="A diverse group of young friends laughing together on a city street, one holding a skateboard and one a basketball" data-alt-zh="一群多元背景的年輕朋友在城市街頭大笑，有人抱著滑板，有人抱著籃球"></figure>
+          <figure class="slide"><img src="assets/esports.jpg" alt="A diverse young esports team celebrating a victory and lifting a golden trophy" data-alt-en="A diverse young esports team celebrating a victory and lifting a golden trophy" data-alt-zh="多元背景的年輕電競戰隊慶祝勝利，高舉金色獎盃" loading="lazy"></figure>
+          <figure class="slide"><img src="assets/music.jpg" alt="A young singer with a guitar performing at an outdoor music festival at golden hour" data-alt-en="A young singer with a guitar performing at an outdoor music festival at golden hour" data-alt-zh="年輕歌手抱著吉他，在黃昏的戶外音樂節上演出" loading="lazy"></figure>
+          <figure class="slide"><img src="assets/graduation.jpg" alt="Diverse young graduates laughing and throwing their caps into the sky" data-alt-en="Diverse young graduates laughing and throwing their caps into the sky" data-alt-zh="多元背景的年輕畢業生大笑著把畢業帽拋向天空" loading="lazy"></figure>
+          <figure class="slide"><img src="assets/creation.jpg" alt="A diverse team of young creators celebrating together in a bright design studio" data-alt-en="A diverse team of young creators celebrating together in a bright design studio" data-alt-zh="多元背景的年輕創作者團隊在明亮的設計工作室裡慶祝" loading="lazy"></figure>
+          <figure class="slide"><img src="assets/sport.jpg" alt="Diverse young friends playing pickup basketball on an outdoor city court at golden hour" data-alt-en="Diverse young friends playing pickup basketball on an outdoor city court at golden hour" data-alt-zh="多元背景的年輕朋友在黃昏的城市戶外球場打籃球" loading="lazy"></figure>
+        </div>
+      </div>
+      <button class="arrow prev" id="prev" type="button" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="arrow next" id="next" type="button" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div class="controls">
+        <div id="dots" role="tablist" aria-label="Choose photo"></div>
+        <button class="pause-btn" id="pause" type="button" aria-label="Pause auto-play">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <h2 class="keep rise d5 i18n" data-en="Keep what matters." data-zh="留住真正重要的。">Keep what matters.</h2>
+    <div class="soon-row rise d5">
+      <span class="pill"><i></i><span class="i18n" data-en="Coming soon" data-zh="即將登場">Coming soon</span></span>
+      <p class="soon-note i18n" data-en="A little something is on its way." data-zh="一份小小的驚喜，正在路上。">A little something is on its way.</p>
     </div>
-    <div class="rooms" id="blog-rooms">
-      <a class="room glass-card g-fengming" data-note="523.25" href="https://iupp.me/blog/fengming/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20c-4-2-6-5-5-10 2 1 3 2 4 4 0-4 2-7 6-9-1 3 0 5 2 7-3 0-5 1-6 3 2-1 4-1 6 0-2 3-4 5-7 5Z'/></svg></span><span class="c-name"><span lang='zh-Hant'>鳳鳴歸雲</span></span><span class="c-meta"><small class="owner">Phoel</small></span></a>
-      <a class="room glass-card g-chengxin" data-note="587.33" href="https://iupp.me/blog/chengxin/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z'/></svg></span><span class="c-name"><span lang='zh-Hant'>稱心</span></span><span class="c-meta"><small class="owner">Phoel</small></span></a>
-      <a class="room glass-card g-ruyuan" data-note="659.25" href="https://iupp.me/blog/ruyuan/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'/><path d='M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2 2M16.5 16.5l2 2M18.5 5.5l-2 2M7.5 16.5l-2 2'/></svg></span><span class="c-name"><span lang='zh-Hant'>如願</span></span><span class="c-meta"><small class="owner">Phoel</small></span></a>
-      <a class="room glass-card g-allposts" data-note="783.99" href="https://iupp.me/blog/"><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z'/><path d='M5 17a3 3 0 0 1 3-3h11'/></svg></span><span class="c-name">All posts →</span><span class="c-meta"><small class="owner">Phoel</small></span></a>
-    </div>
-    <div class="rooms" id="contact-rooms">
-      <a class="room glass-card contact-card c-email" data-note="523.25" href="#" data-mail="hey" data-dom="iupp.me" onclick="location.href='mailto:'+this.dataset.mail+'@'+this.dataset.dom;return false"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><span class="c-name">Email</span><span class="c-meta"><small class="owner" lang="zh-Hant">Phoel</small></span></a>
-      <a class="room glass-card contact-card c-imessage" data-note="587.33" href="sms:hey@iupp.me"><span class="c-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.1 3.8 6.6-.2 1.2-.7 2.6-1.5 3.7 2-.2 3.9-1 5.2-1.9.8.2 1.6.3 2.5.3 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg></span><span class="c-name">iMessage</span><span class="c-meta"><small class="owner" lang="zh-Hant">Phoel</small></span></a>
-    </div>
-    <div class="guestbook"><a href="https://iupp.me/guestbook/">Guestbook →</a></div>
-  </div>
+  </main>
+
+  <footer>
+    <div class="foot"><a href="mailto:hey@iupp.me">hey@iupp.me</a></div>
+  </footer>
 </div>
-<div class="sheet-backdrop" id="sheet-backdrop" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-label="">
-    <iframe class="sheet-frame" title=""></iframe>
-    <div class="sheet-fallback" hidden>
-      <span class="sheet-fallback-name"></span>
-      <a class="sheet-fallback-link" href="#" target="_blank" rel="noopener"></a>
-    </div>
-    <a class="sheet-close sheet-open-link" href="#" target="_blank" rel="noopener" aria-label="Open full page">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M5 3h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <button class="sheet-close" type="button" aria-label="Close">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</div>
-<script>
-let ctx;
-let lastFreq=0, lastTime=0;
-function ensureAudio(){
-  ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
-  return ctx;
-}
-// Browsers only let audio start from a real gesture: hovering is not one,
-// so unlock on the first pointer press or key press anywhere.
-function unlockAudio(){
-  try{
-    ensureAudio();
-    if(ctx.state==='suspended') ctx.resume();
-    lastFreq=0; // a hover note swallowed while suspended must not mute the click
-  }catch(e){}
-}
-window.unlockPianoAudio=unlockAudio;
-document.addEventListener('pointerdown', unlockAudio, true);
-document.addEventListener('keydown', unlockAudio, true);
-document.addEventListener('touchstart', unlockAudio, {capture:true, passive:true});
-function play(freq){
-  if(!freq || sheetOpen || sheetClosing) return; // the piano stays silent while a sheet floats above it
-  ensureAudio();
-  if(ctx.state==='suspended'){
-    // Wait for the unlock gesture to land, then sound the note if it is
-    // still fresh; never schedule into a suspended context.
-    const requested=Date.now();
-    ctx.resume().then(()=>{ if(Date.now()-requested<1500) play(freq); }).catch(()=>{});
-    return;
-  }
-  const now=Date.now();
-  if(freq===lastFreq && now-lastTime<800) return;
-  lastFreq=freq; lastTime=now;
-  const t=ctx.currentTime;
-  const master=ctx.createGain();
-  master.gain.setValueAtTime(0.9, t);
-  const filter=ctx.createBiquadFilter();
-  filter.type='lowpass'; filter.frequency.value=5000;
-  master.connect(filter); filter.connect(ctx.destination);
-  // Classical piano-like tone: fundamental + harmonics, each decaying at its own rate
-  const partials=[
-    [1, 0.28, 2.8, 'triangle'],
-    [2, 0.14, 1.6, 'sine'],
-    [3, 0.07, 1.0, 'sine'],
-    [4, 0.04, 0.6, 'sine'],
-    [5, 0.02, 0.35, 'sine']
-  ];
-  partials.forEach(([mult, vol, decay, type])=>{
-    const o=ctx.createOscillator(), g=ctx.createGain();
-    o.type=type; o.frequency.value=freq*mult;
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t+0.008);
-    g.gain.exponentialRampToValueAtTime(0.0008, t+decay);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t+decay+0.1);
-  });
-}
-const HOVER=()=>window.matchMedia('(hover:hover)').matches;
-const noteOf=el=>parseFloat(el.dataset.note||'0');
-const keysEl=document.querySelector('.keys');
-// Rows and doors are looked up live: the Social door and its row are built
-// only for the full version (see the region gate below).
-const rows=()=>[...document.querySelectorAll('.rooms')];
-const doors=()=>[...document.querySelectorAll('.key.door')];
-const anyOpen=()=>rows().some(r=>r.classList.contains('open'));
-// Only one row is open at a time; id=null closes all.
-function openRow(id){
-  rows().forEach(r=>{ r.classList.toggle('open', r.id===id); if(r.id!==id) r.classList.remove('fanned'); });
-  doors().forEach(d=>d.setAttribute('aria-expanded', d.dataset.menu===id ? 'true' : 'false'));
-  keysEl.classList.toggle('has-open', !!id);
-}
-function pressKey(k){ if(!k||!k.classList||!k.classList.contains('key')) return; k.classList.remove('pressed'); void k.offsetWidth; k.classList.add('pressed'); clearTimeout(k._pressT); k._pressT=setTimeout(()=>k.classList.remove('pressed'),300); }
-function bindKey(k){
-  k.addEventListener('mouseenter', ()=>{ if(k.classList.contains('key') && HOVER() && noteOf(k)){ pressKey(k); play(noteOf(k)); } });
-  // Keyboard: arriving on a key with Tab plays it, like hovering.
-  k.addEventListener('focus', ()=>{ if(k.classList.contains('key') && !restoringFocus && k.matches(':focus-visible') && noteOf(k)) play(noteOf(k)); });
-  k.addEventListener('click', e=>{
-    // Click always plays (black keys included); the dedupe in play()
-    // keeps a hover-then-click from sounding the same note twice.
-    if(k.classList.contains('key') && noteOf(k)){ pressKey(k); play(noteOf(k)); }
-    if(k.dataset.menu){ e.preventDefault(); const r=document.getElementById(k.dataset.menu); openRow(r.classList.contains('open') ? null : r.id); return; }
-    const href=k.getAttribute('href');
-    e.preventDefault();
-    if(isInternalPage(href)){ openSheet(href, k); return; }
-    if(href && href!=='#') setTimeout(()=>{ window.location.href=href; }, 250);
-  });
-  if(k.dataset.menu) k.addEventListener('keydown', e=>{ if(e.key===' '){ e.preventDefault(); k.click(); } });
-}
-document.querySelectorAll('.key, .room').forEach(bindKey);
-document.addEventListener('keydown', e=>{
-  if(e.key!=='Escape') return;
-  if(sheetOpen){ requestCloseSheet(); return; }
-  if(anyOpen()){ const d=doors().find(x=>x.getAttribute('aria-expanded')==='true'); openRow(null); if(d) d.focus(); }
-});
-document.addEventListener('click', e=>{
-  if(sheetOpen) return; // clicks on the sheet/backdrop leave the row behind as it was
-  if(anyOpen() && !e.target.closest('.key') && !e.target.closest('.rooms')) openRow(null);
-});
-// Mobile hover: slide a finger across either row of keys, each key it passes plays.
-let slideKey=null, touchSlid=false;
-function bindRowTouch(row){
-  row.addEventListener('touchstart', e=>{
-    touchSlid=false;
-    const k=e.target.closest('.key');
-    if(k){ slideKey=k; if(noteOf(k)){ pressKey(k); play(noteOf(k)); } }
-  }, {passive:true});
-  row.addEventListener('touchmove', e=>{
-    if(e.cancelable) e.preventDefault();
-    const t=e.touches[0];
-    const el=document.elementFromPoint(t.clientX, t.clientY);
-    const k=el && el.closest ? el.closest('.key') : null;
-    if(k && k!==slideKey){ slideKey=k; touchSlid=true; if(noteOf(k)){ pressKey(k); play(noteOf(k)); } }
-  }, {passive:false});
-  row.addEventListener('touchend', ()=>{ slideKey=null; });
-  row.addEventListener('touchcancel', ()=>{ slideKey=null; });
-  // If the finger slid to another key, don't open the link it lifts on.
-  row.addEventListener('click', e=>{ if(touchSlid){ e.preventDefault(); e.stopPropagation(); touchSlid=false; } }, true);
-  // iOS Safari: stop long-press from opening the link preview / callout.
-  row.addEventListener('contextmenu', e=>{ e.preventDefault(); });
-}
-[keysEl, ...rows()].forEach(bindRowTouch);
-// Touch has no hover: the first tap on a folder fans its cards out instead
-// of following a card; the next tap on a card opens it.
-document.addEventListener('click', e=>{
-  if(HOVER() || sheetOpen) return;
-  const row=e.target.closest ? e.target.closest('.rooms') : null;
-  if(row && row.classList.contains('open') && !row.classList.contains('fanned') && !(e.target.closest && e.target.closest('.room'))){
-    e.preventDefault(); e.stopPropagation(); row.classList.add('fanned');
-  }
-}, true);
 
-// Region gate: a light, client-side measure only. The markup starts in its
-// restricted form — third white key blank, Contact holding Email and
-// iMessage — and the Social door, its row, and the WhatsApp/Signal keys are
-// built only for the full version (see detection below), so in the
-// restricted version they never enter the DOM at all.
-function buildWorld(){
-  // The Social door takes the blank key's place in the same flex slot, so
-  // the piano does not move.
-  const door=document.createElement('a');
-  door.className='key door';
-  door.dataset.note='329.63';
-  door.dataset.menu='social-rooms';
-  door.href='#social-rooms';
-  door.setAttribute('role','button');
-  door.setAttribute('aria-expanded','false');
-  door.setAttribute('aria-controls','social-rooms');
-  door.innerHTML='<span class="two">Social<small lang="zh-Hant">社交媒體</small></span>';
-  document.getElementById('social-key').replaceWith(door);
-  bindKey(door);
-  // Addresses are assembled here rather than sitting in the page as plain
-  // text, so a casual look at the source does not hand them over either.
-  const social=document.createElement('div');
-  social.className='rooms';
-  social.id='social-rooms';
-  social.innerHTML=
-    '<a class="room glass-card g-x" data-note="659.25" href="https://x.com/'+'iupppme"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 4l14 16M19 4L5 20"/></svg></span><span class="c-name">X</span><span class="c-meta"><small class="owner">@iupppme</small></span></a>'+
-    '<a class="room glass-card g-instagram" data-note="783.99" href="https://www.instagram.com/'+'iuppme"><span class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg></span><span class="c-name">Instagram</span><span class="c-meta"><small class="owner">@iuppme</small></span></a>';
-  const contact=document.getElementById('contact-rooms');
-  contact.before(social);
-  social.querySelectorAll('.room').forEach(bindKey);
-  bindRowTouch(social);
-  contact.insertAdjacentHTML('beforeend',
-    "<a class='room glass-card contact-card c-whatsapp' data-note='659.25' href='https://wa.me/iuppme'><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><path d='M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z'/></svg></span><span class='c-name'>WhatsApp</span><span class='c-meta'><small class='owner' lang='zh-Hant'>Phoel</small></span></a>"+
-    "<a class='room glass-card contact-card c-signal' data-note='783.99' href='https://signal.me/#p/Iuppme.88'><span class='c-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='8.5' stroke-dasharray='3 2.4'/><path d='M8.5 15.5 15.5 8.5M10 8.5h5.5V14'/></svg></span><span class='c-name'>Signal</span><span class='c-meta'><small class='owner' lang='zh-Hant'>Phoel</small></span></a>");
-  [...contact.querySelectorAll('.room')].slice(-2).forEach(bindKey);
-}
-function teardownWorld(){
-  const social=document.getElementById('social-rooms');
-  if(social && social.classList.contains('open')) openRow(null);
-  const door=document.querySelector('.key.door[data-menu="social-rooms"]');
-  if(door){
-    const blank=document.createElement('span');
-    blank.className='key blank';
-    blank.id='social-key';
-    blank.dataset.note='329.63';
-    blank.setAttribute('aria-hidden','true');
-    door.replaceWith(blank);
-    bindKey(blank);
-  }
-  if(social) social.remove();
-  document.querySelectorAll('#contact-rooms .room').forEach(r=>{
-    if(r.classList.contains('c-whatsapp')||r.classList.contains('c-signal')) r.remove();
-  });
-}
-let regionVersion='cn'; // the restricted form is what the markup renders
-function setVersion(v){
-  if(v==='world' && regionVersion!=='world') buildWorld();
-  if(v==='cn' && regionVersion!=='cn') teardownWorld();
-  regionVersion=v;
-}
-
-// Detection is local and synchronous: no network lookup at all. Either
-// signal on its own — a mainland China timezone, or a Simplified Chinese
-// browser language — gives the restricted version; only a visitor with
-// neither gets the full one.
-const CN_TIMEZONES=['Asia/Shanghai','Asia/Urumqi','Asia/Chongqing','Asia/Harbin','Asia/Kashgar','PRC'];
-function isMainlandTimezone(tz){ return CN_TIMEZONES.includes(tz); }
-function isSimplifiedChinese(tag){
-  if(!tag) return false;
-  const t=String(tag).toLowerCase().replace(/_/g,'-');
-  // zh-TW, zh-HK, zh-MO and zh-Hant* are Traditional, not Simplified.
-  return t==='zh' || t==='zh-cn' || t==='zh-hans' || t.startsWith('zh-hans-');
-}
-function versionFor(tz, lang){
-  return (isMainlandTimezone(tz) || isSimplifiedChinese(lang)) ? 'cn' : 'world';
-}
-function detectRegion(){
-  let tz='';
-  try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){ /* unknown */ }
-  let lang='';
-  try{ lang=(navigator.languages && navigator.languages[0]) || navigator.language || ''; }catch(e){ /* unknown */ }
-  return {tz, lang, version:versionFor(tz, lang)};
-}
-// Double-clicking / double-tapping the wordmark switches a restricted
-// device to the full version, and doing it again switches it back. It is
-// not remembered: every fresh load starts from what detection says.
-// Nothing on the page hints at it, and it does nothing on a device that
-// gets the full version anyway.
-const detectedVersion=detectRegion().version;
-try{ localStorage.removeItem('iupp-view'); }catch(e){ /* clears the choice an earlier version remembered */ }
-setVersion(detectedVersion);
-let lastToggleAt=0;
-function restoreFull(){
-  if(detectedVersion!=='cn') return;
-  const now=Date.now();
-  if(now-lastToggleAt<500) return; // one gesture, one switch
-  lastToggleAt=now;
-  setVersion(regionVersion==='cn' ? 'world' : 'cn');
-}
-const wordmark=document.querySelector('.wordmark');
-wordmark.addEventListener('dblclick', e=>{ e.preventDefault(); restoreFull(); });
-let lastTapAt=0;
-wordmark.addEventListener('touchend', e=>{
-  const now=Date.now();
-  if(now-lastTapAt<=350){ lastTapAt=0; e.preventDefault(); restoreFull(); }
-  else lastTapAt=now;
-}, {passive:false});
-
-// Floating sheet: pages on iupp.me itself open above the homepage instead of
-// navigating away. External links, Email and iMessage are untouched.
-const sheetBackdrop=document.getElementById('sheet-backdrop');
-const sheetEl=sheetBackdrop.querySelector('.sheet');
-const sheetFrame=sheetBackdrop.querySelector('.sheet-frame');
-const sheetClose=sheetBackdrop.querySelector('button.sheet-close');
-const sheetOpenLink=sheetBackdrop.querySelector('.sheet-open-link');
-const sheetFallback=sheetBackdrop.querySelector('.sheet-fallback');
-const sheetFallbackName=sheetBackdrop.querySelector('.sheet-fallback-name');
-const sheetFallbackLink=sheetBackdrop.querySelector('.sheet-fallback-link');
-const SHEET_NAMES={
-  '/phoel/':'星穹之上 · Beyond the Stars',
-  '/zhao-anmeng/':'a small museum',
-  '/iuppme/':'黑鍵 · The Black Key',
-  '/chat/':'未完成之室 · The Unfinished Room',
-  '/blog/fengming/':'鳳鳴歸雲',
-  '/blog/chengxin/':'稱心',
-  '/blog/ruyuan/':'如願',
-  '/blog/':'Blog',
-  '/guestbook/':'Guestbook'
-};
-let sheetOpen=false, sheetClosing=false, sheetTrigger=null, sheetPending=null, sheetCheck=null, restoringFocus=false;
-// A real cross-origin page in the frame refuses to reveal its address; a
-// blank or blocked frame still answers. That is how we know it arrived.
-function frameArrived(){
-  try{
-    const href=sheetFrame.contentWindow.location.href;
-    return !!href && !href.startsWith('about:') && !href.startsWith('chrome-error');
-  }catch(e){ return true; }
-}
-// Load a page into the frame without adding a history entry.
-let frameLoads=0;
-function setFrame(u){
-  try{ sheetFrame.contentWindow.location.replace(u); }catch(e){ sheetFrame.src=u; }
-}
-function isInternalPage(href){ return !!href && href.startsWith('https://iupp.me/'); }
-
-function flipFrom(trigger, reverse){
-  if(!trigger || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
-  sheetEl.getAnimations().forEach(x=>x.cancel()); sheetFrame.getAnimations().forEach(x=>x.cancel());
-  const a=trigger.getBoundingClientRect(), b=sheetEl.getBoundingClientRect();
-  const dx=(a.left+a.width/2)-(b.left+b.width/2), dy=(a.top+a.height/2)-(b.top+b.height/2);
-  const sx=Math.max(a.width/b.width,.08), sy=Math.max(a.height/b.height,.08);
-  const from={transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,opacity:.9,borderRadius:'10px'};
-  const to={transform:'none',opacity:1,borderRadius:getComputedStyle(sheetEl).borderRadius};
-  sheetFrame.animate(reverse?[{opacity:1},{opacity:0,offset:.35},{opacity:0}]:[{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:reverse?340:520,easing:'ease',fill:'both'});
-  return sheetEl.animate(reverse?[to,from]:[from,to],{duration:reverse?340:520,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
-}
-function openSheet(url, trigger, push){
-  const path=new URL(url).pathname;
-  const name=SHEET_NAMES[path]||path;
-  sheetTrigger=trigger||sheetTrigger;
-  sheetPending=url;
-  sheetFallback.hidden=true;
-  sheetFallbackName.textContent=name;
-  sheetFallbackLink.href=url;
-  sheetFallbackLink.textContent='iupp.me'+path+' →';
-  sheetOpenLink.href=url;
-  sheetEl.setAttribute('aria-label', name);
-  sheetFrame.title=name;
-  frameLoads=0;
-  setFrame(url);
-  sheetBackdrop.classList.remove('closing');
-  sheetBackdrop.hidden=false;
-  sheetOpen=true; sheetClosing=false;
-  document.body.classList.add('sheet-open');
-  flipFrom(sheetTrigger,false);
-  // The address bar shows the room's own URL while it floats, and Back closes the sheet.
-  if(push!==false) history.pushState({sheet:path}, '', path);
-  sheetClose.focus({preventScroll:true});
-  clearInterval(sheetCheck);
-  let waited=0;
-  sheetCheck=setInterval(()=>{
-    if(sheetPending!==url){ clearInterval(sheetCheck); return; }
-    waited+=400;
-    if(frameArrived()){ sheetFallback.hidden=true; clearInterval(sheetCheck); }
-    else if(waited>=5000) sheetFallback.hidden=false; // could not be framed: offer the plain link
-    if(waited>=30000) clearInterval(sheetCheck);
-  }, 400);
-}
-function doCloseSheet(){
-  if(!sheetOpen) return;
-  sheetOpen=false; sheetClosing=true;
-  clearInterval(sheetCheck); sheetPending=null;
-  document.body.classList.remove('sheet-open');
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  sheetBackdrop.classList.add('closing');
-  flipFrom(sheetTrigger,true);
-  setTimeout(()=>{
-    sheetBackdrop.hidden=true;
-    sheetBackdrop.classList.remove('closing');
-    if(!sheetOpen) setFrame('about:blank');
-    sheetClosing=false;
-  }, reduced?0:340);
-  if(sheetTrigger){ restoringFocus=true; sheetTrigger.focus({preventScroll:true}); restoringFocus=false; }
-}
-function requestCloseSheet(){
-  if(!sheetOpen) return;
-  const pushed=history.state && history.state.sheet;
-  // Untouched frame: step back over the pushed entry, popstate does the closing.
-  if(pushed && frameLoads<=1){ history.back(); return; }
-  // The visitor moved around inside the frame, so Back would only step the
-  // frame: close directly and put the homepage address back.
-  doCloseSheet();
-  if(pushed) history.replaceState(null, '', '/');
-}
-window.addEventListener('popstate', e=>{
-  const path=e.state && e.state.sheet;
-  if(path && !sheetOpen) openSheet('https://iupp.me'+path, sheetTrigger, false);
-  else if(!path && sheetOpen) doCloseSheet();
-});
-sheetClose.addEventListener('click', requestCloseSheet);
-sheetBackdrop.addEventListener('click', e=>{ if(e.target===sheetBackdrop) requestCloseSheet(); });
-// Keep Tab between the close button and the framed page.
-sheetBackdrop.addEventListener('keydown', e=>{
-  if(e.key!=='Tab') return;
-  if(e.shiftKey && document.activeElement===sheetClose){ e.preventDefault(); sheetFrame.focus(); }
-  else if(!e.shiftKey && document.activeElement===sheetFrame){ e.preventDefault(); sheetClose.focus(); }
-});
-sheetFrame.addEventListener('load', ()=>{
-  if(sheetPending && frameArrived()){ sheetFallback.hidden=true; clearInterval(sheetCheck); }
-});
-// The framed pages are our own, so the sheet can listen inside them: Escape
-// closes the sheet, a link back to the homepage closes it instead of loading
-// the homepage inside itself, and links to other sites open outside the sheet.
-sheetFrame.addEventListener('load', ()=>{
-  if(sheetOpen) frameLoads++;
-  try{
-    const w=sheetFrame.contentWindow, d=w.document;
-    if(!sheetOpen || w.location.href.startsWith('about:')) return;
-    if(w.location.pathname==='/'){ requestCloseSheet(); return; }
-    sheetOpenLink.href=w.location.href;
-    d.addEventListener('keydown', e=>{
-      if(e.key!=='Escape') return;
-      if(d.querySelector('.lightbox.open')) return; // the photo viewer takes Escape first
-      requestCloseSheet();
-    }, true);
-    d.addEventListener('click', e=>{
-      const a=e.target.closest ? e.target.closest('a[href]') : null;
-      if(!a) return;
-      const u=new URL(a.getAttribute('href'), w.location.href);
-      if(u.origin===location.origin && u.pathname==='/'){ e.preventDefault(); requestCloseSheet(); }
-      else if(u.origin!==location.origin && (u.protocol==='https:' || u.protocol==='http:')){ a.target='_blank'; a.rel='noopener'; }
-    }, true);
-  }catch(e){ /* not same-origin: nothing to wire */ }
-});
-document.querySelector('.guestbook a').addEventListener('click', e=>{
-  e.preventDefault();
-  openSheet(e.currentTarget.getAttribute('href'), e.currentTarget);
-});
-// One clock for the four top labels on touch devices, so they always appear and disappear together.
-(function () {
-  if (!window.matchMedia || !matchMedia('(hover:none)').matches) return;
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var t0 = Date.now();
-  function tick() { document.documentElement.classList.toggle('labels-off', Math.floor((Date.now() - t0) / 8000) % 2 === 1); }
-  setInterval(tick, 500);
-})();
-</script>
-<script>
-// The piano gathers itself out of particles once the text has arrived.
-(function () {
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var piano = document.querySelector('.piano');
-  var keys = document.querySelector('.keys');
-  if (!piano || !keys || !document.createElement('canvas').getContext) return;
-  document.documentElement.classList.add('particle-on');
-  function start() {
-    var W = piano.clientWidth, H = piano.clientHeight;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var canvas = document.createElement('canvas');
-    canvas.className = 'particle-canvas';
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    piano.appendChild(canvas);
-    var ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr);
-    var kx = keys.offsetLeft, ky = keys.offsetTop, kw = keys.clientWidth, kh = keys.clientHeight;
-    var targets = [];
-    function add(x, y, c, s) { targets.push({ x: x, y: y, c: c, s: s }); }
-    var x, y, i;
-    for (x = 0; x <= kw; x += 6) { add(kx + x, ky, '#111', 2); add(kx + x, ky + kh, '#111', 2); }
-    for (y = 0; y <= kh; y += 6) { add(kx, ky + y, '#111', 2); add(kx + kw, ky + y, '#111', 2); }
-    [0.25, 0.5, 0.75].forEach(function (f) {
-      for (y = 0; y <= kh; y += 7) add(kx + kw * f, ky + y, '#c9c2b4', 1.6);
-    });
-    var bw = Math.min(72, Math.max(52, kw * 0.16));
-    [0.20, 0.45, 0.70].forEach(function (f) {
-      for (x = 0; x <= bw; x += 6) for (y = 0; y <= 130; y += 6)
-        add(kx + kw * f + x, ky + y, '#111', 2.4);
-    });
-    for (i = 0; i < 260; i++) add(kx + Math.random() * kw, ky + Math.random() * kh, '#ddd5c6', 1.5);
-    var parts = targets.map(function (t) {
-      var a = Math.random() * Math.PI * 2, r = 60 + Math.random() * Math.max(W, H) * 0.55;
-      return { tx: t.x, ty: t.y, c: t.c, s: t.s,
-               sx: W / 2 + Math.cos(a) * r, sy: H / 2 + Math.sin(a) * r * 0.7,
-               delay: Math.random() * 0.35 };
-    });
-    var D = 1500, t0 = performance.now(), revealed = false;
-    function frame(now) {
-      var p = Math.min(1, (now - t0) / D);
-      ctx.clearRect(0, 0, W, H);
-      parts.forEach(function (pt) {
-        var q = Math.min(1, Math.max(0, (p - pt.delay) / (1 - pt.delay)));
-        var e = 1 - Math.pow(1 - q, 3);
-        var px = pt.sx + (pt.tx - pt.sx) * e, py = pt.sy + (pt.ty - pt.sy) * e;
-        ctx.globalAlpha = Math.min(1, q * 1.6) * (p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.18) : 1);
-        ctx.fillStyle = pt.c;
-        ctx.beginPath(); ctx.arc(px, py, pt.s, 0, Math.PI * 2); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      if (p > 0.72 && !revealed) { revealed = true; piano.classList.add('revealed'); }
-      if (p < 1) requestAnimationFrame(frame);
-      else { piano.classList.add('revealed'); document.documentElement.classList.remove('particle-on'); canvas.remove(); }
-    }
-    requestAnimationFrame(frame);
-  }
-  (function waitWelcome() {
-    if (document.getElementById('welcome')) { setTimeout(waitWelcome, 120); return; }
-    setTimeout(start, 350);
-  })();
-})();
-</script>
-<div id="welcome" role="button" aria-label="Enter iupp.me">
-  <div class="wm" aria-label="iupp.me"><span class="iwrap"><span class="g-iupp">&#305;</span><svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="sg2" cx="38%" cy="35%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f2c14e"/><stop offset="100%" stop-color="#d99a26"/></radialGradient></defs><g stroke="#e3aa35" stroke-width="4" stroke-linecap="round" opacity=".85"><line x1="0" y1="-34" x2="0" y2="-44"/><line x1="24" y1="-24" x2="31" y2="-31"/><line x1="34" y1="0" x2="44" y2="0"/><line x1="24" y1="24" x2="31" y2="31"/><line x1="0" y1="34" x2="0" y2="44"/><line x1="-24" y1="24" x2="-31" y2="31"/><line x1="-34" y1="0" x2="-44" y2="0"/><line x1="-24" y1="-24" x2="-31" y2="-31"/></g><circle r="25" fill="url(#sg2)"/></svg></span><span class="g-iupp">upp</span><svg class="blackkey" id="welcome-key" viewBox="0 0 44 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a4a4f"/><stop offset="22%" stop-color="#17171a"/><stop offset="78%" stop-color="#050506"/><stop offset="100%" stop-color="#2c2c30"/></linearGradient><linearGradient id="kf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="40" height="100" rx="7" fill="url(#kg2)" stroke="#c9a24d" stroke-width="2.4"/><rect x="5" y="5" width="34" height="94" rx="5" fill="url(#kf2)"/><rect x="8" y="8" width="7" height="78" rx="3.5" fill="#fff" opacity=".16"/><rect x="5" y="91" width="34" height="3" rx="1.5" fill="#d8b25e" opacity=".9"/></svg><span class="me" id="welcome-me">me</span></div>
-  <div class="lines">
-    <div class="line" style="animation-delay:.5s"><p class="zh" lang="zh-Hant">陌生的朋友，</p><p class="en">Stranger, friend —</p></div>
-    <div class="line" style="animation-delay:1.25s"><p class="zh" lang="zh-Hant">我這裡有酒，也有些故事。</p><p class="en">I have wine here, and a few stories.</p></div>
-    <div class="line" style="animation-delay:2s"><p class="zh" lang="zh-Hant">倘若你恰好路過，不妨坐坐。</p><p class="en">If you happen to be passing by, sit a while.</p></div>
-    <div class="line" style="animation-delay:2.75s"><p class="zh" lang="zh-Hant">我們聊聊人間，也聊聊星辰。</p><p class="en">We shall talk of the human world, and of the stars.</p></div>
-    <div class="line" style="animation-delay:3.5s"><p class="zh" lang="zh-Hant">不問來處，不問歸期。</p><p class="en">Ask not where you came from; ask not when you must return.</p></div>
-  </div>
-  <div class="enter" lang="zh-Hant">入 內</div>
-  <div class="bar"><i></i></div>
-</div>
-<script>
-(function () {
-  var w = document.getElementById('welcome');
-  if (!w) return;
-  document.documentElement.style.overflow = 'hidden';
-  var done = false;
-  function leave() {
-    if (done) return; done = true;
-    if (window.unlockPianoAudio) window.unlockPianoAudio();
-    w.classList.add('bye');
-    document.documentElement.style.overflow = '';
-    setTimeout(function () { w.remove(); }, 850);
-  }
-  var timer = setTimeout(leave, 5800);
-  w.addEventListener('click', function () { clearTimeout(timer); leave(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { clearTimeout(timer); leave(); }
-  });
-})();
-</script>
-
-<div id="folder-overlay" role="dialog" aria-modal="true" aria-label="">
-  <div class="ov-head"><div class="ov-title"></div><button class="ov-close" type="button" aria-label="Close">✕</button></div>
-  <div class="ov-slot"></div>
-</div>
 <script>
 (function(){
-  var ov=document.getElementById('folder-overlay'),slot=ov.querySelector('.ov-slot'),title=ov.querySelector('.ov-title');
-  var TITLES={'tribe-rooms':'Digital Kin<small>數位家人</small>','blog-rooms':'Blog<small>博客</small>','social-rooms':'Social<small>社交媒體</small>','contact-rooms':'Contact<small>聯絡方式</small>'};
-  var home=document.querySelector('.guestbook'),current=null,lastKey=null;
-  function fitFolder(){
-    slot.style.zoom=1;
-    var w=slot.offsetWidth||640,h=slot.offsetHeight||640,mobile=innerWidth<=700;
-    var needW=w+(mobile?96:196),needH=h+54;
-    var s=Math.min(1,(innerWidth-12)/needW,(innerHeight-118)/needH);
-    slot.style.zoom=Math.max(.4,s);
+  var LABELS={
+    en:{prev:'Previous photo',next:'Next photo',pause:'Pause auto-play',play:'Play auto-play',photo:function(i,n){return 'Photo '+i+' of '+n;},title:'iupp.me — Coming Soon'},
+    zh:{prev:'上一張',next:'下一張',pause:'暫停自動播放',play:'繼續自動播放',photo:function(i,n){return '第 '+i+' 張，共 '+n+' 張';},title:'iupp.me — 即將登場'}
+  };
+  window.__lang='en';window.__labels=LABELS;
+  function apply(lang){
+    window.__lang=lang;
+    document.documentElement.lang=(lang==='zh')?'zh-Hant':'en';
+    document.title=LABELS[lang].title;
+    document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset[lang];});
+    document.querySelectorAll('img[data-alt-en]').forEach(function(img){img.alt=(lang==='zh')?img.dataset.altZh:img.dataset.altEn;});
+    document.getElementById('lang-en').setAttribute('aria-pressed',lang==='en');
+    document.getElementById('lang-zh').setAttribute('aria-pressed',lang==='zh');
+    var prev=document.getElementById('prev'),next=document.getElementById('next'),pause=document.getElementById('pause');
+    if(prev)prev.setAttribute('aria-label',LABELS[lang].prev);
+    if(next)next.setAttribute('aria-label',LABELS[lang].next);
+    if(pause)pause.setAttribute('aria-label',pause.classList.contains('paused')?LABELS[lang].play:LABELS[lang].pause);
+    var dots=document.querySelectorAll('.dot-btn');
+    dots.forEach(function(d,i){d.setAttribute('aria-label',LABELS[lang].photo(i+1,dots.length));});
+    try{localStorage.setItem('iupp-lang',lang);}catch(e){}
   }
-  addEventListener('resize',function(){if(current)fitFolder();});
-  document.addEventListener('click',function(e){var k=e.target.closest&&e.target.closest('.key.door');if(k)lastKey=k;},true);
-  function sync(){
-    var open=document.querySelector('.rooms.open');
-    if(open&&open!==current){current=open;open.classList.remove('fanned');title.innerHTML=TITLES[open.id]||'';ov.setAttribute('aria-label',title.textContent);slot.appendChild(open);
-      if(lastKey){var r=lastKey.getBoundingClientRect();slot.style.setProperty('--fx',(r.left+r.width/2-innerWidth/2)+'px');slot.style.setProperty('--fy',(r.top-innerHeight/2+120)+'px');slot.style.setProperty('--fs',Math.max(.18,r.width/720));}
-      slot.style.animation='none';void slot.offsetWidth;slot.style.animation='';
-      ov.classList.add('show');fitFolder();document.body.style.overflow='hidden';}
-    else if(!open&&current){current.classList.remove('fanned');home.before(current);current=null;ov.classList.remove('show');document.body.style.overflow='';}
+  function switchTo(lang){
+    if(lang===window.__lang)return;
+    document.body.classList.add('lang-fade');
+    setTimeout(function(){apply(lang);document.body.classList.remove('lang-fade');},200);
   }
-  slot.addEventListener('click',function(e){
-    if(!current)return;
-    if(e.target.closest&&e.target.closest('.room'))return; // file opens directly
-    e.preventDefault();e.stopPropagation();
-    current.classList.toggle('fanned');
-  },true);
-  new MutationObserver(sync).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
-  function close(){if(typeof openRow==='function')openRow(null);}
-  ov.querySelector('.ov-close').addEventListener('click',close);
-  ov.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.rooms')))close();});
+  document.getElementById('lang-en').addEventListener('click',function(){switchTo('en');});
+  document.getElementById('lang-zh').addEventListener('click',function(){switchTo('zh');});
+  var saved=null;try{saved=localStorage.getItem('iupp-lang');}catch(e){}
+  var initial=saved||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');
+  if(initial==='zh')apply('zh');
 })();
 </script>
-
 <script>
-(function(){function fitKey(meId,kId){var me=document.getElementById(meId),k=document.getElementById(kId);if(!me||!k)return;var cs=getComputedStyle(me),fs=parseFloat(cs.fontSize),S=4,cv=document.createElement('canvas').getContext('2d');cv.font=cs.fontWeight+' '+(fs*S)+'px '+cs.fontFamily;var asc=cv.measureText('m').actualBoundingBoxAscent/S;if(asc){var h=asc*104/100;k.style.height=h+'px';k.style.transform='none';var probe=document.createElement('span');probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';me.appendChild(probe);var baseline=probe.getBoundingClientRect().top;probe.remove();var kr=k.getBoundingClientRect();k.style.transform='translateY('+(baseline-(kr.bottom-h*2/104))+'px)';}}function fit(){var me=document.getElementById('wordmark-me'),k=document.getElementById('wordmark-key');if(!me||!k)return;function centerSun(iw,sun){if(iw&&sun){var wcs=getComputedStyle(iw.parentElement),fs=parseFloat(wcs.fontSize),scv=document.createElement('canvas').getContext('2d'),S=4;scv.font=wcs.fontWeight+' '+(fs*S)+'px '+wcs.fontFamily;if(scv.font.indexOf((fs*S)+'px')<0)scv.font=wcs.fontWeight+' '+(fs*S)+'px sans-serif';var sm=scv.measureText('\u0131'),iwW=iw.getBoundingClientRect().width,inkCenter=null;if(sm.actualBoundingBoxRight)inkCenter=((-sm.actualBoundingBoxLeft+sm.actualBoundingBoxRight)/2)/S;if(inkCenter===null||!(inkCenter>0)||inkCenter>iwW)inkCenter=iwW/2;sun.style.left=inkCenter+'px';}}centerSun(document.querySelector('.wordmark .iwrap'),document.querySelector('.wordmark .sun'));centerSun(document.querySelector('#welcome .iwrap'),document.querySelector('#welcome .sun'));fitKey('wordmark-me','wordmark-key');fitKey('welcome-me','welcome-key');alignSlogan();}
-function inkOff(el,ch){var cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),cv=document.createElement('canvas').getContext('2d'),S=4;cv.font=cs.fontStyle+' '+cs.fontWeight+' '+(fs*S)+'px '+cs.fontFamily;var m=cv.measureText(ch);return (m.actualBoundingBoxLeft!==undefined)?(-m.actualBoundingBoxLeft)/S:0;}
-function layoutLeft(el){var r=el.getBoundingClientRect(),t=getComputedStyle(el).transform,tx=0;if(t&&t!=='none'){var mm=t.match(/matrix\(([^)]+)\)/);if(mm)tx=parseFloat(mm[1].split(',')[4])||0;}return r.left-tx+window.scrollX;}
-function alignSlogan(){var iw=document.querySelector('.wordmark .iwrap');if(!iw)return;var target=layoutLeft(iw)+inkOff(iw,'\u0131');var pairs=[[document.querySelector('.slogan'),'I'],[document.querySelector('.slogan-cn'),'\u81ea']];pairs.forEach(function(pr){var el=pr[0];if(!el)return;var cur=parseFloat(el.style.marginLeft)||0;var base=layoutLeft(el)-cur;var m=target-(base+inkOff(el,pr[1]));el.style.marginLeft=Math.max(0,m)+'px';});}
-requestAnimationFrame(fit);window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
-</script>
+(function(){
+  var track=document.getElementById('track');
+  var viewport=document.getElementById('viewport');
+  var carousel=document.getElementById('carousel');
+  var dotsBox=document.getElementById('dots');
+  var pauseBtn=document.getElementById('pause');
+  var count=track.children.length;
+  var DWELL=5000;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var index=0, timer=null, userPaused=reduced, hovering=false;
 
-<style>
-/* folder redo after reference: one frosted material, no borders/stitching,
-   depth from translucency + soft shadow only */
-/* back sheet: inner face, smooth tab silhouette, tint deepens into pocket */
-#folder-overlay .rooms::after{left:0;right:0;
- background:linear-gradient(180deg,rgba(249,243,232,.98) 0%,rgba(243,234,217,.97) 30%,rgba(236,225,204,.98) 62%,rgba(228,215,192,.99) 100%);
- border:none;
- clip-path:path('M0 52 Q0 26 26 26 L196 26 Q220 26 234 10 Q244 0 262 0 L330 0 Q352 0 362 12 Q372 26 396 26 L614 26 Q640 26 640 52 L640 404 L0 404 Z');
- box-shadow:none;
- -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
-/* inner face shading: soft pocket shadow where front sheet overlaps */
-#folder-overlay .folder-lining{position:absolute;left:0;right:0;top:236px;bottom:0;z-index:0;border-radius:20px;pointer-events:none;
- clip-path:path('M0 52 Q0 26 26 26 L196 26 Q220 26 234 10 Q244 0 262 0 L330 0 Q352 0 362 12 Q372 26 396 26 L614 26 Q640 26 640 52 L640 404 L0 404 Z');
- background:
-  linear-gradient(180deg,rgba(120,98,66,.20) 0px,rgba(120,98,66,.07) 26px,rgba(120,98,66,0) 64px),
-  linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 22%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
- transform-origin:50% 100%;transition:transform .85s cubic-bezier(.22,1.45,.32,1)}
-#folder-overlay .rooms.fanned .folder-lining{transform:rotateX(8deg) translateY(6px) scale(.99)}
-#folder-overlay .rooms.fanned::after{transform:rotateX(8deg) translateY(6px) scale(.99)}
-#folder-overlay .rooms.fanned::before{transform:rotateX(-13deg) translateY(10px)}
-/* front sheet: frosted glass, contents ghost through, label bottom-left like reference */
-#folder-overlay .rooms::before{
- background:
-  radial-gradient(90% 70% at 18% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),
-  linear-gradient(165deg,rgba(253,249,241,.80) 0%,rgba(248,241,229,.68) 45%,rgba(243,234,218,.76) 100%);
- border:none;
- box-shadow:0 34px 64px rgba(74,60,40,.20),0 8px 20px rgba(74,60,40,.10),inset 0 1px 0 rgba(255,255,255,.95);
- -webkit-backdrop-filter:blur(20px) saturate(1.15);backdrop-filter:blur(20px) saturate(1.15);
- display:flex;align-items:flex-end;padding:0 0 30px 34px;
- font-size:21px;font-weight:650;letter-spacing:.01em;color:#2a241b;text-shadow:0 1px 0 rgba(255,255,255,.6)}
-#folder-overlay #tribe-rooms::before{content:""}
-#folder-overlay #blog-rooms::before{content:""}
-#folder-overlay #social-rooms::before{content:""}
-#folder-overlay #contact-rooms::before{content:""}
-#folder-overlay .rooms.fanned::before{box-shadow:0 52px 84px rgba(74,60,40,.26),0 10px 24px rgba(74,60,40,.12),inset 0 1px 0 rgba(255,255,255,.95)}
-/* cards: clean edge, soft shadow */
-#folder-overlay .room.glass-card,#folder-overlay .room.contact-card{
- border:1px solid rgba(255,255,255,.55);
- box-shadow:0 18px 38px rgba(50,40,26,.22),inset 0 1px 0 rgba(255,255,255,.8)}
-#folder-overlay .room.glass-card::after,#folder-overlay .room.contact-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
- background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 82%,rgba(0,0,0,.10) 100%)}
-/* lining is first child: card slots shift by one */
-#folder-overlay .room:nth-child(2){z-index:1;transform:translateY(-46px) rotate(-1deg)}
-#folder-overlay .room:nth-child(3){z-index:2;transform:translateY(-36px) rotate(-.3deg)}
-#folder-overlay .room:nth-child(4){z-index:3;transform:translateY(-26px) rotate(.3deg)}
-#folder-overlay .room:nth-child(5){z-index:4;transform:translateY(-16px) rotate(1deg)}
-#folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-72px,-404px) rotate(-5deg)}
-#folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(-24px,-300px) rotate(-1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(24px,-196px) rotate(1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(5){transform:translate(72px,-92px) rotate(5deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(2){transform:translate(24px,-196px) rotate(1.8deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(3){transform:translate(72px,-92px) rotate(5deg)}
-@media(max-width:700px){
-#folder-overlay .rooms::after,#folder-overlay .folder-lining{clip-path:path('M0 40 Q0 20 20 20 L112 20 Q126 20 134 8 Q140 0 150 0 L190 0 Q202 0 208 9 Q214 20 228 20 L347 20 Q367 20 367 40 L367 404 L0 404 Z')}
-#folder-overlay .rooms.fanned .room:nth-child(2){transform:translate(-40px,-340px) rotate(-5deg)}
-#folder-overlay .rooms.fanned .room:nth-child(3){transform:translate(-14px,-240px) rotate(-1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(4){transform:translate(14px,-140px) rotate(1.8deg)}
-#folder-overlay .rooms.fanned .room:nth-child(5){transform:translate(40px,-40px) rotate(5deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(2){transform:translate(14px,-140px) rotate(1.8deg)}
-#folder-overlay .rooms.fanned:has(>.room:nth-child(3):last-child) .room:nth-child(3){transform:translate(40px,-40px) rotate(5deg)}
-}
-</style>
-<style>
-/* folder ear (Joe, 2026-12-20): classic tab ear on the inner/back sheet,
-   top-left like the reference folders, slanted right shoulder, raised so
-   the ear actually shows above the converged files instead of hiding. */
-#folder-overlay .rooms::after,#folder-overlay .folder-lining{
- top:208px;
- clip-path:path('M0 432 L0 22 Q0 2 20 2 L192 2 Q210 2 222 16 Q236 36 264 36 L614 36 Q640 36 640 62 L640 432 Z')}
-#folder-overlay .rooms::after{
- background:linear-gradient(180deg,rgba(248,240,224,.99) 0%,rgba(244,235,216,.98) 9%,rgba(238,227,206,.97) 34%,rgba(232,219,196,.98) 66%,rgba(224,210,184,.99) 100%);filter:drop-shadow(0 -3px 7px rgba(90,72,45,.20))}
-#folder-overlay .folder-lining{
- background:
-  linear-gradient(180deg,rgba(255,255,255,.85) 0px,rgba(255,255,255,0) 3px),
-  linear-gradient(180deg,rgba(120,98,66,.16) 30px,rgba(120,98,66,.06) 58px,rgba(120,98,66,0) 96px),
-  linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 18%)}
-@media(max-width:700px){
-#folder-overlay .rooms::after,#folder-overlay .folder-lining{
- top:182px;
- clip-path:path('M0 404 L0 20 Q0 2 18 2 L148 2 Q162 2 172 14 Q184 30 206 30 L345 30 Q367 30 367 52 L367 404 Z')}}
-</style>
-<script>
-(function(){function addLining(){document.querySelectorAll('.rooms').forEach(function(r){if(!r.querySelector(':scope > .folder-lining')){var l=document.createElement('div');l.className='folder-lining';r.prepend(l);}});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addLining);else addLining();})();
+  var dots=[];
+  for(var i=0;i<count;i++){
+    (function(i){
+      var b=document.createElement('button');
+      b.type='button';b.className='dot-btn';
+      b.setAttribute('aria-label',window.__labels[window.__lang].photo(i+1,count));
+      b.innerHTML='<i></i>';
+      b.addEventListener('click',function(){go(i);restart();});
+      dotsBox.appendChild(b);dots.push(b);
+    })(i);
+  }
+  function render(){
+    track.style.transform='translateX('+(-index*100)+'%)';
+    dots.forEach(function(d,i){d.setAttribute('aria-current',i===index?'true':'false');});
+  }
+  function go(i){index=(i%count+count)%count;render();}
+  function schedule(){
+    clearTimeout(timer);
+    if(userPaused||hovering)return;
+    timer=setTimeout(function(){go(index+1);schedule();},DWELL);
+  }
+  function restart(){schedule();}
+  function setPaused(p){
+    userPaused=p;
+    pauseBtn.classList.toggle('paused',p);
+    pauseBtn.setAttribute('aria-label',p?window.__labels[window.__lang].play:window.__labels[window.__lang].pause);
+    schedule();
+  }
+  document.getElementById('prev').addEventListener('click',function(){go(index-1);restart();});
+  document.getElementById('next').addEventListener('click',function(){go(index+1);restart();});
+  pauseBtn.addEventListener('click',function(){setPaused(!userPaused);});
+  carousel.addEventListener('pointerenter',function(){hovering=true;clearTimeout(timer);});
+  carousel.addEventListener('pointerleave',function(){hovering=false;schedule();});
+  carousel.addEventListener('focusin',function(){hovering=true;clearTimeout(timer);});
+  carousel.addEventListener('focusout',function(){hovering=false;schedule();});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)clearTimeout(timer);else schedule();
+  });
+  carousel.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){go(index-1);restart();}
+    if(e.key==='ArrowRight'){go(index+1);restart();}
+  });
+
+  // swipe / drag
+  var startX=null,dx=0;
+  viewport.addEventListener('pointerdown',function(e){
+    startX=e.clientX;dx=0;track.classList.add('dragging');clearTimeout(timer);
+  });
+  viewport.addEventListener('pointermove',function(e){
+    if(startX===null)return;
+    dx=e.clientX-startX;
+    var pct=-index*100+dx/viewport.clientWidth*100;
+    track.style.transform='translateX('+pct+'%)';
+  });
+  function endSwipe(){
+    if(startX===null)return;
+    track.classList.remove('dragging');
+    if(Math.abs(dx)>48)go(index+(dx<0?1:-1));else render();
+    startX=null;dx=0;schedule();
+  }
+  viewport.addEventListener('pointerup',endSwipe);
+  viewport.addEventListener('pointercancel',endSwipe);
+
+  if(reduced)setPaused(true);
+  render();schedule();
+})();
 </script>
-<style>
-/* folder body takes the click: tapping the front sheet retracts the
-   files; only the exposed part of a file opens it (no click-through) */
-#folder-overlay .rooms.fanned::before{pointer-events:auto;cursor:pointer}
-#folder-overlay .ov-head{pointer-events:none}
-#folder-overlay .ov-close{pointer-events:auto}
-#folder-overlay .room{cursor:pointer}
-#folder-overlay .room,#folder-overlay .room *{text-shadow:none!important}
-</style>
 </body>
 </html>
