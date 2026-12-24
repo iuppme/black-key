@@ -33,12 +33,6 @@
   .wordmark .dot{color:var(--orange)}
   .wordmark .me{color:#6e685c;font-weight:560}
 
-  .wordmark{display:flex;align-items:baseline;justify-content:flex-start;font-weight:800;letter-spacing:-.045em;padding-top:.24em}
-  .wordmark .iwrap{position:relative;display:inline-block;letter-spacing:0;margin-right:-.045em}
-  .wordmark .sun{position:absolute;left:50%;top:.02em;transform:translateX(-50%);width:.30em;height:.30em;overflow:visible}
-  .wordmark .blackkey{width:.15em;height:.36em;margin:0 .02em 0 .045em;align-self:flex-end;transform:translateY(-.185em);overflow:visible;filter:drop-shadow(0 .012em .012em rgba(60,45,20,.28))}
-  .wordmark .g-iupp{background:linear-gradient(180deg,#cfcfd6 0%,#8e8e97 9%,#4a4a52 28%,#1d1d21 47%,#34343c 62%,#777781 82%,#3a3a41 94%,#17171a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .010em .010em rgba(40,35,25,.24)) drop-shadow(0 -.004em 0 rgba(255,255,255,.50))}
-  .wordmark .me{font-weight:200;font-size:.68em;letter-spacing:-.02em;background:linear-gradient(180deg,#f4f4f4 0%,#d2d2d2 22%,#a6a6a6 50%,#c9c9c9 74%,#9f9f9f 92%,#b8b8b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .008em .008em rgba(40,35,25,.18)) drop-shadow(0 -.003em 0 rgba(255,255,255,.65))}
 
   .tag{font-size:14px;font-weight:560;letter-spacing:.16em;color:var(--faint);white-space:nowrap}
   .header-right{display:flex;align-items:center;gap:24px;min-height:36px}
@@ -143,7 +137,7 @@
 <body>
 <div class="page">
   <header class="rise">
-    <a class="wordmark" href="#" aria-label="iupp.me"><span class="iwrap"><span class="g-iupp">&#305;</span><svg class="sun" viewBox="-50 -50 100 100" aria-hidden="true"><defs><radialGradient id="sg" cx="38%" cy="35%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#f2c14e"/><stop offset="100%" stop-color="#d99a26"/></radialGradient></defs><g stroke="#e3aa35" stroke-width="4" stroke-linecap="round" opacity=".85"><line x1="0" y1="-34" x2="0" y2="-44"/><line x1="24" y1="-24" x2="31" y2="-31"/><line x1="34" y1="0" x2="44" y2="0"/><line x1="24" y1="24" x2="31" y2="31"/><line x1="0" y1="34" x2="0" y2="44"/><line x1="-24" y1="24" x2="-31" y2="31"/><line x1="-34" y1="0" x2="-44" y2="0"/><line x1="-24" y1="-24" x2="-31" y2="-31"/></g><circle r="25" fill="url(#sg)"/></svg></span><span class="g-iupp">upp</span><svg class="blackkey" id="wordmark-key" viewBox="0 0 44 104" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4a4a4f"/><stop offset="22%" stop-color="#17171a"/><stop offset="78%" stop-color="#050506"/><stop offset="100%" stop-color="#2c2c30"/></linearGradient><linearGradient id="kf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity=".20"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="40" height="100" rx="7" fill="url(#kg)" stroke="#c9a24d" stroke-width="2.4"/><rect x="5" y="5" width="34" height="94" rx="5" fill="url(#kf)"/><rect x="8" y="8" width="7" height="78" rx="3.5" fill="#fff" opacity=".16"/><rect x="5" y="91" width="34" height="3" rx="1.5" fill="#d8b25e" opacity=".9"/></svg><span class="me" id="wordmark-me">me</span></a>
+    <a class="wordmark" href="#" aria-label="iupp.me">iupp<span class="dot">.</span><span class="me">me</span></a>
     <div class="header-right">
       <p class="tag i18n" data-en="INDEPENDENT BY DESIGN" data-zh="為獨立而設計">INDEPENDENT BY DESIGN</p>
       <div class="lang" role="group" aria-label="Language">
@@ -362,10 +356,6 @@
   var mailLink=document.getElementById('mailLink');
   if(mailLink){mailLink.addEventListener('click',function(e){e.preventDefault();location.href=['mai','lto:','hey','@','iupp','.me'].join('');});}
 
-  (function(){function fit(){var me=document.getElementById('wordmark-me'),k=document.getElementById('wordmark-key'),iw=document.querySelector('.wordmark .iwrap'),sun=document.querySelector('.wordmark .sun');
-    if(iw&&sun){var wcs=getComputedStyle(iw.parentElement),fs=parseFloat(wcs.fontSize),cv=document.createElement('canvas').getContext('2d'),S=4;cv.font=wcs.fontWeight+' '+(fs*S)+'px '+wcs.fontFamily;var sm=cv.measureText('\u0131'),iwW=iw.getBoundingClientRect().width,c=null;if(sm.actualBoundingBoxRight)c=((-sm.actualBoundingBoxLeft+sm.actualBoundingBoxRight)/2)/S;if(c===null||!(c>0)||c>iwW)c=iwW/2;sun.style.left=c+'px';}
-    if(me&&k){var cs=getComputedStyle(me),fs2=parseFloat(cs.fontSize),cv2=document.createElement('canvas').getContext('2d'),S2=4;cv2.font=cs.fontWeight+' '+(fs2*S2)+'px '+cs.fontFamily;var asc=cv2.measureText('m').actualBoundingBoxAscent/S2;if(asc){var h=asc*104/100;k.style.height=h+'px';k.style.transform='none';var probe=document.createElement('span');probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';me.appendChild(probe);var baseline=probe.getBoundingClientRect().top;probe.remove();var kr=k.getBoundingClientRect();k.style.transform='translateY('+(baseline-(kr.bottom-h*2/104))+'px)';}}}
-    fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
 </script>
 </body>
 </html>
