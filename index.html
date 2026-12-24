@@ -29,11 +29,11 @@
   .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}.d4{animation-delay:.34s}.d5{animation-delay:.46s}
 
   header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
-  .wordmark{user-select:none;-webkit-user-select:none;touch-action:manipulation;font-size:44px;font-weight:680;letter-spacing:-.035em;line-height:1;color:var(--ink);text-decoration:none}
+  .wordmark{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-size:44px;font-weight:680;letter-spacing:-.035em;line-height:1;color:var(--ink);text-decoration:none}
   .wordmark .dot{color:var(--orange)}
   .wordmark .me{color:#6e685c;font-weight:560}
   .tag{font-size:14px;font-weight:560;letter-spacing:.16em;color:var(--faint);white-space:nowrap}
-  .header-right{display:flex;align-items:center;gap:24px}
+  .header-right{display:flex;align-items:center;gap:24px;min-height:36px}
   .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.4)}
   .lang button{border:0;background:transparent;padding:6px 15px;border-radius:999px;font-family:inherit;font-size:13px;font-weight:620;letter-spacing:.05em;color:var(--muted);cursor:pointer;transition:background .25s,color .25s}
   .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
