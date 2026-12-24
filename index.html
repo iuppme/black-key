@@ -106,7 +106,7 @@
 
   footer{margin-top:auto;padding-top:52px}
   .foot{border-top:1px solid var(--line);padding-top:20px}
-  .foot a{font-size:16px;font-weight:560;color:var(--ink);text-decoration:none}
+  .foot a{display:inline-flex;color:var(--ink);text-decoration:none;padding:6px;margin:-6px}
   .foot a:hover{color:var(--orange)}
 
   @media (max-width:640px){
@@ -190,7 +190,7 @@
   </main>
 
   <footer>
-    <div class="foot"><a href="mailto:hey@iupp.me">hey@iupp.me</a></div>
+    <div class="foot"><a href="#" id="mailLink" aria-label="Email" title="Email"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg></a></div>
   </footer>
 </div>
 
@@ -350,6 +350,9 @@
   if(reduced)setPaused(true);
   render();schedule();
 })();
+
+  var mailLink=document.getElementById('mailLink');
+  if(mailLink){mailLink.addEventListener('click',function(e){e.preventDefault();location.href=['mai','lto:','hey','@','iupp','.me'].join('');});}
 </script>
 </body>
 </html>
