@@ -29,7 +29,7 @@
   .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}.d4{animation-delay:.34s}.d5{animation-delay:.46s}
 
   header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
-  .wordmark{font-size:44px;font-weight:680;letter-spacing:-.035em;line-height:1;color:var(--ink);text-decoration:none}
+  .wordmark{user-select:none;-webkit-user-select:none;touch-action:manipulation;font-size:44px;font-weight:680;letter-spacing:-.035em;line-height:1;color:var(--ink);text-decoration:none}
   .wordmark .dot{color:var(--orange)}
   .wordmark .me{color:#6e685c;font-weight:560}
   .tag{font-size:14px;font-weight:560;letter-spacing:.16em;color:var(--faint);white-space:nowrap}
@@ -222,6 +222,20 @@
     document.body.classList.add('lang-fade');
     setTimeout(function(){apply(lang);document.body.classList.remove('lang-fade');},200);
   }
+  // Private entrance: double-click / double-tap the wordmark.
+  // Address assembled at click time; nothing links here visibly.
+  var mark=document.querySelector('.wordmark'),lastTap=0;
+  function enter(){
+    var host=['inside','hedgers-impasto-0','workers','dev'].join('.');
+    window.location.href='https://'+host+'/';
+  }
+  mark.addEventListener('dblclick',function(e){e.preventDefault();enter();});
+  mark.addEventListener('click',function(e){
+    e.preventDefault();
+    var now=Date.now();
+    if(now-lastTap<450){lastTap=0;enter();}
+    else lastTap=now;
+  });
   document.getElementById('lang-en').addEventListener('click',function(){switchTo('en');});
   document.getElementById('lang-zh').addEventListener('click',function(){switchTo('zh');});
   var saved=null;try{saved=localStorage.getItem('iupp-lang');}catch(e){}
