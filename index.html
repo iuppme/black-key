@@ -142,6 +142,12 @@
   @media (max-width:640px){main{padding-top:34px}header{flex-direction:row;align-items:center}.header-right{width:auto;justify-content:flex-end}.foot-phrase{line-height:1.65}.foot-phrase span{display:block}}
   .zh-br{display:none}
   @media (max-width:640px){html[lang="zh-Hant"] h1{font-size:30px;line-height:1.42}html[lang="zh-Hant"] .zh-br{display:block}}
+  /* fixed hero heights: EN/ZH switch must not move the page */
+  h1{min-height:clamp(228px,28.75vw,368px)}
+  .sub{min-height:clamp(38px,3.4vw,44px)}
+  .keep{min-height:clamp(43px,5vw,62px)}
+  .soon-row{min-height:44px}
+  @media (max-width:640px){h1{min-height:228px}.sub{min-height:54px}.keep{min-height:43px}}
 </style>
 </head>
 <body>
