@@ -140,6 +140,8 @@
   .foot-phrase b{color:var(--orange);font-weight:560}
   main{padding-top:44px} h1{margin-top:0}
   @media (max-width:640px){main{padding-top:34px}header{flex-direction:row;align-items:center}.header-right{width:auto;justify-content:flex-end}.foot-phrase{line-height:1.65}.foot-phrase span{display:block}}
+  .zh-br{display:none}
+  @media (max-width:640px){html[lang="zh-Hant"] h1{font-size:30px;line-height:1.42}html[lang="zh-Hant"] .zh-br{display:block}}
 </style>
 </head>
 <body>
@@ -155,8 +157,8 @@
   </header>
 
   <main>
-    <h1 class="rise d2"><span class="i18n" data-en="Not everything meaningful makes history." data-zh="並非所有有意義的事，都會寫進歷史。">Not everything meaningful makes history.</span>
-      <span class="story i18n" data-en="But everything has a story." data-zh="但每一件事，都有它的故事。">But everything has a story.</span>
+    <h1 class="rise d2"><span class="i18n" data-en="Not everything meaningful makes history." data-zh="並非所有有意義的事，&lt;br class=&quot;zh-br&quot;&gt;都會寫進歷史。">Not everything meaningful makes history.</span>
+      <span class="story i18n" data-en="But everything has a story." data-zh="但每一件事，&lt;br class=&quot;zh-br&quot;&gt;都有它的故事。">But everything has a story.</span>
     </h1>
     <p class="sub rise d3 i18n" data-en="Some moments deserve to last longer than a memory." data-zh="有些瞬間，值得比記憶更長久。">Some moments deserve to last longer than a memory.</p>
 
@@ -213,7 +215,7 @@
     window.__lang=lang;
     document.documentElement.lang=(lang==='zh')?'zh-Hant':'en';
     document.title=LABELS[lang].title;
-    document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=el.dataset[lang];});
+    document.querySelectorAll('[data-en]').forEach(function(el){el.innerHTML=el.dataset[lang];});
     document.querySelectorAll('img[data-alt-en]').forEach(function(img){img.alt=(lang==='zh')?img.dataset.altZh:img.dataset.altEn;});
     document.getElementById('lang-en').setAttribute('aria-pressed',lang==='en');
     document.getElementById('lang-zh').setAttribute('aria-pressed',lang==='zh');
