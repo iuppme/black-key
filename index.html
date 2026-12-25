@@ -245,8 +245,13 @@
   document.getElementById('lang-en').addEventListener('click',function(){switchTo('en');});
   document.getElementById('lang-zh').addEventListener('click',function(){switchTo('zh');});
   var saved=null;try{saved=localStorage.getItem('iupp-lang');}catch(e){}
-  var initial=saved||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');
-  if(initial==='zh')apply('zh');
+  var canSwitch=(-new Date().getTimezoneOffset()===480)&&/^zh-(cn|hans)/i.test(navigator.language||'');
+  if(!canSwitch){
+    var langBox=document.querySelector('.lang');if(langBox)langBox.style.display='none';
+  }else{
+    var initial=saved||'zh';
+    if(initial==='zh')apply('zh');
+  }
 })();
 </script>
 <script>
