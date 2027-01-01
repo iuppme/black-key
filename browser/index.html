@@ -201,7 +201,7 @@
         font-weight: 600;
         padding: 14px 34px;
         min-height: 52px;
-        cursor: pointer;
+        cursor: default;
         text-decoration: none;
         display: inline-flex;
         align-items: center;
@@ -210,8 +210,6 @@
       .dl-btn svg { width: 17px; height: 17px; flex: none; }
       .dl-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
       .dl-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
-      .dl-alt { margin: 8px 0 0; font-size: 13.5px; }
-      .dl-alt a { color: var(--violet); font-weight: 550; text-underline-offset: 3px; }
       .dl-test-note {
         flex-basis: 100%;
         margin: 0;
@@ -349,12 +347,10 @@
           <p class="dl-meta" data-i18n-html="dlMeta"><b>1.0 Personal Preview</b> · Build 139 · macOS</p>
         </div>
         <div class="dl-action">
-          <a class="dl-btn" href="https://drive.google.com/uc?export=download&id=11x1f7gyMssjlfxNnE1YVDu6NQmtDK6CX">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-            <span data-i18n="dlBtn">Download for Mac (Apple Silicon)</span>
-          </a>
-          <p class="dl-note" data-i18n="dlNote">iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon</p>
-          <p class="dl-alt"><a href="https://drive.google.com/file/d/11x1f7gyMssjlfxNnE1YVDu6NQmtDK6CX/view" target="_blank" rel="noopener" data-i18n="dlAlt">Or open the Google Drive page</a></p>
+          <span class="dl-btn" aria-disabled="true">
+            <span data-i18n="dlBtn">Installer coming soon</span>
+          </span>
+          <p class="dl-note" data-i18n="dlNote">Build 139 · iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon</p>
         </div>
         <p class="dl-warn" data-i18n-html="dlWarn"><b>One awkward bit, up front:</b> this build has no paid Apple Developer signature, so macOS will block it the first time you open it. The three steps below get you past that — and after that, it just runs.</p>
       </div>
@@ -503,9 +499,8 @@
             dlAria: "Download",
             dlName: "iuppme browser for Mac",
             dlMeta: "<b>1.0 Personal Preview</b> · Build 139 · macOS",
-            dlBtn: "Download for Mac (Apple Silicon)",
-            dlNote: "iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon",
-            dlAlt: "Or open the Google Drive page",
+            dlBtn: "Installer coming soon",
+            dlNote: "Build 139 · iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon",
             dlTestNote: "<b>Quick heads-up before you grab it:</b> this is a test build. Kick the tires, poke around, tell us what breaks — just don’t move your whole daily browsing life in here yet.",
             dlWarn: "<b>One awkward bit, up front:</b> this build has no paid Apple Developer signature, so macOS will block it the first time you open it. The three steps below get you past that — and after that, it just runs.",
             galleryAria: "Interface screenshots",
@@ -564,9 +559,8 @@
             dlAria: "下載",
             dlName: "iuppme browser（Mac 版）",
             dlMeta: "<b>1.0 Personal Preview</b> · Build 139 · macOS",
-            dlBtn: "下载 Mac 版（Apple Silicon）",
-            dlNote: "iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon",
-            dlAlt: "或打开 Google Drive 页面下载",
+            dlBtn: "安装包准备中",
+            dlNote: "Build 139 · iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon",
             dlTestNote: "<b>下載前先講一句：</b>這是測試版。歡迎拿來玩、拿來試，哪裡不順手直接跟我們說——但先別把日常上網整個搬過來，還沒到那一步。",
             dlWarn: "<b>醜話先說前面：</b>這個版本沒有買 Apple 開發者簽名，所以第一次打開會被 macOS 擋下來。照下面三步點一遍就能放行，之後就正常用了。",
             galleryAria: "介面截圖",
