@@ -213,6 +213,8 @@
       .dl-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
       .dl-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
       .dl-sha { margin: 6px 0 0; font-size: 11.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+      .fb-line { margin: 18px 0 0; font-size: 14px; color: var(--ink-2); }
+      .fb-line a { color: var(--violet); }
       a.dl-btn { text-decoration: none; }
       .dl-test-note {
         flex-basis: 100%;
@@ -349,14 +351,14 @@
         <p class="dl-test-note" data-i18n-html="dlTestNote"><b>Quick heads-up:</b> this is a test build. Kick the tires and tell us what breaks — just don&rsquo;t move your whole daily browsing life in here yet.</p>
         <div class="dl-info">
           <p class="dl-name" data-i18n="dlName">irivo for Mac</p>
-          <p class="dl-meta" data-i18n-html="dlMeta"><b>1.0 Personal Preview</b> · Build 149 · macOS</p>
+          <p class="dl-meta" data-i18n-html="dlMeta"><b>1.0 Personal Preview</b> · Build 152 · macOS (Apple Silicon)</p>
         </div>
         <div class="dl-action">
-          <a class="dl-btn" href="https://github.com/iuppme/irivo/releases/download/v1.0-b149/irivo-1.0-Personal-Preview-B149-arm64.dmg">
+          <a class="dl-btn" href="https://github.com/iuppme/irivo/releases/download/v1.0-b152/irivo-1.0-Personal-Preview-B152-arm64.dmg">
             <span data-i18n="dlBtn">Download for Mac</span>
           </a>
-          <p class="dl-note" data-i18n="dlNote">Build 149 · irivo-1.0-Personal-Preview-B149-arm64.dmg · 166 MB · macOS / Apple Silicon</p>
-          <p class="dl-sha">SHA-256: <code>61b60d3286729f22e94c0c5dd05e55150164969e8c4ee543d36d862dc50f0a62</code></p>
+          <p class="dl-note" data-i18n="dlNote">Build 152 · irivo-1.0-Personal-Preview-B152-arm64.dmg · 166 MB · macOS / Apple Silicon</p>
+          <p class="dl-sha">SHA-256: <code>ef42a9150aab29112319a8c3ab854f66c20ef166150aaa2bd7244e658b97502e</code></p>
         </div>
         <p class="dl-warn" data-i18n-html="dlWarn"><b>One awkward bit, up front:</b> no paid Apple Developer signature, so macOS will block the first open. The three steps below get you past it — after that, it just runs.</p>
       </div>
@@ -450,7 +452,7 @@
             <div class="step-n">1</div>
             <div>
               <h3 data-i18n="s1t">Download and open the .dmg</h3>
-              <p data-i18n-html="s1p">Hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B149-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.</p>
+              <p data-i18n-html="s1p">Hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B152-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.</p>
             </div>
           </div>
           <div class="step">
@@ -487,12 +489,17 @@
             <span class="dot" aria-hidden="true"></span>
             <p data-i18n-html="n3"><b>It's a preview, not a fortress:</b> built for trying out and telling us what's wrong, not yet security-certified. A Chromium security update is waiting on upstream CEF, so hold off on sensitive accounts here until the updated build is checked.</p>
           </div>
+          <div class="note">
+            <span class="dot" aria-hidden="true"></span>
+            <p data-i18n-html="n4"><b>Video playback:</b> this CEF build can&rsquo;t do H.264/AAC/HEVC yet, so some sites &mdash; YouTube and Bilibili included &mdash; may not play properly.</p>
+          </div>
         </div>
+        <p class="fb-line" data-i18n-html="fbLine">Tried it? Tell us what&rsquo;s broken &mdash; <a href="https://github.com/iuppme/irivo/releases/tag/v1.0-b152" target="_blank" rel="noopener">feedback lives on the release page</a>.</p>
       </section>
 
       <footer>
         <div class="fl" data-i18n-html="footLine">irivo — from self to everywhere</div>
-        <p data-i18n="footMeta">1.0 Personal Preview · Build 149 · macOS · Free</p>
+        <p data-i18n="footMeta">1.0 Personal Preview · Build 152 · macOS (Apple Silicon) · Free</p>
       </footer>
 
     </main>
@@ -516,9 +523,9 @@
             brandline: "from self to everywhere",
             dlAria: "Download",
             dlName: "irivo for Mac",
-            dlMeta: "<b>1.0 Personal Preview</b> · Build 149 · macOS",
+            dlMeta: "<b>1.0 Personal Preview</b> · Build 152 · macOS (Apple Silicon)",
             dlBtn: "Download for Mac",
-            dlNote: "Build 149 · irivo-1.0-Personal-Preview-B149-arm64.dmg · 166 MB · macOS / Apple Silicon",
+            dlNote: "Build 152 · irivo-1.0-Personal-Preview-B152-arm64.dmg · 166 MB · macOS / Apple Silicon",
             dlTestNote: "<b>Quick heads-up:</b> this is a test build. Kick the tires and tell us what breaks — just don’t move your whole daily browsing life in here yet.",
             dlWarn: "<b>One awkward bit, up front:</b> no paid Apple Developer signature, so macOS will block the first open. The three steps below get you past it — after that, it just runs.",
             galleryAria: "Interface screenshots",
@@ -555,7 +562,7 @@
             iH2: "How to install",
             iSub: "Three quick steps. The only fiddly bit is the first open — this build isn't signed, so macOS wants a word with you. One-time thing.",
             s1t: "Download and open the .dmg",
-            s1p: "Hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B149-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.",
+            s1p: "Hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B152-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.",
             s2t: "Drag it into Applications",
             s2p: "Drag <code>irivo</code> onto the Applications folder right there in the window, and let go. That's the install — done.",
             s3t: "First open: right-click, then Open",
@@ -564,9 +571,11 @@
             nSub: "It's a test build. Here's the honest list.",
             n1: "<b>Restart restore:</b> if the browser gets force-quit, we're still checking whether every open tab and folder comes back exactly as it was. Bookmark the important stuff for now.",
             n2: "<b>Passkey QR codes:</b> the QR dialog itself works — that part's tested. Actually signing in by scanning it with an iPhone hasn't had a proper real-device run yet.",
+            fbLine: "Tried it? Tell us what's broken &mdash; <a href=\"https://github.com/iuppme/irivo/releases/tag/v1.0-b152\" target=\"_blank\" rel=\"noopener\">feedback lives on the release page</a>.",
+            n4: "<b>Video playback:</b> this CEF build can't do H.264/AAC/HEVC yet, so some sites &mdash; YouTube and Bilibili included &mdash; may not play properly.",
             n3: "<b>It's a preview, not a fortress:</b> built for trying out and telling us what's wrong, not yet security-certified. A Chromium security update is waiting on upstream CEF, so hold off on sensitive accounts here until the updated build is checked.",
             footLine: "irivo — from self to everywhere",
-            footMeta: "1.0 Personal Preview · Build 149 · macOS · Free"
+            footMeta: "1.0 Personal Preview · Build 152 · macOS (Apple Silicon) · Free"
           },
           zh: {
             title: "irivo — 1.0 個人預覽版",
@@ -584,9 +593,9 @@
             brandline: "from self to everywhere&nbsp;&nbsp;·&nbsp;&nbsp;<span class=\"zh\">始於自我，通往無界</span>",
             dlAria: "下載",
             dlName: "irivo（Mac 版）",
-            dlMeta: "<b>1.0 Personal Preview</b> · Build 149 · macOS",
+            dlMeta: "<b>1.0 Personal Preview</b> · Build 152 · macOS (Apple Silicon)",
             dlBtn: "下載 Mac 版",
-            dlNote: "Build 149 · irivo-1.0-Personal-Preview-B149-arm64.dmg · 166 MB · macOS / Apple Silicon",
+            dlNote: "Build 152 · irivo-1.0-Personal-Preview-B152-arm64.dmg · 166 MB · macOS / Apple Silicon",
             dlTestNote: "<b>先講一句：</b>這是測試版。歡迎試，哪裡不順手跟我們說——但先別把日常上網整個搬過來。",
             dlWarn: "<b>醜話先說前面：</b>沒有買 Apple 開發者簽名，第一次打開會被 macOS 擋下來。照下面三步點一遍就能放行，之後正常用。",
             galleryAria: "介面截圖",
@@ -623,7 +632,7 @@
             iH2: "安装方法",
             iSub: "三步就好。麻烦的只有第一次打开——这是未签名的测试版，macOS 会先拦一下，弄一次就过。",
             s1t: "下载，打开 dmg",
-            s1p: "点上面的下载按钮，把 <code>irivo-1.0-Personal-Preview-B149-arm64.dmg</code> 下回来打开，里面就是应用本体和「应用程序」的快捷入口，并排摆着。",
+            s1p: "点上面的下载按钮，把 <code>irivo-1.0-Personal-Preview-B152-arm64.dmg</code> 下回来打开，里面就是应用本体和「应用程序」的快捷入口，并排摆着。",
             s2t: "拖进「应用程序」",
             s2p: "把 <code>irivo</code> 拖到窗口里的「应用程序」文件夹上，松手。装完了，就这么简单。",
             s3t: "第一次打开：右键，选「打开」",
@@ -632,9 +641,11 @@
             nSub: "測試版嘛，先把話講清楚。",
             n1: "<b>重啟還原：</b>被強制重啟之後，開著的分頁和資料夾能不能原樣回來，還在確認中。重要的頁面，先加個書籤，保險一點。",
             n2: "<b>Passkey 掃碼：</b>原生 QR Passkey 對話框本身測過了，可以用；但拿 iPhone 掃碼完成登入這一步，還缺一次實機測試。",
+            fbLine: "試過了？哪裡壞了告訴我們——<a href=\"https://github.com/iuppme/irivo/releases/tag/v1.0-b152\" target=\"_blank\" rel=\"noopener\">回饋在發佈頁</a>。",
+            n4: "<b>影片播放：</b>這一版的 CEF 還不支援 H.264/AAC/HEVC，有些網站——包括 YouTube 和 Bilibili——可能播不了或播不順。",
             n3: "<b>它是預覽版，不是保險箱：</b>用途是試用和回饋，還沒做完安全驗收。Chromium 的安全補丁還在等上游 CEF 發布並複測，在那之前，敏感帳號先別在這裡登入。",
             footLine: "irivo — from self to everywhere · <span class=\"zh\">始於自我，通往無界</span>",
-            footMeta: "1.0 Personal Preview · Build 149 · macOS · Free"
+            footMeta: "1.0 Personal Preview · Build 152 · macOS (Apple Silicon) · Free"
           }
         };
 
