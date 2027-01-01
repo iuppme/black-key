@@ -22,6 +22,8 @@
         --btn-bg: #131318;
         --btn-ink: #ffffff;
         --violet: #6a4bd8;
+        --note-bg: #ede9fb;
+        --note-line: rgba(106, 75, 216, 0.28);
         --shadow: 0 24px 60px -24px rgba(30, 20, 80, 0.25), 0 4px 16px -6px rgba(30, 20, 80, 0.12);
         color-scheme: light;
       }
@@ -37,6 +39,8 @@
           --btn-bg: #f3f3f6;
           --btn-ink: #101014;
           --violet: #a68fff;
+          --note-bg: #211c3a;
+          --note-line: rgba(166, 143, 255, 0.35);
           --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8), 0 4px 16px -6px rgba(0, 0, 0, 0.5);
           color-scheme: dark;
         }
@@ -206,6 +210,19 @@
       }
       .dl-btn svg { width: 17px; height: 17px; flex: none; }
       .dl-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-3); }
+      .dl-test-note {
+        flex-basis: 100%;
+        margin: 0;
+        padding: 15px 18px;
+        border: 1px solid var(--note-line);
+        border-radius: 14px;
+        background: var(--note-bg);
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--ink);
+        text-align: left;
+      }
+      .dl-test-note b { font-weight: 650; }
       .dl-warn {
         flex-basis: 100%;
         margin: 2px 0 0;
@@ -324,6 +341,7 @@
 
       <!-- Download -->
       <div class="dl" data-i18n-aria="dlAria" aria-label="Download">
+        <p class="dl-test-note" data-i18n-html="dlTestNote"><b>A note before you download:</b> this preview is meant for testing and exploring. Feel free to take it for a spin and tell us what you think — but please don&rsquo;t move your daily browsing here just yet.</p>
         <div class="dl-info">
           <p class="dl-name" data-i18n="dlName">iuppme browser for macOS</p>
           <p class="dl-meta" data-i18n-html="dlMeta"><b>1.0 Personal Preview</b> · Build 134 · macOS</p>
@@ -484,6 +502,7 @@
             dlMeta: "<b>1.0 Personal Preview</b> · Build 134 · macOS",
             dlBtn: "Installer coming soon",
             dlNote: "The download will appear here when it’s ready.",
+            dlTestNote: "<b>A note before you download:</b> this preview is meant for testing and exploring. Feel free to take it for a spin and tell us what you think — but please don’t move your daily browsing here just yet.",
             dlWarn: "<b>Up front:</b> this is a test build, without a paid Apple Developer signature. macOS will stop it the first time you open it — follow the three steps below to let it through, and it runs normally from then on.",
             galleryAria: "Interface screenshots",
             thumb0: "Workspace",
@@ -543,6 +562,7 @@
             dlMeta: "<b>1.0 Personal Preview</b> · Build 134 · macOS",
             dlBtn: "安裝包準備中",
             dlNote: "安裝包完成後，會放在這裡下載。",
+            dlTestNote: "<b>下載前先說一聲：</b>這個預覽版是給測試和嘗鮮的。歡迎試用，也歡迎告訴我們你的想法——但請先不要把日常瀏覽整個搬過來。",
             dlWarn: "<b>先說清楚：</b>這是測試版，沒有購買 Apple 開發者簽名。第一次開啟時 macOS 會攔一下，照下面的三步放行即可，之後正常使用。",
             galleryAria: "介面截圖",
             thumb0: "工作區",
