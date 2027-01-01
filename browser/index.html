@@ -201,14 +201,17 @@
         font-weight: 600;
         padding: 14px 34px;
         min-height: 52px;
-        cursor: not-allowed;
-        opacity: 0.38;
+        cursor: pointer;
+        text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 10px;
       }
       .dl-btn svg { width: 17px; height: 17px; flex: none; }
-      .dl-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-3); }
+      .dl-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+      .dl-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
+      .dl-alt { margin: 8px 0 0; font-size: 13.5px; }
+      .dl-alt a { color: var(--violet); font-weight: 550; text-underline-offset: 3px; }
       .dl-test-note {
         flex-basis: 100%;
         margin: 0;
@@ -343,14 +346,15 @@
         <p class="dl-test-note" data-i18n-html="dlTestNote"><b>Quick heads-up before you grab it:</b> this is a test build. Kick the tires, poke around, tell us what breaks — just don&rsquo;t move your whole daily browsing life in here yet.</p>
         <div class="dl-info">
           <p class="dl-name" data-i18n="dlName">iuppme browser for Mac</p>
-          <p class="dl-meta" data-i18n-html="dlMeta"><b>1.0 Personal Preview</b> · Build 134 · macOS</p>
+          <p class="dl-meta" data-i18n-html="dlMeta"><b>1.0 Personal Preview</b> · Build 139 · macOS</p>
         </div>
         <div class="dl-action">
-          <button class="dl-btn" type="button" disabled aria-disabled="true">
+          <a class="dl-btn" href="https://drive.google.com/uc?export=download&id=11x1f7gyMssjlfxNnE1YVDu6NQmtDK6CX">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
-            <span data-i18n="dlBtn">Installer coming soon</span>
-          </button>
-          <p class="dl-note" data-i18n="dlNote">Still cooking — the download lands right here when it&rsquo;s ready.</p>
+            <span data-i18n="dlBtn">Download for Mac (Apple Silicon)</span>
+          </a>
+          <p class="dl-note" data-i18n="dlNote">iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon</p>
+          <p class="dl-alt"><a href="https://drive.google.com/file/d/11x1f7gyMssjlfxNnE1YVDu6NQmtDK6CX/view" target="_blank" rel="noopener" data-i18n="dlAlt">Or open the Google Drive page</a></p>
         </div>
         <p class="dl-warn" data-i18n-html="dlWarn"><b>One awkward bit, up front:</b> this build has no paid Apple Developer signature, so macOS will block it the first time you open it. The three steps below get you past that — and after that, it just runs.</p>
       </div>
@@ -433,28 +437,28 @@
 
       <!-- Install -->
       <section class="block">
-        <h2 data-i18n="iH2">Opening it the first time</h2>
-        <p class="sub" data-i18n="iSub">No developer signature means macOS wants a quick word with you first. It's a one-time thing.</p>
+        <h2 data-i18n="iH2">How to install</h2>
+        <p class="sub" data-i18n="iSub">Three quick steps. The only fiddly bit is the first open — this build isn't signed, so macOS wants a word with you. One-time thing.</p>
         <div class="steps">
           <div class="step">
             <div class="step-n">1</div>
             <div>
-              <h3 data-i18n="s1t">Drag it into Applications</h3>
-              <p data-i18n-html="s1p">When the installer is up, download it, open it, and drag <code>iuppme browser</code> into Applications. The usual routine.</p>
+              <h3 data-i18n="s1t">Download and open the .dmg</h3>
+              <p data-i18n-html="s1p">Hit the download button up top, then open <code>iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-n">2</div>
             <div>
-              <h3 data-i18n="s2t">Right-click, then Open</h3>
-              <p data-i18n="s2p">In Applications, right-click iuppme browser (or Control-click it) and choose &ldquo;Open&rdquo;. A dialog will ask if you&rsquo;re sure. You are — click &ldquo;Open&rdquo; again.</p>
+              <h3 data-i18n="s2t">Drag it into Applications</h3>
+              <p data-i18n-html="s2p">Drag <code>iuppme browser</code> onto the Applications folder right there in the window, and let go. That's the install — done.</p>
             </div>
           </div>
           <div class="step">
             <div class="step-n">3</div>
             <div>
-              <h3 data-i18n="s3t">Still blocked?</h3>
-              <p data-i18n="s3p">Open System Settings &rarr; Privacy &amp; Security, scroll down to iuppme browser, and click &ldquo;Open Anyway&rdquo;. Done — you won&rsquo;t have to do this again.</p>
+              <h3 data-i18n="s3t">First open: right-click, then Open</h3>
+              <p data-i18n="s3p">In Applications, right-click iuppme browser (or Control-click it) and choose &ldquo;Open&rdquo;, then click &ldquo;Open&rdquo; again in the dialog. Still blocked? Open System Settings &rarr; Privacy &amp; Security and click &ldquo;Open Anyway&rdquo;. It's an unsigned test build, so macOS puts up a fuss once — after that, it just runs.</p>
             </div>
           </div>
         </div>
@@ -482,7 +486,7 @@
 
       <footer>
         <div class="fl" data-i18n-html="footLine">iuppme browser — from self to everywhere</div>
-        <p data-i18n="footMeta">1.0 Personal Preview · Build 134 · macOS</p>
+        <p data-i18n="footMeta">1.0 Personal Preview · Build 139 · macOS</p>
       </footer>
 
     </main>
@@ -498,9 +502,10 @@
             brandline: "from self to everywhere",
             dlAria: "Download",
             dlName: "iuppme browser for Mac",
-            dlMeta: "<b>1.0 Personal Preview</b> · Build 134 · macOS",
-            dlBtn: "Installer coming soon",
-            dlNote: "Still cooking — the download lands right here when it’s ready.",
+            dlMeta: "<b>1.0 Personal Preview</b> · Build 139 · macOS",
+            dlBtn: "Download for Mac (Apple Silicon)",
+            dlNote: "iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon",
+            dlAlt: "Or open the Google Drive page",
             dlTestNote: "<b>Quick heads-up before you grab it:</b> this is a test build. Kick the tires, poke around, tell us what breaks — just don’t move your whole daily browsing life in here yet.",
             dlWarn: "<b>One awkward bit, up front:</b> this build has no paid Apple Developer signature, so macOS will block it the first time you open it. The three steps below get you past that — and after that, it just runs.",
             galleryAria: "Interface screenshots",
@@ -534,21 +539,21 @@
             p4: "<b>Your stuff stays on your machine.</b> Pages, folders, reading — all local. There's no cloud service of ours you need for any of it.",
             p5: "<b>Extensions before bloat.</b> If a third-party extension already does a job well, the browser doesn't need its own version of it.",
             p6: "<b>If it's not verified, we don't brag about it.</b> The known issues below stay on this page until they're fixed and re-tested. Yes, on purpose.",
-            iH2: "Opening it the first time",
-            iSub: "No developer signature means macOS wants a quick word with you first. It's a one-time thing.",
-            s1t: "Drag it into Applications",
-            s1p: "When the installer is up, download it, open it, and drag <code>iuppme browser</code> into Applications. The usual routine.",
-            s2t: "Right-click, then Open",
-            s2p: "In Applications, right-click iuppme browser (or Control-click it) and choose “Open”. A dialog will ask if you’re sure. You are — click “Open” again.",
-            s3t: "Still blocked?",
-            s3p: "Open System Settings → Privacy & Security, scroll down to iuppme browser, and click “Open Anyway”. Done — you won’t have to do this again.",
+            iH2: "How to install",
+            iSub: "Three quick steps. The only fiddly bit is the first open — this build isn't signed, so macOS wants a word with you. One-time thing.",
+            s1t: "Download and open the .dmg",
+            s1p: "Hit the download button up top, then open <code>iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.",
+            s2t: "Drag it into Applications",
+            s2p: "Drag <code>iuppme browser</code> onto the Applications folder right there in the window, and let go. That's the install — done.",
+            s3t: "First open: right-click, then Open",
+            s3p: "In Applications, right-click iuppme browser (or Control-click it) and choose “Open”, then click “Open” again in the dialog. Still blocked? Open System Settings → Privacy & Security and click “Open Anyway”. It's an unsigned test build, so macOS puts up a fuss once — after that, it just runs.",
             nH2: "Stuff that's still rough",
             nSub: "It's a test build. Here's the honest list.",
             n1: "<b>Restart restore:</b> if the browser gets force-quit, we're still checking whether every open tab and folder comes back exactly as it was. Bookmark the important stuff for now.",
             n2: "<b>Passkey QR codes:</b> the QR dialog itself works — that part's tested. Actually signing in by scanning it with an iPhone hasn't had a proper real-device run yet.",
             n3: "<b>It's a preview, not a fortress:</b> built for trying out and telling us what's wrong, not yet security-certified. A Chromium security update is waiting on upstream CEF, so hold off on sensitive accounts here until the updated build is checked.",
             footLine: "iuppme browser — from self to everywhere",
-            footMeta: "1.0 Personal Preview · Build 134 · macOS"
+            footMeta: "1.0 Personal Preview · Build 139 · macOS"
           },
           zh: {
             title: "iuppme browser — 1.0 個人預覽版",
@@ -558,9 +563,10 @@
             brandline: "from self to everywhere&nbsp;&nbsp;·&nbsp;&nbsp;<span class=\"zh\">始於自我，通往無界</span>",
             dlAria: "下載",
             dlName: "iuppme browser（Mac 版）",
-            dlMeta: "<b>1.0 Personal Preview</b> · Build 134 · macOS",
-            dlBtn: "安裝包還在準備",
-            dlNote: "還沒好。好了就放在這裡，不用去別處找。",
+            dlMeta: "<b>1.0 Personal Preview</b> · Build 139 · macOS",
+            dlBtn: "下载 Mac 版（Apple Silicon）",
+            dlNote: "iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg · 153 MB · macOS / Apple Silicon",
+            dlAlt: "或打开 Google Drive 页面下载",
             dlTestNote: "<b>下載前先講一句：</b>這是測試版。歡迎拿來玩、拿來試，哪裡不順手直接跟我們說——但先別把日常上網整個搬過來，還沒到那一步。",
             dlWarn: "<b>醜話先說前面：</b>這個版本沒有買 Apple 開發者簽名，所以第一次打開會被 macOS 擋下來。照下面三步點一遍就能放行，之後就正常用了。",
             galleryAria: "介面截圖",
@@ -594,21 +600,21 @@
             p4: "<b>東西留在你自己的機器上。</b>分頁、資料夾、閱讀紀錄都在本機，不需要連我們任何雲端服務。",
             p5: "<b>能用擴充，就不自己膨脹。</b>第三方擴充已經做得很好的事，瀏覽器就不用再做一遍。",
             p6: "<b>沒驗證過的，不拿出來說嘴。</b>下面的已知問題，在修好並複測之前，會一直留在頁面上。對，故意的。",
-            iH2: "第一次開啟",
-            iSub: "因為沒有開發者簽名，macOS 第一次會多問一句。弄一次就好。",
-            s1t: "拖進「應用程式」",
-            s1p: "安裝包上線後，下載、打開，把 <code>iuppme browser</code> 拖進「應用程式」資料夾。跟裝其他軟體一樣。",
-            s2t: "按右鍵打開",
-            s2p: "在「應用程式」裡對 iuppme browser 按右鍵（或 Control + 點擊），選「打開」；跳出確認框，再點一次「打開」。它問你確不確定——你確定。",
-            s3t: "還是被擋？",
-            s3p: "打開「系統設定 → 隱私與安全性」，往下找到 iuppme browser，點「仍要打開」。結束，以後不用再弄。",
+            iH2: "安装方法",
+            iSub: "三步就好。麻烦的只有第一次打开——这是未签名的测试版，macOS 会先拦一下，弄一次就过。",
+            s1t: "下载，打开 dmg",
+            s1p: "点上面的下载按钮，把 <code>iuppme-browser-1.0-Personal-Preview-B139-arm64.dmg</code> 下回来打开，里面就是应用本体和「应用程序」的快捷入口，并排摆着。",
+            s2t: "拖进「应用程序」",
+            s2p: "把 <code>iuppme browser</code> 拖到窗口里的「应用程序」文件夹上，松手。装完了，就这么简单。",
+            s3t: "第一次打开：右键，选「打开」",
+            s3p: "去「应用程序」里对 iuppme browser 按右键（或 Control + 点击），选「打开」，弹窗里再点一次「打开」。还是被挡的话，去「系统设置 → 隐私与安全性」点「仍要打开」。未签名测试版就这一道手续，之后正常打开就行。",
             nH2: "還沒打磨好的地方",
             nSub: "測試版嘛，先把話講清楚。",
             n1: "<b>重啟還原：</b>被強制重啟之後，開著的分頁和資料夾能不能原樣回來，還在確認中。重要的頁面，先加個書籤，保險一點。",
             n2: "<b>Passkey 掃碼：</b>原生 QR Passkey 對話框本身測過了，可以用；但拿 iPhone 掃碼完成登入這一步，還缺一次實機測試。",
             n3: "<b>它是預覽版，不是保險箱：</b>用途是試用和回饋，還沒做完安全驗收。Chromium 的安全補丁還在等上游 CEF 發布並複測，在那之前，敏感帳號先別在這裡登入。",
             footLine: "iuppme browser — from self to everywhere · <span class=\"zh\">始於自我，通往無界</span>",
-            footMeta: "1.0 Personal Preview · Build 134 · macOS"
+            footMeta: "1.0 Personal Preview · Build 139 · macOS"
           }
         };
 
