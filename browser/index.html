@@ -211,6 +211,8 @@
       }
       .dl-btn svg { width: 17px; height: 17px; flex: none; }
       .dl-btn:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+      .dl-btn.is-paused { background: var(--ink-3); opacity: .55; pointer-events: none; }
+      .dl-sorry { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); }
       .dl-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); overflow-wrap: anywhere; }
       .dl-sha { margin: 6px 0 0; font-size: 11.5px; color: var(--ink-3); overflow-wrap: anywhere; }
       .fb-line { margin: 18px 0 0; font-size: 14px; color: var(--ink-2); }
@@ -354,9 +356,12 @@
           <p class="dl-meta" data-i18n-html="dlMeta"><b>1.0 Personal Preview</b> · Build 159 · macOS (Apple Silicon)</p>
         </div>
         <div class="dl-action">
-          <a class="dl-btn" href="https://github.com/iuppme/irivo/releases/download/v1.0-b159/irivo-1.0-Personal-Preview-B159-r2-arm64.dmg">
-            <span data-i18n="dlBtn">Download for Mac</span>
-          </a>
+          <!-- Downloads paused (2027-01-02). To restore, give the button its href back:
+               https://github.com/iuppme/irivo/releases/download/v1.0-b159/irivo-1.0-Personal-Preview-B159-r2-arm64.dmg -->
+          <span class="dl-btn is-paused" aria-disabled="true">
+            <span data-i18n="dlBtn">Downloads paused</span>
+          </span>
+          <p class="dl-sorry" data-i18n="dlSorry">Sorry — downloads are paused for now. Honestly, the bugs currently outnumber the features. We&rsquo;re fixing it, and it&rsquo;ll be back soon.</p>
           <p class="dl-note" data-i18n="dlNote">Build 159 · irivo-1.0-Personal-Preview-B159-r2-arm64.dmg · 166 MB · macOS / Apple Silicon</p>
           <p class="dl-sha">SHA-256: <code>51107f43a930207eae4b78268cba2609ce05f6882a7649aa5c8341642230066b</code></p>
         </div>
@@ -456,7 +461,7 @@
             <div class="step-n">1</div>
             <div>
               <h3 data-i18n="s1t">Download and open the .dmg</h3>
-              <p data-i18n-html="s1p">Hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B159-r2-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.</p>
+              <p data-i18n-html="s1p">Downloads are paused right now, so this step waits too. Once they're back: hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B159-r2-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.</p>
             </div>
           </div>
           <div class="step">
@@ -528,8 +533,9 @@
             dlAria: "Download",
             dlName: "irivo for Mac",
             dlMeta: "<b>1.0 Personal Preview</b> · Build 159 · macOS (Apple Silicon)",
-            dlBtn: "Download for Mac",
+            dlBtn: "Downloads paused",
             dlNote: "Build 159 · irivo-1.0-Personal-Preview-B159-r2-arm64.dmg · 166 MB · macOS / Apple Silicon",
+            dlSorry: "Sorry — downloads are paused for now. Honestly, the bugs currently outnumber the features. We’re fixing it, and it’ll be back soon.",
             dlTestNote: "<b>Quick heads-up:</b> this is a test build. Kick the tires and tell us what breaks — just don’t move your whole daily browsing life in here yet.",
             dlWarn: "<b>One awkward bit, up front:</b> no paid Apple Developer signature, so macOS will block the first open. The three steps below get you past it — after that, it just runs.",
             galleryAria: "Interface screenshots",
@@ -568,7 +574,7 @@
             iH2: "How to install",
             iSub: "Three quick steps. The only fiddly bit is the first open — this build isn't signed, so macOS wants a word with you. One-time thing.",
             s1t: "Download and open the .dmg",
-            s1p: "Hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B159-r2-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.",
+            s1p: "Downloads are paused right now, so this step waits too. Once they're back: hit the download button up top, then open <code>irivo-1.0-Personal-Preview-B159-r2-arm64.dmg</code> once it's down. Inside you'll find the app and an Applications shortcut, side by side.",
             s2t: "Drag it into Applications",
             s2p: "Drag <code>irivo</code> onto the Applications folder right there in the window, and let go. That's the install — done.",
             s3t: "First open: right-click, then Open",
@@ -600,8 +606,9 @@
             dlAria: "下載",
             dlName: "irivo（Mac 版）",
             dlMeta: "<b>1.0 Personal Preview</b> · Build 159 · macOS (Apple Silicon)",
-            dlBtn: "下載 Mac 版",
+            dlBtn: "暫停下載",
             dlNote: "Build 159 · irivo-1.0-Personal-Preview-B159-r2-arm64.dmg · 166 MB · macOS / Apple Silicon",
+            dlSorry: "不好意思，先暫停下載。老實說，現在 bug 比功能還多，正在修，很快就好。",
             dlTestNote: "<b>先講一句：</b>這是測試版。歡迎試，哪裡不順手跟我們說——但先別把日常上網整個搬過來。",
             dlWarn: "<b>醜話先說前面：</b>沒有買 Apple 開發者簽名，第一次打開會被 macOS 擋下來。照下面三步點一遍就能放行，之後正常用。",
             galleryAria: "介面截圖",
@@ -640,7 +647,7 @@
             iH2: "安装方法",
             iSub: "三步就好。麻烦的只有第一次打开——这是未签名的测试版，macOS 会先拦一下，弄一次就过。",
             s1t: "下载，打开 dmg",
-            s1p: "点上面的下载按钮，把 <code>irivo-1.0-Personal-Preview-B159-r2-arm64.dmg</code> 下回来打开，里面就是应用本体和「应用程序」的快捷入口，并排摆着。",
+            s1p: "现在暂停下载，这一步先放着。等恢复后，点上面的下载按钮，把 <code>irivo-1.0-Personal-Preview-B159-r2-arm64.dmg</code> 下回来打开，里面就是应用本体和「应用程序」的快捷入口，并排摆着。",
             s2t: "拖进「应用程序」",
             s2p: "把 <code>irivo</code> 拖到窗口里的「应用程序」文件夹上，松手。装完了，就这么简单。",
             s3t: "第一次打开：右键，选「打开」",
